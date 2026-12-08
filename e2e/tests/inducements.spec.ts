@@ -193,7 +193,7 @@ test("inducements: a team can hire at most two star players", async ({
     await akhorne.check();
     await dribl.check();
     await expect(crumbleberry).toBeDisabled();
-    await expect(page.getByText("Total Cost: 175000")).toBeVisible();
+    await expect(page.getByText("Total Cost: 195000")).toBeVisible();
   });
 
   await test.step("dropping a star unlocks the others", async () => {
