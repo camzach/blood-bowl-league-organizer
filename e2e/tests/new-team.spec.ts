@@ -52,9 +52,8 @@ test.describe("new team", () => {
 
     const specialRule = page.getByRole("combobox", { name: "Special rule" });
     await expect(specialRule.getByRole("option")).toHaveText([
-      "Badlands Brawl",
       "Chaos Clash",
-      "Favoured of Khorne",
+      "Old World Classic",
     ]);
 
     await specialRule.selectOption("Chaos Clash");
