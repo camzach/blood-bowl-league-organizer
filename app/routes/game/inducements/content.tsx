@@ -1,11 +1,13 @@
 "use client";
 import { useEffect, useState } from "react";
 import InducementSelector from "./inducement-selector";
+import { toggleStar } from "./star-selection";
+import type { SelectableStar } from "./star-selection";
 import { useFetcher, useNavigate } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
 
 type InducementArray = Array<{ name: string; price: number; max: number }>;
-type StarsArray = Array<{ name: string; hiringFee: number }>;
+type StarsArray = SelectableStar[];
 
 type Props = {
   inducements: [InducementArray, InducementArray];
@@ -54,19 +56,18 @@ export default function Content(props: Props) {
         };
   }) {
     const func = options.team === "home" ? setHomeChoices : setAwayChoices;
+    const teamStars = options.team === "home" ? homeStars : awayStars;
     func((old) => {
       const inducements = old.inducements;
-      const stars = new Set(old.stars);
+      let stars = old.stars;
       if ("inducement" in options.choice) {
         inducements[options.choice.inducement] = options.choice.quantity;
       } else {
-        if (options.choice.chosen) {
-          stars.add(options.choice.star);
-        } else {
-          stars.delete(options.choice.star);
-        }
+        const { star: starName, chosen } = options.choice;
+        const star = teamStars.find((s) => s.name === starName);
+        if (star) stars = toggleStar(stars, star, chosen);
       }
-      return { ...old, inducements, stars: Array.from(stars) };
+      return { ...old, inducements, stars };
     });
   }
 

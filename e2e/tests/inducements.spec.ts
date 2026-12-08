@@ -181,24 +181,22 @@ test("inducements: a team can hire at most two star players", async ({
     name: `${home.name} inducements`,
   });
   const akhorne = homeOptions.getByRole("checkbox", { name: /Akhorne/ });
-  const dribl = homeOptions.getByRole("checkbox", { name: /Dribl/ });
-  const crumbleberry = homeOptions.getByRole("checkbox", {
-    name: /Crumbleberry/,
-  });
+  const anqi = homeOptions.getByRole("checkbox", { name: /Anqi/ });
+  const glotl = homeOptions.getByRole("checkbox", { name: /Glotl/ });
 
   await test.step("two stars are chosen and the rest are locked", async () => {
     await nav.goToGame(home.name, away.name);
     await page.getByRole("button", { name: "Play" }).click();
     await page.getByRole("link", { name: "Continue" }).click();
     await akhorne.check();
-    await dribl.check();
-    await expect(crumbleberry).toBeDisabled();
-    await expect(page.getByText("Total Cost: 195000")).toBeVisible();
+    await anqi.check();
+    await expect(glotl).toBeDisabled();
+    await expect(page.getByText("Total Cost: 270000")).toBeVisible();
   });
 
   await test.step("dropping a star unlocks the others", async () => {
-    await dribl.uncheck();
-    await expect(crumbleberry).toBeEnabled();
+    await anqi.uncheck();
+    await expect(glotl).toBeEnabled();
     await expect(page.getByText("Total Cost: 80000")).toBeVisible();
   });
 
@@ -210,6 +208,75 @@ test("inducements: a team can hire at most two star players", async ({
     await expect(
       page.getByRole("cell", { name: "Akhorne The Squirrel" }).first(),
     ).toBeVisible();
+  });
+});
+
+test("inducements: paired star players are hired together", async ({
+  page,
+  nav,
+  seed,
+  leagueId,
+  userId,
+}) => {
+  const home = await seed.team(leagueId, userId, {
+    state: "ready",
+    playerCount: 11,
+  });
+  const away = await seed.team(leagueId, userId, {
+    state: "ready",
+    playerCount: 16,
+  });
+  const season = await seed.season(leagueId, { isActive: true });
+  await seed.game(leagueId, home.teamId, away.teamId, {
+    seasonId: season.seasonId,
+  });
+
+  const homeOptions = page.getByRole("region", {
+    name: `${home.name} inducements`,
+  });
+  const star = (name: RegExp) => homeOptions.getByRole("checkbox", { name });
+  const akhorne = star(/Akhorne/);
+  const dribl = star(/Dribl/);
+  const drull = star(/Drull/);
+  const grak = star(/Grak/);
+  const crumbleberry = star(/Crumbleberry/);
+
+  await test.step("partners are grouped in the list", async () => {
+    await nav.goToGame(home.name, away.name);
+    await page.getByRole("button", { name: "Play" }).click();
+    await page.getByRole("link", { name: "Continue" }).click();
+    await expect(
+      homeOptions.getByRole("list", { name: /Dribl and Drull/ }),
+    ).toBeVisible();
+  });
+
+  await test.step("choosing one partner chooses the other", async () => {
+    await dribl.check();
+    await expect(drull).toBeChecked();
+    await expect(page.getByText("Total Cost: 230000")).toBeVisible();
+  });
+
+  await test.step("a pair fills both star slots", async () => {
+    await expect(akhorne).toBeDisabled();
+    await expect(grak).toBeDisabled();
+    await expect(crumbleberry).toBeDisabled();
+    await expect(dribl).toBeEnabled();
+    await expect(drull).toBeEnabled();
+  });
+
+  await test.step("dropping one partner drops the other", async () => {
+    await drull.uncheck();
+    await expect(dribl).not.toBeChecked();
+    await expect(akhorne).toBeEnabled();
+    await expect(grak).toBeEnabled();
+  });
+
+  await test.step("a pair can't be added beside another star", async () => {
+    await akhorne.check();
+    await expect(dribl).toBeDisabled();
+    await expect(drull).toBeDisabled();
+    await expect(grak).toBeDisabled();
+    await expect(crumbleberry).toBeDisabled();
   });
 });
 
