@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Modal } from "~/app/components/modal";
 import { Button } from "~/app/components/button";
 import { Checkbox } from "~/app/components/form";
+import styles from "./in-progress.module.css";
 
 type BasePlayer = {
   id: string;
@@ -65,10 +66,10 @@ export function EndGameModal({
       onRequestClose={onRequestClose}
       title="MVP Nomination"
     >
-      <div className="grid grid-cols-2 gap-4">
+      <div className={styles.modalGrid}>
         <fieldset>
-          <legend className="text-lg font-semibold">{homeTeamName}</legend>
-          <div className="mb-2">
+          <legend className={styles.modalLegend}>{homeTeamName}</legend>
+          <div className={styles.modalFieldsetRow}>
             <label>
               <Checkbox
                 checked={homeStalled}
@@ -94,8 +95,8 @@ export function EndGameModal({
           ))}
         </fieldset>
         <fieldset>
-          <legend className="text-lg font-semibold">{awayTeamName}</legend>
-          <div className="mb-2">
+          <legend className={styles.modalLegend}>{awayTeamName}</legend>
+          <div className={styles.modalFieldsetRow}>
             <label>
               <Checkbox
                 checked={awayStalled}
@@ -121,7 +122,7 @@ export function EndGameModal({
           ))}
         </fieldset>
       </div>
-      <div className="mt-4 flex justify-end">
+      <div className={styles.modalActions}>
         <Button
           type="button"
           variant="primary"

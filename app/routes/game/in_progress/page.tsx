@@ -4,6 +4,7 @@ import type { ComponentProps } from "react";
 import ScoreWidget from "./score-widget";
 import StarPlayerTable from "./star-player-table";
 import { InProgressData } from "../loader";
+import styles from "./in-progress.module.css";
 
 const cols = [
   "number",
@@ -32,10 +33,7 @@ export default function InProgress({ loaderData }: Props) {
   const { gameId, home, away } = loaderData;
 
   return (
-    <div
-      className="mx-auto grid w-4/5 auto-cols-fr grid-cols-2 gap-3 gap-x-12"
-      style={{ placeItems: "start center" }}
-    >
+    <div className={styles.page}>
       <ScoreWidget
         gameId={gameId}
         home={{
@@ -92,7 +90,7 @@ export default function InProgress({ loaderData }: Props) {
         }}
       />
 
-      <div className="flex flex-1 flex-col">
+      <div className={styles.teamColumn}>
         <TeamTable compact players={home.players} cols={cols} />
         {home.journeymen.length > 0 && (
           <>
@@ -111,7 +109,7 @@ export default function InProgress({ loaderData }: Props) {
           </>
         )}
       </div>
-      <div className="flex flex-1 flex-col">
+      <div className={styles.teamColumn}>
         <TeamTable compact players={away.players} cols={cols} />
         {away.journeymen.length > 0 && (
           <>

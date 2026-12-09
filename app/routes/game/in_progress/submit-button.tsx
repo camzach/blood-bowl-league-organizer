@@ -10,6 +10,7 @@ import { gameEvent } from "../game-events";
 import type { EndGameActionData } from "../game.action";
 import z from "zod";
 import { Button, type ButtonVariant } from "~/app/components/button";
+import styles from "./in-progress.module.css";
 
 type BasePlayer = {
   id: string;
@@ -110,10 +111,10 @@ export default function SubmitButton({
             <tbody>
               <tr>
                 <td>{homeTeam.name}</td>
-                <td className="text-right">
+                <td className={styles.cellRight}>
                   {result.data.homeFansUpdate.currentFans}{" "}
                 </td>
-                <td className="text-center">
+                <td className={styles.cellCenter}>
                   <Die result={result.data.homeFansUpdate.roll} />
                 </td>
                 <td>{result.data.homeFansUpdate.newFans}</td>
@@ -125,10 +126,10 @@ export default function SubmitButton({
               </tr>
               <tr>
                 <td>{awayTeam.name}</td>
-                <td className="text-right">
+                <td className={styles.cellRight}>
                   {result.data.awayFansUpdate.currentFans}
                 </td>
-                <td className="text-center">
+                <td className={styles.cellCenter}>
                   <Die result={result.data.awayFansUpdate.roll} />
                 </td>
                 <td>{result.data.awayFansUpdate.newFans}</td>
