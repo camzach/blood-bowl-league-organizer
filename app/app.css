@@ -1,41 +1,15 @@
 /*
-  Entry stylesheet. This is the single place that declares cascade layer
-  order, lowest to highest priority:
+  Entry stylesheet. Declares cascade layer order, lowest to highest priority:
 
     tokens   design tokens (custom properties)
     reset    browser normalisation
     base     bare element defaults (body, a, table, ...)
 
-  CSS modules are deliberately left unlayered. Unlayered styles beat every
-  layer, so component styles always override tokens/reset/base, and hashed
-  class names already stop components colliding with each other.
-
-  `theme`, `components` and `utilities` are only listed because Tailwind and
-  daisyUI use them. Delete them from the list when those are removed.
+  CSS modules are unlayered so they cleanly override global defaults.
 */
-@layer theme, tokens, reset, base, components, utilities;
+@layer tokens, reset, base;
 
 @import url("react-tooltip/dist/react-tooltip.css");
 @import "./styles/tokens.css" layer(tokens);
 @import "./styles/reset.css" layer(reset);
 @import "./styles/base.css" layer(base);
-@import "tailwindcss";
-@plugin "daisyui";
-
-/*
-  The default border color has changed to `currentColor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
-@layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
-  }
-}
