@@ -1,0 +1,65 @@
+.steps {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.step {
+  display: grid;
+  grid-template-rows: 2.5rem 1fr;
+  grid-template-columns: auto;
+  place-items: center;
+  min-width: 4rem;
+  text-align: center;
+  font-size: 0.875rem;
+  --step-bg: var(--color-base-300);
+  --step-fg: var(--color-base-content);
+
+  &::before {
+    content: "";
+    grid-row-start: 1;
+    grid-column-start: 1;
+    width: 100%;
+    height: 0.5rem;
+    margin-inline-start: -100%;
+    background-color: var(--step-bg);
+  }
+
+  &:first-child::before {
+    content: none;
+  }
+
+  /* The numbered marker. It is positioned, so it paints above the
+     (non-positioned) connecting bars, including the one from the next step
+     that overlaps it. No z-index needed. */
+  &::after {
+    content: counter(step);
+    counter-increment: step;
+    position: relative;
+    grid-row-start: 1;
+    grid-column-start: 1;
+    display: grid;
+    place-items: center;
+    place-self: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-full);
+    color: var(--step-fg);
+    background-color: var(--step-bg);
+  }
+}
+
+.primary {
+  --step-bg: var(--color-primary);
+  --step-fg: var(--color-primary-content);
+
+  & + .primary::before {
+    background-color: var(--color-primary);
+  }
+}

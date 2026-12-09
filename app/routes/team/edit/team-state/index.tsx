@@ -3,6 +3,7 @@ import DoneImproving from "./done-improving";
 import DoneHiring from "./done-hiring";
 import ReadyTeam from "./ready-team";
 import type { TeamState as TeamStateType } from "~/db/schema";
+import styles from "./team-state.module.css";
 
 type Props = {
   state: TeamStateType;
@@ -19,33 +20,37 @@ export default function TeamState({
 }: Props) {
   return (
     <div className="my-2 inline-flex flex-col gap-2">
-      <ol className="steps" aria-label="Team setup steps">
+      <ol className={styles.steps} aria-label="Team setup steps">
         {state === "draft" ? (
           <>
-            <li className="step step-primary">Draft Team</li>
+            <li className={classNames(styles.step, styles.primary)}>
+              Draft Team
+            </li>
           </>
         ) : (
           <>
-            <li className="step step-primary">Improve Players</li>
+            <li className={classNames(styles.step, styles.primary)}>
+              Improve Players
+            </li>
             <li
               className={classNames(
-                "step",
-                (state === "hiring" || state === "firing") && "step-primary",
+                styles.step,
+                (state === "hiring" || state === "firing") && styles.primary,
               )}
             >
               Hire Players
             </li>
             <li
               className={classNames(
-                "step",
-                state === "firing" && "step-primary",
+                styles.step,
+                state === "firing" && styles.primary,
               )}
             >
               Fire Players
             </li>
           </>
         )}
-        <li className="step">Ready to play</li>
+        <li className={styles.step}>Ready to play</li>
       </ol>
 
       {state === "improving" ? (
