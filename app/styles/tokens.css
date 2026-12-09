@@ -26,6 +26,7 @@
   --radius-field: var(--radius-sm);
   --radius-box: var(--radius-lg);
   --border-width: 1px;
+  --size-field: 0.25rem;
 
   /* Elevation */
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.1);
