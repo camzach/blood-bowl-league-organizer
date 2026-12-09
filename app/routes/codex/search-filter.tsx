@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Input } from "~/app/components/form";
 
 export function SearchFilter({
   placeholder,
@@ -16,9 +17,9 @@ export function SearchFilter({
       <label htmlFor="search" className="sr-only">
         Search
       </label>
-      <input
+      <Input
         type="text"
-        className="input input-bordered w-full"
+        className="w-full"
         placeholder={placeholder}
         onChange={(e) => {
           const newSearchTerm = e.target.value;

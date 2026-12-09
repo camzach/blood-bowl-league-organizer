@@ -9,6 +9,7 @@ import {
   buttonClassName,
   type ButtonVariant,
 } from "~/app/components/button";
+import { Select } from "~/app/components/form";
 
 type SPPType = "completion" | "interception" | "safeLanding" | "otherSPP";
 type PlayerType = { id: string; name: string | null; number: number };
@@ -61,7 +62,7 @@ export default function SPPButton({
       >
         <label>
           Player:
-          <select className="select" {...register("player")}>
+          <Select {...register("player")}>
             <optgroup label="Rostered">
               {players.map((p) => (
                 <option value={p.id} key={p.id}>
@@ -78,17 +79,17 @@ export default function SPPButton({
                 </option>
               ))}
             </optgroup>
-          </select>
+          </Select>
         </label>
         <br />
         <label>
           Type of SPP:
-          <select className="select" {...register("type")}>
+          <Select {...register("type")}>
             <option value="interception">Interception</option>
             <option value="completion">Completion</option>
             <option value="safeLanding">Safe Landing</option>
             <option value="otherSPP">Misc.</option>
-          </select>
+          </Select>
         </label>
         <Button
           type="button"

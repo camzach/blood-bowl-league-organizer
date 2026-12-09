@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Select } from "~/app/components/form";
 import type {
   skill,
   SkillCategory,
@@ -228,8 +229,8 @@ export function Popup({ player, skills, skillRelations, teamId }: Props) {
           <div className="divider">OR</div>
           <p>Choose a new skill</p>
           <div className="flex gap-2">
-            <select
-              className="select select-bordered w-full max-w-xs"
+            <Select
+              className="w-full max-w-xs"
               value={fallbackSkill ?? ""}
               onChange={(e) => setFallbackSkill(e.target.value)}
             >
@@ -258,7 +259,7 @@ export function Popup({ player, skills, skillRelations, teamId }: Props) {
                     ))}
                 </optgroup>
               ))}
-            </select>
+            </Select>
             <Button
               type="button"
               variant="primary"

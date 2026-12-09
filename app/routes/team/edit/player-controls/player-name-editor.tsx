@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Input } from "~/app/components/form";
 import { useFetcher } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
 
@@ -33,8 +34,8 @@ export default function PlayerNameEditor({
 
   return (
     <>
-      <input
-        className="input input-sm"
+      <Input
+        size="sm"
         value={localName}
         onChange={(e): void => {
           setLocalName(e.target.value);

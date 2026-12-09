@@ -10,6 +10,7 @@ import { notificationContext } from "~/app/components/notification-provider";
 import { baseURL } from "~/app/utils/auth.client";
 import { Button } from "~/app/components/button";
 import { Join } from "~/app/components/join";
+import { Input } from "~/app/components/form";
 
 export async function loader({ context, request }: Route.LoaderArgs) {
   const leagueId = context.get(activeLeagueContext)?.id;
@@ -82,11 +83,10 @@ export default function InviteManagerPage({
         )}
       >
         <Join className="mb-4">
-          <input
+          <Input
             aria-label="User email"
             placeholder="User email"
             type="email"
-            className="input"
             {...register("email", {
               validate: (value) =>
                 z.email().safeParse(value).success ||

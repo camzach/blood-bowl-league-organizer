@@ -4,6 +4,7 @@ import { useFetcher } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
 import { Button } from "~/app/components/button";
 import { Join } from "~/app/components/join";
+import { Select } from "~/app/components/form";
 
 type Props = {
   positions: Array<{ name: string; cost: number }>;
@@ -57,9 +58,8 @@ export function PlayerHirer({
   return (
     <>
       <Join>
-        <select
+        <Select
           aria-label="Position"
-          className="select select-bordered"
           value={position}
           onChange={handlePositionSelect}
           disabled={disabled}
@@ -69,10 +69,9 @@ export function PlayerHirer({
               {p.name} - {p.cost}
             </option>
           ))}
-        </select>
-        <select
+        </Select>
+        <Select
           aria-label="Player number"
-          className="select select-bordered"
           value={number}
           onChange={handleNumberSelect}
           disabled={disabled}
@@ -80,7 +79,7 @@ export function PlayerHirer({
           {freeNumbers.map((n) => (
             <option key={n}>{n}</option>
           ))}
-        </select>
+        </Select>
         <Button
           type="button"
           variant="primary"

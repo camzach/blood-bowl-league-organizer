@@ -1,4 +1,5 @@
 import { useFetcher } from "react-router";
+import { Select } from "~/app/components/form";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
 
 type Props = {
@@ -18,8 +19,8 @@ export default function PlayerNumberSelector({ id, number, teamId }: Props) {
   if (isSubmitting) return <>Updating...</>;
 
   return (
-    <select
-      className="select select-bordered select-sm"
+    <Select
+      size="sm"
       value={number}
       onChange={(e): void => {
         fetcher.submit(
@@ -36,6 +37,6 @@ export default function PlayerNumberSelector({ id, number, teamId }: Props) {
           {idx + 1}
         </option>
       ))}
-    </select>
+    </Select>
   );
 }

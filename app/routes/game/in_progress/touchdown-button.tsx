@@ -6,6 +6,7 @@ import {
   buttonClassName,
   type ButtonVariant,
 } from "~/app/components/button";
+import { Select } from "~/app/components/form";
 
 type Props = {
   onSubmit: (player: string, type: "player" | "star") => void;
@@ -56,10 +57,7 @@ export default function TDButton({
       >
         <label>
           Scored By:
-          <select
-            className="select-outlined select select-sm"
-            {...register("scoredBy")}
-          >
+          <Select size="sm" {...register("scoredBy")}>
             <optgroup label="Rostered Players">
               {players.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -87,7 +85,7 @@ export default function TDButton({
                 ))}
               </optgroup>
             )}
-          </select>
+          </Select>
         </label>
         <Button
           type="button"

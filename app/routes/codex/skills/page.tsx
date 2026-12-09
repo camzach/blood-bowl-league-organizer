@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import Table from "~/app/components/table";
+import { Select } from "~/app/components/form";
 import { SearchFilter } from "../search-filter";
 import { db } from "~/app/utils/drizzle";
 import { Route } from "./+types/page";
@@ -47,8 +48,8 @@ export default function SkillsClientPage({
                 placeholder="Search skills..."
                 onSearch={setSkillName}
               />
-              <select
-                className="select select-bordered w-full max-w-xs"
+              <Select
+                className="w-full max-w-xs"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
               >
@@ -57,7 +58,7 @@ export default function SkillsClientPage({
                     {c.charAt(0).toUpperCase().concat(c.slice(1))}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
           </div>
         </details>

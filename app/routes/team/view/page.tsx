@@ -1,4 +1,5 @@
 import calculateTV from "~/app/utils/calculate-tv";
+import { Checkbox } from "~/app/components/form";
 import { TeamTable } from "~/app/components/team-table";
 import EditButton from "./edit-button";
 import SongControls from "./touchdown-song-controls";
@@ -74,12 +75,7 @@ export default function Component() {
             <td>Apothecary</td>
             <td>50,000</td>
             <td>
-              <input
-                type="checkbox"
-                className="checkbox"
-                checked={team.apothecary}
-                disabled
-              />
+              <Checkbox checked={team.apothecary} disabled />
             </td>
             <td>{(team.apothecary ? 50_000 : 0).toLocaleString()}</td>
           </tr>

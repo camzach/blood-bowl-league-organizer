@@ -1,5 +1,6 @@
 "use client";
 import { NumberInput } from "~/app/components/number-input";
+import { Checkbox } from "~/app/components/form";
 import { useFetcher } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
 
@@ -70,15 +71,13 @@ export default function StaffHirer({
           onChange={hireStaff}
         />
       ) : (
-        <input
-          type="checkbox"
-          className="checkbox"
+        <Checkbox
           checked={current > 0}
           disabled={current > 0 ? !canFire : !canHire || treasury < cost}
           onChange={(e): void => {
             hireStaff(Number(e.target.checked));
           }}
-        ></input>
+        />
       )}
     </>
   );

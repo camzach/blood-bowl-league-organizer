@@ -1,4 +1,5 @@
 import classNames from "classnames";
+import { Input } from "./form";
 import { Button } from "./button";
 import styles from "./number-input.module.css";
 import { useRef, ChangeEvent, useCallback, useId, ReactElement } from "react";
@@ -61,12 +62,10 @@ export function NumberInput({
         >
           -
         </Button>
-        <input
+        <Input
           disabled={disabled}
-          className={classNames(
-            "input input-sm w-full px-12 text-center",
-            styles.input,
-          )}
+          size="sm"
+          className={classNames("w-full px-12 text-center", styles.input)}
           style={{ appearance: "textfield" }}
           id={id}
           aria-label={label}

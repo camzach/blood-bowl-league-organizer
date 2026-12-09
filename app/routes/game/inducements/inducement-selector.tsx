@@ -1,4 +1,5 @@
 import { NumberInput } from "~/app/components/number-input";
+import { Checkbox } from "~/app/components/form";
 import { groupStars, isStarDisabled } from "./star-selection";
 import type { SelectableStar } from "./star-selection";
 import styles from "./inducement-selector.module.css";
@@ -24,9 +25,8 @@ export default function InducementSelector({
 }: Props) {
   const renderStar = (star: SelectableStar) => (
     <label>
-      <input
-        type="checkbox"
-        className="checkbox checkbox-sm"
+      <Checkbox
+        size="sm"
         checked={choices.stars.includes(star.name)}
         disabled={isStarDisabled(star, choices.stars, stars)}
         onChange={(e): void => {

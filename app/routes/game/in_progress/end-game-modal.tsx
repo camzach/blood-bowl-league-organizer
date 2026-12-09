@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Modal } from "~/app/components/modal";
 import { Button } from "~/app/components/button";
+import { Checkbox } from "~/app/components/form";
 
 type BasePlayer = {
   id: string;
@@ -69,8 +70,7 @@ export function EndGameModal({
           <legend className="text-lg font-semibold">{homeTeamName}</legend>
           <div className="mb-2">
             <label>
-              <input
-                type="checkbox"
+              <Checkbox
                 checked={homeStalled}
                 onChange={(e) => setHomeStalled(e.target.checked)}
               />
@@ -80,8 +80,7 @@ export function EndGameModal({
           {homePlayers.map((player) => (
             <div key={player.id}>
               <label>
-                <input
-                  type="checkbox"
+                <Checkbox
                   checked={homeNominees.includes(player.id)}
                   onChange={() => handleHomeSelect(player.id)}
                   disabled={
@@ -98,8 +97,7 @@ export function EndGameModal({
           <legend className="text-lg font-semibold">{awayTeamName}</legend>
           <div className="mb-2">
             <label>
-              <input
-                type="checkbox"
+              <Checkbox
                 checked={awayStalled}
                 onChange={(e) => setAwayStalled(e.target.checked)}
               />
@@ -109,8 +107,7 @@ export function EndGameModal({
           {awayPlayers.map((player) => (
             <div key={player.id}>
               <label>
-                <input
-                  type="checkbox"
+                <Checkbox
                   checked={awayNominees.includes(player.id)}
                   onChange={() => handleAwaySelect(player.id)}
                   disabled={

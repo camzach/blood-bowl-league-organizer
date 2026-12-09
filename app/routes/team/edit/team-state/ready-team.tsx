@@ -56,13 +56,15 @@ export default function ReadyButton({ teamId, treasury }: Props) {
             {" - Lost "}
             {result.expensiveMistakesCost}
             {" gold!"}
-            <button
+            <Button
+              type="button"
+              variant="primary"
               onClick={(): void => {
                 setShowResult(false);
               }}
             >
               OK
-            </button>
+            </Button>
           </div>
         </Modal>
       )}

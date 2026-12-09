@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Input, Select } from "~/app/components/form";
 import { coachToTeam, team } from "~/db/schema";
 import { getColumns, eq, and } from "drizzle-orm";
 import { db } from "~/app/utils/drizzle";
@@ -54,12 +55,7 @@ export default function Component({ loaderData }: Route.ComponentProps) {
             Create a new team
           </Button>
           <Join orientation="vertical">
-            <input
-              aria-label="Team name"
-              className="input"
-              placeholder="Team Name"
-              name="name"
-            />
+            <Input aria-label="Team name" placeholder="Team Name" name="name" />
             <RosterSelector rosters={rosters} />
           </Join>
         </Join>
@@ -76,9 +72,9 @@ export default function Component({ loaderData }: Route.ComponentProps) {
               <Button type="submit" disabled={redraftFetcher.state !== "idle"}>
                 Redraft an existing team
               </Button>
-              <select
+              <Select
                 aria-label="Team to redraft"
-                className="select select-accent"
+                variant="accent"
                 value={redraftTeamId}
                 onChange={(e) => setRedraftTeamId(e.target.value)}
               >
@@ -87,7 +83,7 @@ export default function Component({ loaderData }: Route.ComponentProps) {
                     {name} - {rosterName}
                   </option>
                 ))}
-              </select>
+              </Select>
             </Join>
           </redraftFetcher.Form>
         </>

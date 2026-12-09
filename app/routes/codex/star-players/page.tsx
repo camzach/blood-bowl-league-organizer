@@ -1,6 +1,7 @@
 import { useMemo, useState, Fragment } from "react";
 import { SearchFilter } from "../search-filter";
 import Table from "~/app/components/table";
+import { Input, Select } from "~/app/components/form";
 import Skill from "~/app/components/team-table/skill";
 import { Route } from "./+types/page";
 import { activeLeagueContext } from "~/app/primary-layout";
@@ -93,8 +94,8 @@ export default function Component({ loaderData }: Route.ComponentProps) {
               />
               <div className="flex gap-4">
                 {teams && (
-                  <select
-                    className="select select-bordered w-full max-w-xs"
+                  <Select
+                    className="w-full max-w-xs"
                     onChange={(e) => setSelectedTeamId(e.target.value)}
                     value={selectedTeamId}
                   >
@@ -104,12 +105,12 @@ export default function Component({ loaderData }: Route.ComponentProps) {
                         {team.name}
                       </option>
                     ))}
-                  </select>
+                  </Select>
                 )}
-                <input
+                <Input
                   type="number"
                   placeholder="Price Cap"
-                  className="input input-bordered w-full max-w-xs"
+                  className="w-full max-w-xs"
                   value={priceCap}
                   step={1000}
                   onChange={(e) => setPriceCap(e.target.valueAsNumber)}

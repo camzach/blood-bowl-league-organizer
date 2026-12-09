@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { Select } from "~/app/components/form";
 
 type Props = {
   rosters: Array<{
@@ -13,9 +14,8 @@ export default function RosterSelector({ rosters }: Props) {
   const [roster, setRoster] = useState(rosters[0]);
   return (
     <>
-      <select
+      <Select
         aria-label="Roster"
-        className="select select-bordered"
         name="roster"
         value={roster.name}
         onChange={(e) => {
@@ -29,19 +29,15 @@ export default function RosterSelector({ rosters }: Props) {
             {opt.name} - Tier {["Ⅰ", "Ⅱ", "Ⅲ"][opt.tier - 1]}
           </option>
         ))}
-      </select>
+      </Select>
       {roster.optionalSpecialRules.length > 0 && (
-        <select
-          aria-label="Special rule"
-          className="select select-bordered"
-          name="optionalRule"
-        >
+        <Select aria-label="Special rule" name="optionalRule">
           {roster.optionalSpecialRules.map((opt) => (
             <option key={opt.specialRuleName} value={opt.specialRuleName}>
               {opt.specialRuleName}
             </option>
           ))}
-        </select>
+        </Select>
       )}
     </>
   );

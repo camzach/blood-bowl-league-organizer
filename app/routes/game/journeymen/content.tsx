@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useFetcher, useNavigate } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
 import { Button } from "~/app/components/button";
+import { Radio } from "~/app/components/form";
 
 type TeamWithChoices = {
   name: string;
@@ -33,8 +34,7 @@ function ChoicesList(props: {
       </legend>
       {choices.map((choice) => (
         <label key={choice.id}>
-          <input
-            type="radio"
+          <Radio
             name={teamName}
             value={choice.id}
             checked={value === choice.id}

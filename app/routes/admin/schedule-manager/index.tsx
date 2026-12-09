@@ -102,9 +102,7 @@ export default function ScheduleEditor(props: Props) {
                 <td>{game.awayTeam ?? "BYE"}</td>
                 <td>
                   <DateTimePicker
-                    className={classNames(
-                      blockedMap.get(game) && "input-error",
-                    )}
+                    invalid={blockedMap.get(game)}
                     value={game.newTime ?? game.time ?? undefined}
                     onChange={(time) => {
                       game.newTime = time ?? null;

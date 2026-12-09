@@ -1,4 +1,5 @@
 import classNames from "classnames";
+import { Input, FileInput } from "~/app/components/form";
 import { useState } from "react";
 import { useFetcher } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
@@ -42,19 +43,8 @@ export default function SongControls({
       >
         <input type="hidden" name="teamId" value={teamId} />
         <Join orientation="vertical">
-          <input
-            name="songName"
-            placeholder="Song name"
-            className="input"
-            required
-          />
-          <input
-            name="file"
-            type="file"
-            accept="audio/*"
-            className="file-input"
-            required
-          />
+          <Input name="songName" placeholder="Song name" required />
+          <FileInput name="file" accept="audio/*" required />
           <Button type="submit" disabled={isSubmitting}>
             Submit
           </Button>
