@@ -1,0 +1,10 @@
+.page {
+  display: grid;
+  place-content: center;
+  width: 100%;
+}
+
+.card {
+  width: var(--width-md);
+  box-shadow: var(--shadow-xl);
+}

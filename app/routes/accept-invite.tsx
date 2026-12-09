@@ -8,6 +8,7 @@ import { createValidatedAction } from "~/app/utils/action";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
 import type { Route } from "./+types/accept-invite";
 import { Button, buttonClassName } from "~/app/components/button";
+import styles from "./accept-invite.module.css";
 
 export async function loader({ request }: Route.LoaderArgs) {
   const url = new URL(request.url);
@@ -61,8 +62,8 @@ export default function AcceptInvitePage({ loaderData }: Route.ComponentProps) {
   useFetcherErrorNotification(fetcher);
 
   return (
-    <div className="grid w-full place-content-center">
-      <Card className="w-96 shadow-xl">
+    <div className={styles.page}>
+      <Card className={styles.card}>
         <CardBody>
           {invitation ? (
             <>
