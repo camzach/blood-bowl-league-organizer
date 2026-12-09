@@ -1,0 +1,17 @@
+.link {
+  cursor: pointer;
+  text-decoration-line: underline;
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid;
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+.hover {
+  text-decoration-line: none;
+
+  &:hover {
+    text-decoration-line: underline;
+  }
+}

@@ -2,7 +2,7 @@ import { db } from "~/app/utils/drizzle";
 import { gameWithTeamNames } from "~/db/query-fragments/game.fragments";
 import { activeLeagueContext } from "~/app/primary-layout";
 import type { Route } from "./+types/page";
-import { Link } from "react-router";
+import { Link } from "~/app/components/link";
 
 async function getPlayoffsBracket(seasonId: string) {
   return db.query.bracketGame.findMany({
@@ -132,7 +132,7 @@ export default function Playoffs({ loaderData }: Route.ComponentProps) {
               }}
             >
               {game.game ? (
-                <Link className="link" to={`/game/${game.game.id}`}>
+                <Link to={`/game/${game.game.id}`}>
                   {game.game.awayDetails?.team.name ?? "TBD"}
                   {" @ "}
                   {game.game.homeDetails?.team.name ?? "TBD"}

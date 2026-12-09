@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link } from "~/app/components/link";
 import type { Route } from "./+types/home";
 import { activeLeagueContext, authContext } from "../primary-layout";
 import { db } from "~/app/utils/drizzle";
@@ -64,17 +64,13 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       {myTeams.length === 0 ? (
         <p>
           You don&apos;t have any teams yet.{" "}
-          <Link className="link" to="/team/new">
-            Create one!
-          </Link>
+          <Link to="/team/new">Create one!</Link>
         </p>
       ) : (
         <ul className="mb-8 list-inside list-disc">
           {myTeams.map((t) => (
             <li key={t.id}>
-              <Link className="link" to={`/team/${t.id}`}>
-                {t.name}
-              </Link>
+              <Link to={`/team/${t.id}`}>{t.name}</Link>
             </li>
           ))}
         </ul>
@@ -87,7 +83,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <ul className="list-inside list-disc">
           {upcomingGames.map((game) => (
             <li key={game.gameId}>
-              <Link className="link" to={`/game/${game.gameId}/scheduled`}>
+              <Link to={`/game/${game.gameId}/scheduled`}>
                 {game.game.homeDetails?.team.name ?? "TBD"} vs{" "}
                 {game.game.awayDetails?.team.name ?? "TBD"}
                 on{" "}
@@ -103,14 +99,10 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       <h1 className="mt-8 mb-4 text-2xl font-bold">Quick Links</h1>
       <ul>
         <li>
-          <Link className="link" to="/schedule">
-            View full schedule
-          </Link>
+          <Link to="/schedule">View full schedule</Link>
         </li>
         <li>
-          <Link className="link" to="/league-table">
-            View league table
-          </Link>
+          <Link to="/league-table">View league table</Link>
         </li>
       </ul>
     </>

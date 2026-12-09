@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "react-router";
+import { Link } from "~/app/components/link";
 
 type Props = {
   teamId: string;
@@ -9,9 +9,7 @@ export default function EditButton({ teamId }: Props) {
   return (
     <span className="text-lg">
       {" - "}
-      <Link className="link" to={`/team/${teamId}/edit`}>
-        Edit
-      </Link>
+      <Link to={`/team/${teamId}/edit`}>Edit</Link>
     </span>
   );
 }
