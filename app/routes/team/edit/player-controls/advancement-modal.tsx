@@ -1,5 +1,4 @@
 import { useState } from "react";
-import classNames from "classnames";
 import type {
   skill,
   SkillCategory,
@@ -12,6 +11,7 @@ import { getBlockedSkills } from "~/app/utils/get-blocked-skills";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
 import { characteristicsByRoll, sppCostTable } from "~/app/utils/advancement";
 import { Button } from "~/app/components/button";
+import styles from "./advancement-modal.module.css";
 
 function upperFirst(str: string) {
   return (str.charAt(0)?.toUpperCase() ?? "") + str.slice(1);
@@ -280,55 +280,57 @@ export function Popup({ player, skills, skillRelations, teamId }: Props) {
       )}
       {!player.pendingRandomStat && !player.pendingRandomSkill && (
         <>
-          <div role="tablist" className="tabs tabs-box">
+          <div role="tablist" className={styles.tablist}>
             {player.position.primary.map((category) => (
-              <a
+              <button
+                type="button"
                 role="tab"
                 key={category}
-                aria-disabled={!canTakeRandom}
-                className={classNames(
-                  "tab px-1",
-                  tab === category && "tab-active",
-                  !canTakeRandom && "tab-disabled",
-                )}
-                onClick={() => canTakeRandom && setTab(category)}
+                aria-selected={tab === category}
+                disabled={!canTakeRandom}
+                className={styles.tab}
+                onClick={() => setTab(category)}
               >
                 {upperFirst(category)}
-              </a>
+              </button>
             ))}
             {player.position.primary.length > 0 && (
-              <div className="divider divider-horizontal mx-0 px-0" />
+              <div
+                className={styles.divider}
+                role="separator"
+                aria-orientation="vertical"
+              />
             )}
             {player.position.secondary.map((category) => (
-              <a
+              <button
+                type="button"
                 role="tab"
                 key={category}
-                aria-disabled={!canTakeSecondary}
-                className={classNames(
-                  "tab px-1",
-                  tab === category && "tab-active",
-                  !canTakeSecondary && "tab-disabled",
-                )}
-                onClick={() => canTakeSecondary && setTab(category)}
+                aria-selected={tab === category}
+                disabled={!canTakeSecondary}
+                className={styles.tab}
+                onClick={() => setTab(category)}
               >
                 {upperFirst(category)}
-              </a>
+              </button>
             ))}
             {player.position.secondary.length > 0 && (
-              <div className="divider divider-horizontal mx-0 px-0" />
+              <div
+                className={styles.divider}
+                role="separator"
+                aria-orientation="vertical"
+              />
             )}
-            <a
+            <button
+              type="button"
               role="tab"
-              aria-disabled={!canTakeCharacteristic}
-              className={classNames(
-                "tab px-1",
-                tab === "stat" && "tab-active",
-                !canTakeCharacteristic && "tab-disabled",
-              )}
-              onClick={() => canTakeCharacteristic && setTab("stat")}
+              aria-selected={tab === "stat"}
+              disabled={!canTakeCharacteristic}
+              className={styles.tab}
+              onClick={() => setTab("stat")}
             >
               Stat
-            </a>
+            </button>
           </div>
           <div className="divider my-0 py-0" />
           {tab !== "stat" && (
