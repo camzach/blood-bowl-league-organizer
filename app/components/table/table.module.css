@@ -1,0 +1,46 @@
+.table {
+  position: relative;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--radius-box);
+  text-align: left;
+  font-size: var(--text-sm);
+
+  & :is(th, td) {
+    padding-block: var(--space-3);
+    padding-inline: var(--space-4);
+    vertical-align: middle;
+  }
+
+  & thead {
+    white-space: nowrap;
+    color: color-mix(in oklab, var(--color-base-content) 60%, transparent);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  & :is(thead tr, tbody tr:not(:last-child)) :is(th, td) {
+    border-bottom: var(--border-width) solid
+      color-mix(in oklch, var(--color-base-content) 5%, transparent);
+  }
+}
+
+.zebra tbody tr:nth-child(even) {
+  background-color: var(--color-base-200);
+}
+
+.sm {
+  & tr {
+    font-size: var(--text-xs);
+  }
+
+  & :is(th, td) {
+    padding-block: var(--space-2);
+    padding-inline: var(--space-3);
+  }
+}
+
+.scroll {
+  overflow-x: auto;
+}

@@ -1,0 +1,8 @@
+.completeTable {
+  width: 25%;
+  background-color: var(--color-base-300);
+
+  & th:first-child {
+    border-bottom: 0;
+  }
+}

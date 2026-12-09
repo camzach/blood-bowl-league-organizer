@@ -1,3 +1,5 @@
+import { BaseTable } from "~/app/components/table";
+import styles from "./league-table.module.css";
 import { activeLeagueContext } from "~/app/primary-layout";
 import type { Route } from "./+types/page";
 import fetchLeagueTable from "./fetch-league-table";
@@ -15,7 +17,7 @@ export default function Page({ loaderData }: Route.ComponentProps) {
   const { table } = loaderData;
 
   return (
-    <table className="table-zebra mx-auto table w-3/5">
+    <BaseTable zebra className={styles.table}>
       <thead>
         <tr>
           <th>Team</th>
@@ -44,6 +46,6 @@ export default function Page({ loaderData }: Route.ComponentProps) {
           </tr>
         ))}
       </tbody>
-    </table>
+    </BaseTable>
   );
 }

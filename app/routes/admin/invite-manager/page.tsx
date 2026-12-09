@@ -10,6 +10,7 @@ import { notificationContext } from "~/app/components/notification-provider";
 import { baseURL } from "~/app/utils/auth.client";
 import { Button } from "~/app/components/button";
 import { Join } from "~/app/components/join";
+import { BaseTable } from "~/app/components/table";
 import { Input } from "~/app/components/form";
 
 export async function loader({ context, request }: Route.LoaderArgs) {
@@ -108,7 +109,7 @@ export default function InviteManagerPage({
       ) : (
         <div>
           <h3 className="mb-2 text-lg font-semibold">Active Invite Codes:</h3>
-          <table className="table-zebra table">
+          <BaseTable zebra>
             <thead>
               <tr>
                 <th>Email</th>
@@ -162,7 +163,7 @@ export default function InviteManagerPage({
                 </tr>
               ))}
             </tbody>
-          </table>
+          </BaseTable>
         </div>
       )}
     </div>

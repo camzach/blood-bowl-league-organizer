@@ -1,7 +1,7 @@
 "use client";
-import classNames from "classnames";
 import { useState } from "react";
 import DateTimePicker from "./date-time-picker";
+import { BaseTable } from "~/app/components/table";
 import { isEqual } from "date-fns";
 import { useFetcher } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
@@ -83,7 +83,7 @@ export default function ScheduleEditor(props: Props) {
           }[status]
         }
       </Button>
-      <table className={classNames("table-zebra-zebra table")}>
+      <BaseTable zebra>
         <thead>
           <tr>
             <th>round</th>
@@ -128,7 +128,7 @@ export default function ScheduleEditor(props: Props) {
             );
           })}
         </tbody>
-      </table>
+      </BaseTable>
     </>
   );
 }
