@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Divider } from "~/app/components/divider";
 import { Input, Select } from "~/app/components/form";
 import { coachToTeam, team } from "~/db/schema";
 import { getColumns, eq, and } from "drizzle-orm";
@@ -62,7 +63,7 @@ export default function Component({ loaderData }: Route.ComponentProps) {
       </createFetcher.Form>
       {inactiveTeams.length > 0 && (
         <>
-          <div className="divider">OR</div>
+          <Divider>OR</Divider>
           <redraftFetcher.Form
             method="POST"
             action={`/team/${redraftTeamId}/edit/state`}

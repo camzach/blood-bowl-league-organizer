@@ -1,0 +1,26 @@
+.divider {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  align-self: stretch;
+  height: var(--space-4);
+  margin-block: var(--space-4);
+  white-space: nowrap;
+
+  &::before,
+  &::after {
+    content: "";
+    flex-grow: 1;
+    width: 100%;
+    height: var(--border-width-thick);
+    background-color: var(--color-divider);
+  }
+
+  &:not(:empty) {
+    gap: var(--space-4);
+  }
+}
+
+.flush {
+  margin-block: 0;
+}

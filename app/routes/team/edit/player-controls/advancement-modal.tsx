@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Divider } from "~/app/components/divider";
 import { Select } from "~/app/components/form";
 import type {
   skill,
@@ -226,7 +227,7 @@ export function Popup({ player, skills, skillRelations, teamId }: Props) {
               ),
             )}
           </div>
-          <div className="divider">OR</div>
+          <Divider>OR</Divider>
           <p>Choose a new skill</p>
           <div className="flex gap-2">
             <Select
@@ -333,9 +334,9 @@ export function Popup({ player, skills, skillRelations, teamId }: Props) {
               Stat
             </button>
           </div>
-          <div className="divider my-0 py-0" />
+          <Divider flush />
           {tab !== "stat" && (
-            <div className="form-control gap-2">
+            <div className="gap-2">
               <div className="grid grid-cols-4 gap-2">
                 {skillsByCategory[tab].map((s) => (
                   <Button
@@ -373,7 +374,7 @@ export function Popup({ player, skills, skillRelations, teamId }: Props) {
             </div>
           )}
           {tab === "stat" && (
-            <div className="form-control gap-2">
+            <div className="gap-2">
               <Button
                 type="button"
                 variant="secondary"

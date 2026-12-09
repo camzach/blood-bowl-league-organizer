@@ -1,4 +1,5 @@
 import { TeamTable } from "~/app/components/team-table";
+import { Divider } from "~/app/components/divider";
 import type { ComponentProps } from "react";
 import ScoreWidget from "./score-widget";
 import StarPlayerTable from "./star-player-table";
@@ -95,7 +96,7 @@ export default function InProgress({ loaderData }: Props) {
         <TeamTable compact players={home.players} cols={cols} />
         {home.journeymen.length > 0 && (
           <>
-            <div className="divider">Journeymen</div>
+            <Divider>Journeymen</Divider>
             <TeamTable
               compact
               players={home.journeymen}
@@ -105,7 +106,7 @@ export default function InProgress({ loaderData }: Props) {
         )}
         {home.starPlayers.length > 0 && (
           <>
-            <div className="divider">Star Players</div>
+            <Divider>Star Players</Divider>
             <StarPlayerTable stars={home.starPlayers} />
           </>
         )}
@@ -114,7 +115,7 @@ export default function InProgress({ loaderData }: Props) {
         <TeamTable compact players={away.players} cols={cols} />
         {away.journeymen.length > 0 && (
           <>
-            <div className="divider">Journeymen</div>
+            <Divider>Journeymen</Divider>
             <TeamTable
               compact
               players={away.journeymen}
@@ -124,7 +125,7 @@ export default function InProgress({ loaderData }: Props) {
         )}
         {away.starPlayers.length > 0 && (
           <>
-            <div className="divider">Star Players</div>
+            <Divider>Star Players</Divider>
             <StarPlayerTable stars={away.starPlayers} />
           </>
         )}

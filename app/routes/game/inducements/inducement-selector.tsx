@@ -1,4 +1,5 @@
 import { NumberInput } from "~/app/components/number-input";
+import { Divider } from "~/app/components/divider";
 import { Checkbox } from "~/app/components/form";
 import { groupStars, isStarDisabled } from "./star-selection";
 import type { SelectableStar } from "./star-selection";
@@ -57,7 +58,7 @@ export default function InducementSelector({
           ),
         )}
       </ul>
-      <div className="divider" />
+      <Divider />
       <ul>
         {inducements.map((ind) => (
           <li key={ind.name}>
