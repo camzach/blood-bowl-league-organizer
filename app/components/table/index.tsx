@@ -29,16 +29,18 @@ type Props<T extends { id: string }> = {
     Component: FunctionComponent<T>;
   }>;
   className?: string;
+  size?: BaseTableProps["size"];
 };
 
 export default function Table<T extends { id: string }>({
   rows,
   columns,
   className,
+  size,
 }: Props<T>) {
   return (
     <div className={styles.scroll}>
-      <BaseTable zebra className={className}>
+      <BaseTable zebra size={size} className={className}>
         <thead>
           <tr>
             {columns.map((col) => (
