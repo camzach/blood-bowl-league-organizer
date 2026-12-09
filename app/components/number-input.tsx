@@ -2,6 +2,7 @@ import classNames from "classnames";
 import { Input } from "./form";
 import { Button } from "./button";
 import styles from "./number-input.module.css";
+import hidden from "~/app/styles/visually-hidden.module.css";
 import { useRef, ChangeEvent, useCallback, useId, ReactElement } from "react";
 
 type Props = {
@@ -44,14 +45,17 @@ export function NumberInput({
   );
   const id = useId();
   return (
-    <span className={classNames("inline-flex flex-col", className)}>
+    <span className={classNames(styles.root, className)}>
       <label
         htmlFor={id}
-        className={classNames("label", !showLabel && "invisible h-0 w-0")}
+        className={classNames(
+          styles.label,
+          !showLabel && hidden.visuallyHidden,
+        )}
       >
         {labelElement ?? label}
       </label>
-      <span className="relative isolate w-28">
+      <span className={styles.controlGroup}>
         <Button
           type="button"
           size="sm"
@@ -65,7 +69,7 @@ export function NumberInput({
         <Input
           disabled={disabled}
           size="sm"
-          className={classNames("w-full px-12 text-center", styles.input)}
+          className={styles.input}
           style={{ appearance: "textfield" }}
           id={id}
           aria-label={label}
