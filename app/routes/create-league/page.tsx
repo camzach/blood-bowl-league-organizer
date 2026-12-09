@@ -6,6 +6,8 @@ import { notificationContext } from "~/app/components/notification-provider";
 import { Button } from "~/app/components/button";
 import styles from "./create-league.module.css";
 import { Input } from "~/app/components/form";
+import { Container } from "~/app/components/container";
+import { PageTitle } from "~/app/components/page-title";
 
 type Inputs = { leagueName: string };
 
@@ -15,8 +17,8 @@ export default function CreateLeaguePage() {
   const { register, handleSubmit, formState } = useForm<Inputs>();
 
   return (
-    <div className="container mx-auto p-4">
-      <h1 className="mb-4 text-2xl font-bold">Create New League</h1>
+    <Container>
+      <PageTitle>Create New League</PageTitle>
       <form
         className={styles.form}
         noValidate
@@ -70,12 +72,12 @@ export default function CreateLeaguePage() {
         <Button
           type="submit"
           variant="primary"
-          className="mt-4"
+          className={styles.submit}
           disabled={formState.isSubmitting}
         >
           Create League
         </Button>
       </form>
-    </div>
+    </Container>
   );
 }

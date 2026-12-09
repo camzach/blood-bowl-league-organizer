@@ -1,12 +1,16 @@
 .form {
   width: 100%;
-  max-width: 20rem;
+  max-width: var(--width-sm);
 }
 
 .label {
   display: inline-flex;
   align-items: center;
-  padding: 0.25rem;
-  font-size: 0.875rem;
+  padding: var(--space-1);
+  font-size: var(--text-sm);
   color: color-mix(in oklab, currentColor 60%, transparent);
+}
+
+.submit {
+  margin-top: var(--space-4);
 }
