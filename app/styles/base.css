@@ -1,0 +1,12 @@
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-base-content);
+  background-color: var(--color-base-100);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+dialog {
+  color: inherit;
+}
