@@ -11,6 +11,7 @@ import { notificationContext } from "~/app/components/notification-provider";
 import { safeRedirectPath } from "~/app/utils/safe-redirect";
 import { Button } from "~/app/components/button";
 import { Input } from "~/app/components/form";
+import styles from "./login.module.css";
 
 type Inputs = {
   email: string;
@@ -97,14 +98,14 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="grid h-screen w-full place-content-center">
-      <Card className="w-96 shadow-xl">
+    <div className={styles.page}>
+      <Card className={styles.card}>
         <CardBody>
           <CardTitle>
             {isLoginMode ? "Sign In to BBLO" : "Create Account"}
           </CardTitle>
           <form
-            className="flex flex-col gap-2"
+            className={styles.form}
             onSubmit={
               isLoginMode
                 ? loginForm.handleSubmit(handleLogin)
@@ -157,7 +158,7 @@ export default function LoginPage() {
           </form>
           <Button onClick={handleDiscordSignin}>
             <svg
-              className="mr-2 h-6 w-6"
+              className={styles.discordIcon}
               xmlns="http://www.w3.org/2000/svg"
               xmlnsXlink="http://www.w3.org/1999/xlink"
               width="800px"
@@ -176,10 +177,13 @@ export default function LoginPage() {
             </svg>
             <span>Continue with Discord</span>
           </Button>
-          <div className="mt-4 text-center">
+          <div className={styles.switch}>
             <button
               type="button"
-              className={classNames(linkClassName({ hover: true }), "text-sm")}
+              className={classNames(
+                linkClassName({ hover: true }),
+                styles.switchButton,
+              )}
               onClick={() => setIsLoginMode(!isLoginMode)}
             >
               {isLoginMode

@@ -1,0 +1,33 @@
+.page {
+  display: grid;
+  place-content: center;
+  width: 100%;
+  height: 100vh;
+}
+
+.card {
+  width: var(--width-md);
+  box-shadow: var(--shadow-xl);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.discordIcon {
+  width: var(--space-6);
+  height: var(--space-6);
+  margin-right: var(--space-2);
+}
+
+.switch {
+  margin-top: var(--space-4);
+  text-align: center;
+}
+
+.switchButton {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm-leading);
+}
