@@ -1,5 +1,6 @@
 import FireButton from "./player-firer";
 import { Popup } from "./advancement-modal";
+import styles from "./advancement-modal.module.css";
 import { sppCostTable } from "~/app/utils/advancement";
 import { useState } from "react";
 import { Modal } from "~/app/components/modal";
@@ -86,7 +87,7 @@ export function PlayerActions({
           onRequestClose={() => setOpen(false)}
           title="Advance Player"
         >
-          <div className="whitespace-pre-wrap">
+          <div className={styles.preWrap}>
             <Popup
               player={player}
               skills={skills}

@@ -5,6 +5,7 @@ import { useFetcher } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
 import { Button } from "~/app/components/button";
 import { Join } from "~/app/components/join";
+import styles from "./team-page.module.css";
 
 type Props = { teamId: string; currentSong?: string; isEditable: boolean };
 
@@ -56,9 +57,9 @@ export default function SongControls({
   return (
     <div>
       {currentSong !== undefined ? (
-        <div className="flex items-center gap-2">
+        <div className={styles.song}>
           <span>Touchdown song: {currentSong}</span>
-          <audio controls src={`/songs/${teamId}`} className="max-w-xs">
+          <audio controls src={`/songs/${teamId}`} className={styles.audio}>
             Your browser does not support the audio element.
           </audio>
         </div>

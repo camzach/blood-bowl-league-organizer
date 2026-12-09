@@ -3,13 +3,10 @@
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.25rem;
+  gap: var(--space-1);
+  padding: var(--space-1);
   /* Field radius plus the padding, so the tabs nest concentrically. */
-  border-radius: calc(
-    min(calc(var(--size-field, 0.25rem) * 5), var(--radius-field)) +
-      min(0.25rem, calc(3 * var(--radius-field)))
-  );
+  border-radius: calc(var(--radius-field) + var(--space-1));
   background-color: var(--color-base-200);
 }
 
@@ -17,14 +14,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: calc(var(--size-field, 0.25rem) * 10);
-  padding-inline: 0.25rem;
-  border: 1px solid transparent;
+  height: var(--space-10);
+  padding-inline: var(--space-1);
+  border: var(--border-width) solid transparent;
   border-radius: var(--radius-field);
   background: none;
   color: var(--color-muted);
   font: inherit;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   user-select: none;
   cursor: pointer;
   transition: var(--transition-colors);
@@ -34,15 +31,15 @@
   }
 
   &:focus-visible {
-    outline: 2px solid;
-    outline-offset: 2px;
+    outline: var(--focus-ring-width) solid;
+    outline-offset: var(--focus-ring-offset);
   }
 
   &[aria-selected="true"] {
     color: var(--color-base-content);
     background-color: var(--color-base-100);
     box-shadow:
-      0 1px oklch(100% 0 0 / 0.1) inset,
+      0 1px var(--color-shine) inset,
       0 1px 1px -1px color-mix(in oklab, var(--color-neutral) 50%, transparent),
       0 1px 6px -4px color-mix(in oklab, var(--color-neutral) 100%, transparent);
   }
@@ -55,7 +52,42 @@
 
 .divider {
   align-self: stretch;
-  width: 1rem;
+  width: var(--space-4);
   background: linear-gradient(var(--color-divider), var(--color-divider))
-    center / 0.125rem 100% no-repeat;
+    center / var(--border-width-thick) 100% no-repeat;
+}
+
+.pendingSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.buttonRow {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.buttonWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.fallbackSelect {
+  width: 100%;
+  max-width: var(--width-sm);
+}
+
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.skillButton {
+  line-height: var(--space-4);
+}
+.preWrap {
+  white-space: pre-wrap;
 }

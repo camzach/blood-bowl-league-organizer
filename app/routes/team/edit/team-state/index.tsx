@@ -19,7 +19,7 @@ export default function TeamState({
   blocked = false,
 }: Props) {
   return (
-    <div className="my-2 inline-flex flex-col gap-2">
+    <div className={styles.stateRoot}>
       <ol className={styles.steps} aria-label="Team setup steps">
         {state === "draft" ? (
           <>

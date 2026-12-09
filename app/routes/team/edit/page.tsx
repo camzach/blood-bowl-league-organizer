@@ -17,6 +17,7 @@ import type fetchTeam from "../fetch-team";
 
 import { Route } from "./+types/page";
 import { data, redirect } from "react-router";
+import styles from "../view/team-page.module.css";
 
 const EDITABLE_STATES: TeamStateType[] = [
   "draft",
@@ -121,7 +122,7 @@ export default function EditTeam({ loaderData }: Route.ComponentProps) {
 
   return (
     <>
-      <h1 className="text-4xl">{team.name}</h1>
+      <h1 className={styles.title}>{team.name}</h1>
       {(team.state === "draft" ||
         team.state === "hiring" ||
         team.state === "firing" ||
@@ -135,7 +136,7 @@ export default function EditTeam({ loaderData }: Route.ComponentProps) {
           )}
         />
       )}
-      <div className="my-4 flex flex-col text-lg">
+      <div className={styles.summary}>
         <span>TV - {calculateTV(team).toLocaleString()}</span>
         <span>
           Current TV -{" "}
@@ -194,7 +195,7 @@ export default function EditTeam({ loaderData }: Route.ComponentProps) {
           },
         ]}
       />
-      <div className="my-2">
+      <div className={styles.section}>
         <PlayerHirer
           disabled={!canHire}
           positions={team.roster.rosterSlots

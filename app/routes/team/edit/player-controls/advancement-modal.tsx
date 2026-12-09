@@ -172,9 +172,9 @@ export function Popup({ player, skills, skillRelations, teamId }: Props) {
   return (
     <>
       {player.pendingRandomSkill && (
-        <div className="flex flex-col gap-2">
+        <div className={styles.pendingSection}>
           <p>Choose one of the following random skills:</p>
-          <div className="flex gap-2">
+          <div className={styles.buttonRow}>
             <Button
               type="button"
               variant="primary"
@@ -203,12 +203,12 @@ export function Popup({ player, skills, skillRelations, teamId }: Props) {
         </div>
       )}
       {player.pendingRandomStat && (
-        <div className="flex flex-col gap-2">
+        <div className={styles.pendingSection}>
           <p>
             You rolled a {player.pendingRandomStat.roll} for a stat increase.
             Choose one of the following:
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className={styles.buttonWrap}>
             {characteristicsByRoll[player.pendingRandomStat.roll - 1].map(
               (stat) => (
                 <Button
@@ -229,9 +229,9 @@ export function Popup({ player, skills, skillRelations, teamId }: Props) {
           </div>
           <Divider>OR</Divider>
           <p>Choose a new skill</p>
-          <div className="flex gap-2">
+          <div className={styles.buttonRow}>
             <Select
-              className="w-full max-w-xs"
+              className={styles.fallbackSelect}
               value={fallbackSkill ?? ""}
               onChange={(e) => setFallbackSkill(e.target.value)}
             >
@@ -336,12 +336,13 @@ export function Popup({ player, skills, skillRelations, teamId }: Props) {
           </div>
           <Divider flush />
           {tab !== "stat" && (
-            <div className="gap-2">
-              <div className="grid grid-cols-4 gap-2">
+            <div>
+              <div className={styles.skillsGrid}>
                 {skillsByCategory[tab].map((s) => (
                   <Button
+                    key={s.name}
                     type="button"
-                    className="leading-4"
+                    className={styles.skillButton}
                     outline={player.skills.some((ps) => ps.name === s.name)}
                     disabled={
                       hasPending ||
@@ -362,7 +363,6 @@ export function Popup({ player, skills, skillRelations, teamId }: Props) {
                   type="button"
                   variant="secondary"
                   wide
-                  className="mx-auto"
                   onClick={purchaseRandom}
                   disabled={hasPending || !canTakeRandom}
                 >
@@ -374,7 +374,7 @@ export function Popup({ player, skills, skillRelations, teamId }: Props) {
             </div>
           )}
           {tab === "stat" && (
-            <div className="gap-2">
+            <div>
               <Button
                 type="button"
                 variant="secondary"

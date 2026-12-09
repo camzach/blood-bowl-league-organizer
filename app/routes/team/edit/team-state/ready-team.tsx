@@ -53,7 +53,7 @@ export default function ReadyButton({ teamId, treasury }: Props) {
           onRequestClose={() => setShowResult(false)}
           title="Expensive Mistakes Result"
         >
-          <div className="flex flex-col">
+          <div className={styles.mistakeResult}>
             <Die result={result.expensiveMistakeRoll} />
             {result.expensiveMistake}
             {" - Lost "}
@@ -76,10 +76,10 @@ export default function ReadyButton({ teamId, treasury }: Props) {
         onRequestClose={() => setWarningOpen(false)}
         title="Expensive Mistakes Warning"
       >
-        <p className="mb-3">
+        <p className={styles.paragraph}>
           Warning: You have more than {tableOffset}00k in your treasury!
         </p>
-        <p className="mb-3">
+        <p className={styles.paragraph}>
           You are at risk of losing money to Expensive Mistakes. Spend some more
           to reduce your risk.
         </p>
@@ -103,11 +103,11 @@ export default function ReadyButton({ teamId, treasury }: Props) {
             })}
           </tbody>
         </BaseTable>
-        <div className="flex w-full gap-4">
+        <div className={styles.buttonRow}>
           <Button
             type="button"
             variant="warning"
-            className="flex-1"
+            className={styles.buttonGrow}
             onClick={() => {
               setWarningOpen(false);
               fetcher.submit(
@@ -126,7 +126,7 @@ export default function ReadyButton({ teamId, treasury }: Props) {
           <Button
             type="button"
             variant="primary"
-            className="flex-1"
+            className={styles.buttonGrow}
             onClick={() => setWarningOpen(false)}
           >
             Return to Editor
