@@ -126,7 +126,7 @@ export default function InjuryButton({
         onRequestClose={() => setIsOpen(false)}
         title="Record Casualty"
       >
-        <div className="form-control">
+        <div>
           <label>
             Injured Player:
             <Select size="sm" {...register("injuredPlayer")}>
