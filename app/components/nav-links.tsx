@@ -9,9 +9,15 @@ export default function NavLinks(props: {
   teams: Array<{ name: string; id: string }>;
   showPlayoffsLink: boolean;
   isAdmin: boolean;
+  onNavigate?: () => void;
 }) {
   return (
-    <ul className={classNames(styles.menu, styles.horizontal)}>
+    <ul
+      className={classNames(styles.menu, styles.horizontal)}
+      onClick={(e) => {
+        if ((e.target as HTMLElement).closest("a")) props.onNavigate?.();
+      }}
+    >
       <li>
         <NavDropdown title="Codex">
           <li>

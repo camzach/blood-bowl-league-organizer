@@ -10,7 +10,8 @@ import SignoutButton from "./components/signout-button";
 import UserMenu from "./components/user-menu";
 import { eq } from "drizzle-orm";
 import { bracketGame } from "~/db/schema";
-import { useId } from "react";
+import { useState } from "react";
+import styles from "./primary-layout.module.css";
 import { isLeagueAdmin, type ActiveLeague } from "./utils/permissions";
 import { loginRedirectUrl } from "./utils/login-redirect";
 
@@ -107,31 +108,35 @@ export async function loader({ context, request }: Route.LoaderArgs) {
 }
 
 export default function RootLayout({ loaderData }: Route.ComponentProps) {
-  const drawerId = useId();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const { user, teams, activeLeague, userLeagues, activeSeason } = loaderData;
 
   return (
-    <div className="drawer">
-      <input id={drawerId} type="checkbox" className="drawer-toggle" />
-      <div className="drawer-content">
-        <header className="navbar px-4">
-          <div className="navbar-start md:hidden">
-            <label htmlFor={drawerId} className="text-5xl">
+    <div className={styles.drawer}>
+      <div className={styles.content}>
+        <header className={styles.navbar}>
+          <div className={styles.start}>
+            <button
+              type="button"
+              className={styles.menuToggle}
+              aria-label="Open sidebar"
+              onClick={() => setSidebarOpen(true)}
+            >
               ≡
-            </label>
+            </button>
           </div>
-          <span className="max-sm:navbar-center md:navbar-start text-3xl">
+          <span className={styles.brand}>
             <Link to={"/"}>BBLO</Link>
           </span>
-          <nav className="navbar-center hidden gap-3 md:flex">
+          <nav className={styles.desktopNav}>
             <NavLinks
               teams={teams}
               showPlayoffsLink={(activeSeason?.totalBracketGames ?? 0) > 0}
               isAdmin={loaderData.isLeagueAdmin}
             />
           </nav>
-          <span className="navbar-end">
+          <span className={styles.end}>
             <UserMenu initial={user.name[0].toUpperCase()}>
               <LeagueSelector
                 leagues={userLeagues}
@@ -142,21 +147,22 @@ export default function RootLayout({ loaderData }: Route.ComponentProps) {
             </UserMenu>
           </span>
         </header>
-        <main className="p-4">
+        <main className={styles.main}>
           <Outlet />
         </main>
       </div>
-      <div className="drawer-side">
-        <label
-          htmlFor={drawerId}
-          aria-label="close sidebar"
-          className="drawer-overlay"
-        ></label>
-        <nav className="menu bg-base-200 text-base-content min-h-full w-fit p-4">
+      <div className={styles.side} data-open={sidebarOpen ? "true" : "false"}>
+        <div
+          className={styles.overlay}
+          role="presentation"
+          onClick={() => setSidebarOpen(false)}
+        />
+        <nav className={styles.panel}>
           <NavLinks
             teams={teams}
             showPlayoffsLink={(activeSeason?.totalBracketGames ?? 0) > 0}
             isAdmin={loaderData.isLeagueAdmin}
+            onNavigate={() => setSidebarOpen(false)}
           />
         </nav>
       </div>
