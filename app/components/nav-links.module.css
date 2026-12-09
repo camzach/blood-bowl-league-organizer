@@ -1,0 +1,61 @@
+.menu {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  width: fit-content;
+  margin: 0;
+  padding: 0.5rem;
+  list-style: none;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+
+  & li {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    align-items: stretch;
+    position: relative;
+  }
+
+  & li > a,
+  & li > button {
+    display: block;
+    padding: 0.375rem 0.75rem;
+    border: 0;
+    border-radius: var(--radius-field);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+  }
+
+  & li > a:hover,
+  & li > button:hover,
+  & li > a:focus-visible,
+  & li > button:focus-visible {
+    background-color: color-mix(
+      in oklab,
+      var(--color-base-content) 10%,
+      transparent
+    );
+    outline: none;
+  }
+
+  & li > a:active,
+  & li > a[aria-current]:not([aria-current="false"]) {
+    color: var(--color-neutral-content);
+    background-color: var(--color-neutral);
+  }
+}
+
+@media (min-width: 48rem) {
+  .horizontal {
+    flex-direction: row;
+  }
+}

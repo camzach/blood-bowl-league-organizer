@@ -1,7 +1,9 @@
 "use client";
 
 import { Link } from "react-router";
+import classNames from "classnames";
 import NavDropdown from "./nav-dropdown";
+import styles from "./nav-links.module.css";
 
 export default function NavLinks(props: {
   teams: Array<{ name: string; id: string }>;
@@ -9,7 +11,7 @@ export default function NavLinks(props: {
   isAdmin: boolean;
 }) {
   return (
-    <ul className="menu md:menu-horizontal text-xl">
+    <ul className={classNames(styles.menu, styles.horizontal)}>
       <li>
         <NavDropdown title="Codex">
           <li>

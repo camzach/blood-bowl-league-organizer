@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, type PropsWithChildren } from "react";
+import styles from "./nav-dropdown.module.css";
 
 type Props = {
   title: string;
@@ -15,7 +16,11 @@ export default function NavDropdown({
 
   return (
     <>
-      <button popoverTarget={id} style={{ anchorName } as React.CSSProperties}>
+      <button
+        type="button"
+        popoverTarget={id}
+        style={{ anchorName } as React.CSSProperties}
+      >
         {title}
       </button>
       <ul
@@ -27,14 +32,8 @@ export default function NavDropdown({
             e.currentTarget.hidePopover();
           }
         }}
-        className="bg-base-200 z-1 w-max max-w-xs p-2 shadow-xl"
-        style={
-          {
-            positionAnchor: anchorName,
-            top: "anchor(bottom)",
-            left: "anchor(left)",
-          } as React.CSSProperties
-        }
+        className={styles.popover}
+        style={{ positionAnchor: anchorName } as React.CSSProperties}
       >
         {children}
       </ul>
