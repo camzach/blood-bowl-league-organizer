@@ -1,0 +1,4 @@
+.roll {
+  font-size: var(--text-4xl);
+  line-height: var(--text-4xl-leading);
+}

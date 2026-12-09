@@ -46,7 +46,7 @@ export default function Game({ loaderData }: Route.ComponentProps) {
     case "complete": {
       const { game } = loaderData;
       return (
-        <div className="grid w-full place-items-center">
+        <div className={completeStyles.completeWrapper}>
           <BaseTable className={completeStyles.completeTable}>
             <thead>
               <tr>

@@ -3,6 +3,7 @@ import { Button, buttonClassName } from "~/app/components/button";
 import { Die } from "~/app/components/die";
 import { Link, useFetcher } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
+import styles from "./scheduled.module.css";
 
 export function PlayButton({ gameId }: { gameId: string }) {
   const fetcher = useFetcher();
@@ -15,19 +16,19 @@ export function PlayButton({ gameId }: { gameId: string }) {
   if (result?.success && result.data) {
     return (
       <>
-        <span className="text-4xl">
+        <span className={styles.roll}>
           <Die result={result.data.fairweatherFansHome} />+
           {result.data.fanFactorHome - result.data.fairweatherFansHome}=
           {result.data.fanFactorHome}
         </span>
         <br />
-        <span className="text-4xl">
+        <span className={styles.roll}>
           <Die result={result.data.fairweatherFansAway} />+
           {result.data.fanFactorAway - result.data.fairweatherFansAway}=
           {result.data.fanFactorAway}
         </span>
         <br />
-        <span className="text-4xl">
+        <span className={styles.roll}>
           <Die result={result.data.weatherRoll[0]} />
           <Die result={result.data.weatherRoll[1]} />
           {"=>"}

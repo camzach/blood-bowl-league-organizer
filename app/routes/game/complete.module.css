@@ -6,3 +6,9 @@
     border-bottom: 0;
   }
 }
+
+.completeWrapper {
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
