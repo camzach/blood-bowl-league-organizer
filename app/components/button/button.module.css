@@ -1,11 +1,9 @@
 .button {
-  --size: 2.5rem;
-  --pad: 1rem;
-  --font-size: 0.875rem;
-  /* Filled colors. Color variants below override these. */
+  --size: var(--space-10);
+  --pad: var(--space-4);
+  --font-size: var(--text-sm);
   --color: var(--color-base-200);
   --fg: var(--color-base-content);
-  /* Outline colors: text/border, and what the button fills with on hover. */
   --tint: var(--color-base-content);
   --tint-hover-bg: var(--color-hover);
   --tint-hover-fg: var(--color-base-content);
@@ -14,22 +12,19 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  gap: 0.375rem;
+  gap: var(--space-1-5);
   height: var(--size);
   padding-inline: var(--pad);
   font-size: var(--font-size);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   text-align: center;
   cursor: pointer;
   user-select: none;
-  touch-action: manipulation;
 
   color: var(--fg);
   background-color: var(--color);
   border: var(--border-width) solid color-mix(in oklab, var(--color), black 5%);
-  /* Corners can be overridden individually (e.g. by joined groups) via
-     --button-radius-{ss,se,es,ee}; custom properties avoid depending on
-     stylesheet order, unlike overriding border-radius directly. */
+  /* Joined groups override single corners through --button-radius-*. */
   --radius: var(--radius-field);
   border-start-start-radius: var(--button-radius-ss, var(--radius));
   border-start-end-radius: var(--button-radius-se, var(--radius));
@@ -40,8 +35,8 @@
     translate var(--duration-normal) var(--ease-standard);
 
   &:focus-visible {
-    outline: 2px solid var(--tint);
-    outline-offset: 2px;
+    outline: var(--focus-ring-width) solid var(--tint);
+    outline-offset: var(--focus-ring-offset);
   }
 
   @media (hover: hover) {
@@ -63,7 +58,6 @@
   }
 }
 
-/* Colors */
 .primary {
   --color: var(--color-primary);
   --fg: var(--color-primary-content);
@@ -107,7 +101,6 @@
   --tint-hover-fg: var(--color-error-content);
 }
 
-/* Outline: transparent with a colored border and text, fills on hover. */
 .outline {
   color: var(--tint);
   background-color: transparent;
@@ -130,14 +123,12 @@
   }
 }
 
-/* Sizes */
 .sm {
-  --size: 2rem;
-  --pad: 0.75rem;
-  --font-size: 0.75rem;
+  --size: var(--space-8);
+  --pad: var(--space-3);
+  --font-size: var(--text-xs);
 }
 
-/* Shapes */
 .square,
 .circle {
   width: var(--size);
@@ -154,5 +145,5 @@
 
 .wide {
   width: 100%;
-  max-width: 16rem;
+  max-width: var(--width-xs);
 }
