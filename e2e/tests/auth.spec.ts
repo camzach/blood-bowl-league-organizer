@@ -138,7 +138,7 @@ test.describe("sign up and sign in", () => {
     await signUp(page, creds);
     await expect(page).toHaveURL(/\/$/);
 
-    await page.getByRole("button", { name: "User menu" }).hover();
+    await page.getByRole("button", { name: "User menu" }).click();
     await page.getByRole("button", { name: "Sign Out" }).click();
     await expect(page).toHaveURL(/\/login$/);
 
@@ -160,7 +160,7 @@ test.describe("sign up and sign in", () => {
     const creds = newCredentials();
     await signUp(page, creds);
     await expect(page).toHaveURL(/\/$/);
-    await page.getByRole("button", { name: "User menu" }).hover();
+    await page.getByRole("button", { name: "User menu" }).click();
     await page.getByRole("button", { name: "Sign Out" }).click();
     await expect(page).toHaveURL(/\/login$/);
 
