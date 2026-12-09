@@ -1,10 +1,9 @@
-import classNames from "classnames";
 import { Input, FileInput } from "~/app/components/form";
-import { useState } from "react";
 import { useFetcher } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
 import { Button } from "~/app/components/button";
 import { Join } from "~/app/components/join";
+import PopupButton from "~/app/components/popup-button";
 import styles from "./team-page.module.css";
 
 type Props = { teamId: string; currentSong?: string; isEditable: boolean };
@@ -14,7 +13,6 @@ export default function SongControls({
   currentSong,
   isEditable,
 }: Props) {
-  const [showForm, setShowForm] = useState(false);
   const fetcher = useFetcher();
 
   useFetcherErrorNotification(fetcher);
@@ -24,23 +22,11 @@ export default function SongControls({
   if (isSubmitting) return <div>Submitting song...</div>;
 
   const editor = (
-    <>
-      <span
-        className={classNames([
-          "mx-1 inline-block h-full w-0 border-4 border-transparent",
-          !showForm && "border-l-current",
-          showForm && "-translate-y-1/3 border-r-current",
-        ])}
-        onClick={() => {
-          setShowForm((o) => !o);
-        }}
-      />
+    <PopupButton buttonText="Change Touchdown Song" outline>
       <fetcher.Form
         method="post"
         action={`/team/${teamId}/song`}
         encType="multipart/form-data"
-        className={showForm ? "" : "hidden"}
-        onSubmit={() => setShowForm(false)}
       >
         <input type="hidden" name="teamId" value={teamId} />
         <Join orientation="vertical">
@@ -51,7 +37,7 @@ export default function SongControls({
           </Button>
         </Join>
       </fetcher.Form>
-    </>
+    </PopupButton>
   );
 
   return (
