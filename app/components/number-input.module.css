@@ -1,8 +1,13 @@
+/* The buttons come before the input in the DOM (for tab order), so the input
+   must not be positioned or it would paint over them. */
+.input {
+  position: static;
+}
+
 .down {
   position: absolute;
   top: 0;
   left: 0;
-  z-index: 10;
   --button-radius-se: 0;
   --button-radius-ee: 0;
 }
@@ -11,7 +16,6 @@
   position: absolute;
   top: 0;
   right: 0;
-  z-index: 10;
   --button-radius-ss: 0;
   --button-radius-es: 0;
 }

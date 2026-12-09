@@ -22,15 +22,12 @@
   border: 1px solid transparent;
   border-radius: var(--radius-field);
   background: none;
-  color: color-mix(in oklab, var(--color-base-content) 50%, transparent);
+  color: var(--color-muted);
   font: inherit;
   font-size: 0.875rem;
   user-select: none;
   cursor: pointer;
-  transition:
-    color 0.2s,
-    background-color 0.2s,
-    border-color 0.2s;
+  transition: var(--transition-colors);
 
   &:hover:not(:disabled) {
     color: var(--color-base-content);
@@ -39,7 +36,6 @@
   &:focus-visible {
     outline: 2px solid;
     outline-offset: 2px;
-    z-index: 1;
   }
 
   &[aria-selected="true"] {
@@ -60,9 +56,6 @@
 .divider {
   align-self: stretch;
   width: 1rem;
-  background: linear-gradient(
-      color-mix(in oklab, var(--color-base-content) 10%, transparent),
-      color-mix(in oklab, var(--color-base-content) 10%, transparent)
-    )
+  background: linear-gradient(var(--color-divider), var(--color-divider))
     center / 0.125rem 100% no-repeat;
 }

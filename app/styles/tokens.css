@@ -30,8 +30,44 @@
   /* Elevation */
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.1);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --shadow-xl:
     0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+  /* Motion & timing */
+  --duration-fast: 0.15s;
+  --duration-normal: 0.2s;
+  --duration-slow: 0.3s;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: ease-out;
+  --transition-colors:
+    color var(--duration-normal) var(--ease-standard),
+    background-color var(--duration-normal) var(--ease-standard),
+    border-color var(--duration-normal) var(--ease-standard);
+
+  /* Common interactive states & overlays */
+  --color-hover: color-mix(
+    in oklab,
+    var(--color-base-content) 10%,
+    transparent
+  );
+  --color-muted: color-mix(
+    in oklab,
+    var(--color-base-content) 50%,
+    transparent
+  );
+  --color-disabled: color-mix(
+    in oklab,
+    var(--color-base-content) 20%,
+    transparent
+  );
+  --color-divider: color-mix(
+    in oklab,
+    var(--color-base-content) 10%,
+    transparent
+  );
+  --color-backdrop: oklch(0% 0 0 / 0.4);
 
   /* Semantic colors shared by both schemes */
   --color-secondary: oklch(65% 0.241 354.308);

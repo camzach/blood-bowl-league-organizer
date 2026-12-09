@@ -16,7 +16,7 @@
   background-color: var(--color-base-100);
   border: 0;
   border-radius: var(--radius-box);
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+  box-shadow: var(--shadow-md);
 }
 
 /* Only set display while open, or it would override the popover's display:none. */
@@ -37,15 +37,11 @@
   font: inherit;
   font-size: 0.875rem;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: var(--transition-colors);
 }
 
 .popover select:hover,
 .popover select:focus-visible {
-  background-color: color-mix(
-    in oklab,
-    var(--color-base-content) 10%,
-    transparent
-  );
+  background-color: var(--color-hover);
   outline: none;
 }

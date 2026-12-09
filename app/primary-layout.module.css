@@ -15,8 +15,8 @@
   display: flex;
   align-items: center;
   width: 100%;
-  min-height: 4rem;
-  padding: 0.5rem 1rem;
+  min-height: var(--space-16);
+  padding: var(--space-2) var(--space-4);
 }
 
 .start,
@@ -40,7 +40,7 @@
   background: none;
   color: inherit;
   font: inherit;
-  font-size: 3rem;
+  font-size: var(--text-5xl);
   line-height: 1;
   cursor: pointer;
 }
@@ -49,25 +49,24 @@
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
-  font-size: 1.875rem;
-  line-height: 2.25rem;
+  font-size: var(--text-3xl);
+  line-height: var(--text-3xl-leading);
 }
 
 .desktopNav {
   display: none;
   flex-shrink: 0;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--space-3);
 }
 
 .main {
-  padding: 1rem;
+  padding: var(--space-4);
 }
 
 .side {
   position: fixed;
   inset: 0 auto 0 0;
-  z-index: 10;
   display: grid;
   width: 100%;
   height: 100dvh;
@@ -77,8 +76,8 @@
   visibility: hidden;
   opacity: 0;
   transition:
-    opacity 0.2s ease-out 0.1s,
-    visibility 0.3s ease-out 0.1s;
+    opacity var(--duration-normal) var(--ease-out) var(--delay-short),
+    visibility var(--duration-slow) var(--ease-out) var(--delay-short);
   place-items: flex-start start;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
@@ -99,18 +98,18 @@
   position: sticky;
   top: 0;
   place-self: stretch;
-  background-color: oklch(0% 0 0 / 0.4);
+  background-color: var(--color-backdrop);
   cursor: pointer;
 }
 
 .panel {
   min-height: 100%;
   width: fit-content;
-  padding: 1rem;
+  padding: var(--space-4);
   color: var(--color-base-content);
   background-color: var(--color-base-200);
   translate: -100%;
-  transition: translate 0.3s ease-out;
+  transition: translate var(--duration-slow) var(--ease-out);
   will-change: transform;
 }
 

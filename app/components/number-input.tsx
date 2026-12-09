@@ -63,7 +63,10 @@ export function NumberInput({
         </Button>
         <input
           disabled={disabled}
-          className="input input-sm w-full px-12 text-center"
+          className={classNames(
+            "input input-sm w-full px-12 text-center",
+            styles.input,
+          )}
           style={{ appearance: "textfield" }}
           id={id}
           aria-label={label}
