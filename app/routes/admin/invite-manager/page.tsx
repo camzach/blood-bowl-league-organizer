@@ -12,6 +12,8 @@ import { Button } from "~/app/components/button";
 import { Join } from "~/app/components/join";
 import { BaseTable } from "~/app/components/table";
 import { Input } from "~/app/components/form";
+import { PageTitle } from "~/app/components/page-title";
+import styles from "../admin.module.css";
 
 export async function loader({ context, request }: Route.LoaderArgs) {
   const leagueId = context.get(activeLeagueContext)?.id;
@@ -60,8 +62,8 @@ export default function InviteManagerPage({
   useFetcherErrorNotification(revokeFetcher);
 
   return (
-    <div className="flex flex-col">
-      <h1 className="mb-4 text-2xl font-bold">Manage Invites</h1>
+    <div className={styles.page}>
+      <PageTitle>Manage Invites</PageTitle>
 
       <form
         noValidate
@@ -83,7 +85,7 @@ export default function InviteManagerPage({
           },
         )}
       >
-        <Join className="mb-4">
+        <Join className={styles.form}>
           <Input
             aria-label="User email"
             placeholder="User email"
@@ -108,7 +110,7 @@ export default function InviteManagerPage({
         <p>No active invite codes.</p>
       ) : (
         <div>
-          <h3 className="mb-2 text-lg font-semibold">Active Invite Codes:</h3>
+          <h3 className={styles.sectionTitle}>Active Invite Codes:</h3>
           <BaseTable zebra>
             <thead>
               <tr>

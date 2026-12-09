@@ -7,6 +7,8 @@ import ScheduleEditor from "./index";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
 import { Button } from "~/app/components/button";
 import { Join } from "~/app/components/join";
+import { PageTitle } from "~/app/components/page-title";
+import styles from "../admin.module.css";
 
 export async function loader({ context }: Route.LoaderArgs) {
   const leagueId = context.get(activeLeagueContext)?.id;
@@ -63,14 +65,14 @@ export default function ScheduleManagerPage({
   const isEnding = endSeasonFetcher.state !== "idle";
 
   return (
-    <div className="flex flex-col">
-      <h1 className="mb-4 text-2xl font-bold">Season Management</h1>
+    <div className={styles.page}>
+      <PageTitle>Season Management</PageTitle>
 
       {draftTeams.length > 0 && (
-        <Alert variant="warning" className="mb-5">
+        <Alert variant="warning" className={styles.alert}>
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            className="h-6 w-6 shrink-0 stroke-current"
+            className={styles.alertIcon}
             fill="none"
             viewBox="0 0 24 24"
           >
@@ -88,7 +90,7 @@ export default function ScheduleManagerPage({
         </Alert>
       )}
 
-      <Join className="mb-5">
+      <Join className={styles.actions}>
         <Button
           type="button"
           variant="primary"

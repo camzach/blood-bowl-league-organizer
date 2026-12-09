@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState } from "react";
 import { notificationContext } from "~/app/components/notification-provider";
 import { Button } from "~/app/components/button";
+import { PageTitle } from "~/app/components/page-title";
 
 export default function DiscordGuildLinkerPage() {
   const sendNotification = useContext(notificationContext);
@@ -44,7 +45,7 @@ export default function DiscordGuildLinkerPage() {
 
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold">Discord Integration</h1>
+      <PageTitle>Discord Integration</PageTitle>
       <Button
         variant="primary"
         onClick={() => {

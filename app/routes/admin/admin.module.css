@@ -1,0 +1,30 @@
+.page {
+  display: flex;
+  flex-direction: column;
+}
+
+.form {
+  margin-bottom: var(--space-4);
+}
+
+.sectionTitle {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-lg);
+  line-height: var(--text-lg-leading);
+  font-weight: var(--font-weight-semibold);
+}
+
+.alert {
+  margin-bottom: var(--space-5);
+}
+
+.alertIcon {
+  width: var(--space-6);
+  height: var(--space-6);
+  flex-shrink: 0;
+  stroke: currentColor;
+}
+
+.actions {
+  margin-bottom: var(--space-5);
+}
