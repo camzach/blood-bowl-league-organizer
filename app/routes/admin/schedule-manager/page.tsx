@@ -1,3 +1,4 @@
+import { Alert } from "~/app/components/alert";
 import { activeLeagueContext } from "~/app/primary-layout";
 import type { Route } from "./+types/page";
 import { redirect, useFetcher } from "react-router";
@@ -66,7 +67,7 @@ export default function ScheduleManagerPage({
       <h1 className="mb-4 text-2xl font-bold">Season Management</h1>
 
       {draftTeams.length > 0 && (
-        <div className="alert alert-warning mb-5">
+        <Alert variant="warning" className="mb-5">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             className="h-6 w-6 shrink-0 stroke-current"
@@ -84,7 +85,7 @@ export default function ScheduleManagerPage({
             The following teams are still in draft mode:{" "}
             {draftTeams.map((t) => t.name).join(", ")}
           </span>
-        </div>
+        </Alert>
       )}
 
       <Join className="mb-5">

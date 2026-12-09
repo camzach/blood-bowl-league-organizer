@@ -1,0 +1,29 @@
+.alert {
+  --alert-color: var(--color-base-200);
+  --alert-fg: var(--color-base-content);
+
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: auto;
+  justify-content: start;
+  place-items: center start;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  padding-inline: var(--space-4);
+  border: var(--border-width) solid var(--alert-color);
+  border-radius: var(--radius-box);
+  background-color: var(--alert-color);
+  color: var(--alert-fg);
+  text-align: start;
+  font-size: var(--text-sm);
+  line-height: var(--text-sm-leading);
+
+  &:has(> :nth-child(2)) {
+    grid-template-columns: auto minmax(auto, 1fr);
+  }
+}
+
+.warning {
+  --alert-color: var(--color-warning);
+  --alert-fg: var(--color-warning-content);
+}
