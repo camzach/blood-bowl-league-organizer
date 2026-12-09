@@ -57,7 +57,7 @@ export function Modal({
           ✕
         </Button>
         {title && (
-          <h2 id={titleId} className="mb-4 text-2xl font-bold">
+          <h2 id={titleId} className={styles.title}>
             {title}
           </h2>
         )}
