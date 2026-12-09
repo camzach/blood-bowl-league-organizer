@@ -15,7 +15,7 @@ export default function RosterSelector({ rosters }: Props) {
     <>
       <select
         aria-label="Roster"
-        className="join-item select select-bordered"
+        className="select select-bordered"
         name="roster"
         value={roster.name}
         onChange={(e) => {
@@ -33,7 +33,7 @@ export default function RosterSelector({ rosters }: Props) {
       {roster.optionalSpecialRules.length > 0 && (
         <select
           aria-label="Special rule"
-          className="join-item select select-bordered"
+          className="select select-bordered"
           name="optionalRule"
         >
           {roster.optionalSpecialRules.map((opt) => (

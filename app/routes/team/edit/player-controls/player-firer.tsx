@@ -1,5 +1,6 @@
 import { useFetcher } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
+import { Button } from "~/app/components/button";
 
 type Props = {
   id: string;
@@ -17,8 +18,11 @@ export default function PlayerFirer({ id, teamId, disabled }: Props) {
 
   if (isSubmitting) return <>Firing...</>;
   return (
-    <button
-      className="btn btn-outline btn-secondary btn-sm"
+    <Button
+      type="button"
+      variant="secondary"
+      outline
+      size="sm"
       disabled={disabled}
       title={
         disabled
@@ -36,6 +40,6 @@ export default function PlayerFirer({ id, teamId, disabled }: Props) {
       }}
     >
       Fire!
-    </button>
+    </Button>
   );
 }

@@ -1,7 +1,6 @@
 import { Die } from "~/app/components/die";
 import { Modal } from "~/app/components/modal";
 import { useEffect, useState } from "react";
-import cx from "classnames";
 import useTooltip from "~/app/components/tooltip";
 import { useFetcher, useNavigate } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
@@ -9,6 +8,7 @@ import {
   expensiveMistakesTier,
   getExpensiveMistake,
 } from "~/app/utils/expensive-mistakes";
+import { Button } from "~/app/components/button";
 
 type Props = {
   teamId: string;
@@ -99,8 +99,10 @@ export default function ReadyButton({ teamId, treasury }: Props) {
           </tbody>
         </table>
         <div className="flex w-full gap-4">
-          <button
-            className="btn btn-warning flex-1"
+          <Button
+            type="button"
+            variant="warning"
+            className="flex-1"
             onClick={() => {
               setWarningOpen(false);
               fetcher.submit(
@@ -115,23 +117,23 @@ export default function ReadyButton({ teamId, treasury }: Props) {
             }}
           >
             Continue Anyways
-          </button>
-          <button
-            className="btn btn-primary flex-1"
+          </Button>
+          <Button
+            type="button"
+            variant="primary"
+            className="flex-1"
             onClick={() => setWarningOpen(false)}
           >
             Return to Editor
-          </button>
+          </Button>
         </div>
       </Modal>
       {isSubmitting ? (
         "Submitting..."
       ) : (
-        <button
-          className={cx(
-            "btn",
-            treasury >= 100000 ? "btn-warning" : "btn-primary",
-          )}
+        <Button
+          type="button"
+          variant={treasury >= 100000 ? "warning" : "primary"}
           onClick={() => {
             if (treasury >= 100000) {
               setWarningOpen(true);
@@ -144,7 +146,7 @@ export default function ReadyButton({ teamId, treasury }: Props) {
           }}
         >
           Ready for next game
-        </button>
+        </Button>
       )}
     </>
   );

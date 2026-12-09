@@ -6,9 +6,9 @@ import { Modal } from "~/app/components/modal";
 import type { TeamState } from "~/db/schema";
 import { skill, skillRelation } from "~/db/schema";
 import type fetchTeam from "../../fetch-team";
-import classNames from "classnames";
 import CaptainButton from "./captain-button";
 import HireButton from "./hire-button";
+import { Button } from "~/app/components/button";
 
 type Props = {
   player: NonNullable<Awaited<ReturnType<typeof fetchTeam>>>["players"][number];
@@ -40,18 +40,19 @@ export function PlayerActions({
   return (
     <>
       {state === "improving" ? (
-        <button
-          className={classNames(
-            "btn btn-sm",
+        <Button
+          type="button"
+          size="sm"
+          variant={
             player.pendingRandomStat || player.pendingRandomSkill
-              ? "btn-warning"
-              : "btn-accent",
-          )}
+              ? "warning"
+              : "accent"
+          }
           onClick={() => setOpen(true)}
           disabled={!canAdvance}
         >
           Spend SPP
-        </button>
+        </Button>
       ) : (
         <>
           {(player.membershipType === "journeyman" ||

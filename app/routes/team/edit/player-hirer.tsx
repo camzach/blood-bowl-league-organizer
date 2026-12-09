@@ -2,6 +2,8 @@
 import { ChangeEvent, useCallback, useState } from "react";
 import { useFetcher } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
+import { Button } from "~/app/components/button";
+import { Join } from "~/app/components/join";
 
 type Props = {
   positions: Array<{ name: string; cost: number }>;
@@ -54,10 +56,10 @@ export function PlayerHirer({
 
   return (
     <>
-      <div className="join">
+      <Join>
         <select
           aria-label="Position"
-          className="join-item select select-bordered"
+          className="select select-bordered"
           value={position}
           onChange={handlePositionSelect}
           disabled={disabled}
@@ -70,7 +72,7 @@ export function PlayerHirer({
         </select>
         <select
           aria-label="Player number"
-          className="join-item select select-bordered"
+          className="select select-bordered"
           value={number}
           onChange={handleNumberSelect}
           disabled={disabled}
@@ -79,8 +81,9 @@ export function PlayerHirer({
             <option key={n}>{n}</option>
           ))}
         </select>
-        <button
-          className="btn btn-primary join-item"
+        <Button
+          type="button"
+          variant="primary"
           onClick={() =>
             fetcher.submit(
               { action: "new", position, number: number.toString() },
@@ -90,8 +93,8 @@ export function PlayerHirer({
           disabled={disabled || isSubmitting}
         >
           HIRE!!!
-        </button>
-      </div>
+        </Button>
+      </Join>
     </>
   );
 }

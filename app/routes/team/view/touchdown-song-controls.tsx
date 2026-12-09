@@ -2,6 +2,8 @@ import classNames from "classnames";
 import { useState } from "react";
 import { useFetcher } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
+import { Button } from "~/app/components/button";
+import { Join } from "~/app/components/join";
 
 type Props = { teamId: string; currentSong?: string; isEditable: boolean };
 
@@ -35,26 +37,28 @@ export default function SongControls({
         method="post"
         action={`/team/${teamId}/song`}
         encType="multipart/form-data"
-        className={showForm ? "join join-vertical" : "hidden"}
+        className={showForm ? "" : "hidden"}
         onSubmit={() => setShowForm(false)}
       >
         <input type="hidden" name="teamId" value={teamId} />
-        <input
-          name="songName"
-          placeholder="Song name"
-          className="input join-item"
-          required
-        />
-        <input
-          name="file"
-          type="file"
-          accept="audio/*"
-          className="file-input join-item"
-          required
-        />
-        <button className="btn join-item" type="submit" disabled={isSubmitting}>
-          Submit
-        </button>
+        <Join orientation="vertical">
+          <input
+            name="songName"
+            placeholder="Song name"
+            className="input"
+            required
+          />
+          <input
+            name="file"
+            type="file"
+            accept="audio/*"
+            className="file-input"
+            required
+          />
+          <Button type="submit" disabled={isSubmitting}>
+            Submit
+          </Button>
+        </Join>
       </fetcher.Form>
     </>
   );

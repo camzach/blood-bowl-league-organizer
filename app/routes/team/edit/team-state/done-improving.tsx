@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useFetcher, useNavigate } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
+import { Button } from "~/app/components/button";
 
 type Props = {
   teamId: string;
@@ -28,8 +29,9 @@ export default function ReadyButton({ teamId, blocked = false }: Props) {
       {isSubmitting ? (
         "Submitting..."
       ) : (
-        <button
-          className="btn btn-primary"
+        <Button
+          type="button"
+          variant="primary"
           disabled={blocked}
           onClick={() => {
             fetcher.submit(
@@ -39,7 +41,7 @@ export default function ReadyButton({ teamId, blocked = false }: Props) {
           }}
         >
           Done improving players
-        </button>
+        </Button>
       )}
     </>
   );

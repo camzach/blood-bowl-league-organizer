@@ -7,6 +7,8 @@ import { Route } from "./+types/page";
 import { authContext } from "~/app/primary-layout";
 import { useFetcher } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
+import { Button } from "~/app/components/button";
+import { Join } from "~/app/components/join";
 
 export async function loader({ context }: Route.LoaderArgs) {
   const { user } = context.get(authContext)!;
@@ -41,27 +43,26 @@ export default function Component({ loaderData }: Route.ComponentProps) {
     <>
       <p>You do not have a team yet!</p>
       <br />
-      <createFetcher.Form
-        method="POST"
-        action="/team/new/create"
-        className="join flex"
-      >
-        <button
-          className="btn btn-primary join-item"
-          style={{ height: "auto" }}
-          disabled={createFetcher.state !== "idle"}
-        >
-          Create a new team
-        </button>
-        <div className="join join-item join-vertical">
-          <input
-            aria-label="Team name"
-            className="input join-item"
-            placeholder="Team Name"
-            name="name"
-          />
-          <RosterSelector rosters={rosters} />
-        </div>
+      <createFetcher.Form method="POST" action="/team/new/create">
+        <Join>
+          <Button
+            type="submit"
+            variant="primary"
+            style={{ height: "auto" }}
+            disabled={createFetcher.state !== "idle"}
+          >
+            Create a new team
+          </Button>
+          <Join orientation="vertical">
+            <input
+              aria-label="Team name"
+              className="input"
+              placeholder="Team Name"
+              name="name"
+            />
+            <RosterSelector rosters={rosters} />
+          </Join>
+        </Join>
       </createFetcher.Form>
       {inactiveTeams.length > 0 && (
         <>
@@ -69,28 +70,25 @@ export default function Component({ loaderData }: Route.ComponentProps) {
           <redraftFetcher.Form
             method="POST"
             action={`/team/${redraftTeamId}/edit/state`}
-            className="join"
           >
             <input type="hidden" name="action" value="redraft" />
-            <button
-              type="submit"
-              className="btn join-item"
-              disabled={redraftFetcher.state !== "idle"}
-            >
-              Redraft an existing team
-            </button>
-            <select
-              aria-label="Team to redraft"
-              className="join-item select select-accent"
-              value={redraftTeamId}
-              onChange={(e) => setRedraftTeamId(e.target.value)}
-            >
-              {inactiveTeams.map(({ id, name, rosterName }) => (
-                <option key={id} value={id}>
-                  {name} - {rosterName}
-                </option>
-              ))}
-            </select>
+            <Join>
+              <Button type="submit" disabled={redraftFetcher.state !== "idle"}>
+                Redraft an existing team
+              </Button>
+              <select
+                aria-label="Team to redraft"
+                className="select select-accent"
+                value={redraftTeamId}
+                onChange={(e) => setRedraftTeamId(e.target.value)}
+              >
+                {inactiveTeams.map(({ id, name, rosterName }) => (
+                  <option key={id} value={id}>
+                    {name} - {rosterName}
+                  </option>
+                ))}
+              </select>
+            </Join>
           </redraftFetcher.Form>
         </>
       )}
