@@ -1,0 +1,25 @@
+.container {
+  width: 100%;
+  margin-inline: auto;
+  padding: var(--space-4);
+
+  @media (min-width: 40rem) {
+    max-width: 40rem;
+  }
+
+  @media (min-width: 48rem) {
+    max-width: 48rem;
+  }
+
+  @media (min-width: 64rem) {
+    max-width: 64rem;
+  }
+
+  @media (min-width: 80rem) {
+    max-width: 80rem;
+  }
+
+  @media (min-width: 96rem) {
+    max-width: 96rem;
+  }
+}

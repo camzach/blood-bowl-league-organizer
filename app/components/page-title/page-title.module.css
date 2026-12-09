@@ -1,0 +1,6 @@
+.title {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-2xl);
+  line-height: var(--text-2xl-leading);
+  font-weight: var(--font-weight-bold);
+}
