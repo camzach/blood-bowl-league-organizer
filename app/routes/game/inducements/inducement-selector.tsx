@@ -1,6 +1,7 @@
 import { NumberInput } from "~/app/components/number-input";
 import { groupStars, isStarDisabled } from "./star-selection";
 import type { SelectableStar } from "./star-selection";
+import styles from "./inducement-selector.module.css";
 
 type Props = {
   inducements: Array<{ name: string; max: number; price: number }>;
@@ -39,7 +40,7 @@ export default function InducementSelector({
 
   return (
     <>
-      <ul className="menu w-full p-0">
+      <ul className={styles.list}>
         {groupStars(stars).map((group) =>
           group.length === 1 ? (
             <li key={group[0].name}>{renderStar(group[0])}</li>
