@@ -1,0 +1,17 @@
+.down {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  --button-radius-se: 0;
+  --button-radius-ee: 0;
+}
+
+.up {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 10;
+  --button-radius-ss: 0;
+  --button-radius-es: 0;
+}

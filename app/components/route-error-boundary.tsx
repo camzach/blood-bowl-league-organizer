@@ -1,3 +1,4 @@
+import { buttonClassName } from "./button";
 import { isRouteErrorResponse, Link, useRouteError } from "react-router";
 
 export function ErrorBoundary() {
@@ -15,7 +16,7 @@ export function ErrorBoundary() {
       <h2 className="text-2xl font-bold">{message}</h2>
       <p className="text-base-content/80 py-4">{details}</p>
       <div className="card-actions justify-center">
-        <Link to="/" className="btn btn-primary">
+        <Link to="/" className={buttonClassName({ variant: "primary" })}>
           Back to Home
         </Link>
       </div>

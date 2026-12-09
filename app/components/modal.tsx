@@ -1,5 +1,6 @@
 "use client";
 import classNames from "classnames";
+import { Button } from "./button";
 import { PropsWithChildren, useEffect, useId, useRef } from "react";
 
 type Props = {
@@ -42,13 +43,16 @@ export function Modal({
       }}
     >
       <div className={classNames("modal-box", className)}>
-        <button
+        <Button
+          type="button"
           aria-label="Close"
-          className="btn btn-circle btn-sm absolute top-2 right-2"
+          shape="circle"
+          size="sm"
+          className="absolute top-2 right-2"
           onClick={onRequestClose}
         >
           ✕
-        </button>
+        </Button>
         {title && (
           <h2 id={titleId} className="mb-4 text-2xl font-bold">
             {title}

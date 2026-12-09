@@ -1,4 +1,6 @@
 import classNames from "classnames";
+import { Button } from "./button";
+import styles from "./number-input.module.css";
 import { useRef, ChangeEvent, useCallback, useId, ReactElement } from "react";
 
 type Props = {
@@ -49,13 +51,16 @@ export function NumberInput({
         {labelElement ?? label}
       </label>
       <span className="relative isolate w-28">
-        <button
-          className="btn btn-square btn-sm absolute top-0 left-0 z-10 rounded-r-none"
+        <Button
+          type="button"
+          size="sm"
+          shape="square"
+          className={styles.down}
           onClick={handleTick("down")}
           disabled={disabled || (min !== undefined && value <= min)}
         >
           -
-        </button>
+        </Button>
         <input
           disabled={disabled}
           className="input input-sm w-full px-12 text-center"
@@ -69,13 +74,16 @@ export function NumberInput({
           type="number"
           ref={inputRef}
         />
-        <button
-          className="btn btn-square btn-sm absolute top-0 right-0 z-10 rounded-l-none"
+        <Button
+          type="button"
+          size="sm"
+          shape="square"
+          className={styles.up}
           onClick={handleTick("up")}
           disabled={disabled || (max !== undefined && value >= max)}
         >
           +
-        </button>
+        </Button>
       </span>
     </span>
   );
