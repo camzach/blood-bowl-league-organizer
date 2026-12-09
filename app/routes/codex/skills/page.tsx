@@ -1,3 +1,8 @@
+import {
+  Collapse,
+  CollapseTitle,
+  CollapseContent,
+} from "~/app/components/collapse";
 import { useMemo, useState } from "react";
 import Table from "~/app/components/table";
 import { Select } from "~/app/components/form";
@@ -38,11 +43,9 @@ export default function SkillsClientPage({
   return (
     <div className="mx-auto flex flex-col gap-4 p-3 lg:flex-row">
       <div className="lg:mt-16">
-        <details className="collapse-arrow bg-base-200 collapse">
-          <summary className="collapse-title text-xl font-medium">
-            Filters
-          </summary>
-          <div className="collapse-content">
+        <Collapse>
+          <CollapseTitle>Filters</CollapseTitle>
+          <CollapseContent>
             <div className="flex flex-col gap-4">
               <SearchFilter
                 placeholder="Search skills..."
@@ -60,8 +63,8 @@ export default function SkillsClientPage({
                 ))}
               </Select>
             </div>
-          </div>
-        </details>
+          </CollapseContent>
+        </Collapse>
       </div>
       <div className="basis-full">
         <h1 className="text-2xl">Skills</h1>

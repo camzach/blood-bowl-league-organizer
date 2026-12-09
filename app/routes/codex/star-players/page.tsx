@@ -1,5 +1,11 @@
+import {
+  Collapse,
+  CollapseTitle,
+  CollapseContent,
+} from "~/app/components/collapse";
 import { useMemo, useState, Fragment } from "react";
 import { SearchFilter } from "../search-filter";
+import { Badge } from "~/app/components/badge";
 import Table from "~/app/components/table";
 import { Input, Select } from "~/app/components/form";
 import Skill from "~/app/components/team-table/skill";
@@ -82,11 +88,9 @@ export default function Component({ loaderData }: Route.ComponentProps) {
   return (
     <div className="mx-auto flex flex-col gap-4 p-3 lg:flex-row">
       <div className="lg:mt-16">
-        <details className="collapse-arrow bg-base-200 collapse">
-          <summary className="collapse-title text-xl font-medium">
-            Filters
-          </summary>
-          <div className="collapse-content">
+        <Collapse>
+          <CollapseTitle>Filters</CollapseTitle>
+          <CollapseContent>
             <div className="flex flex-col gap-4">
               <SearchFilter
                 placeholder="Search star players..."
@@ -121,15 +125,15 @@ export default function Component({ loaderData }: Route.ComponentProps) {
                   <div className="flex flex-wrap gap-4">
                     <p className="font-bold">Applicable Special Rules:</p>
                     {applicableSpecialRules.map((rule) => (
-                      <span key={rule} className="badge badge-primary">
+                      <Badge key={rule} variant="primary">
                         {rule}
-                      </span>
+                      </Badge>
                     ))}
                   </div>
                 )}
             </div>
-          </div>
-        </details>
+          </CollapseContent>
+        </Collapse>
       </div>
       <div className="basis-full">
         <h1 className="text-2xl">Star Players</h1>
