@@ -14,6 +14,7 @@ import { Link, useNavigate, useSearchParams } from "react-router";
 import { shownMonth } from "~/app/utils/shown-month";
 import type fetchGames from "./fetch-games";
 import { Button } from "~/app/components/button";
+import styles from "./schedule.module.css";
 
 type Props = {
   year?: number;
@@ -43,8 +44,8 @@ export default function Calendar(props: Props) {
   lastMonthSearch.set("year", lastMonth.getFullYear().toString());
 
   return (
-    <div className="w-full">
-      <span className="mb-4 flex items-center justify-center gap-4 text-3xl">
+    <div className={styles.calendar}>
+      <span className={styles.monthNav}>
         <Button
           type="button"
           onClick={() => navigate(`?${lastMonthSearch.toString()}`)}
@@ -64,7 +65,7 @@ export default function Calendar(props: Props) {
           &gt;
         </Button>
       </span>
-      <div className="grid auto-rows-fr grid-cols-[repeat(7,1fr)] gap-3 overflow-scroll">
+      <div className={styles.grid}>
         {Array.from(Array(nDays + 1), (_, i) => addDays(firstDay, i)).map(
           (date) => {
             const gameList = props.games.filter(
@@ -73,16 +74,16 @@ export default function Calendar(props: Props) {
             return (
               <div
                 className={classNames(
-                  "bg-base-200 flex aspect-1/2 min-w-20 flex-col overflow-clip rounded-xl border shadow-xl lg:aspect-square",
-                  isSameDay(today, date) ? "border-accent" : "border-neutral",
-                  !isSameMonth(date, shown) && "opacity-50",
+                  styles.day,
+                  isSameDay(today, date) && styles.today,
+                  !isSameMonth(date, shown) && styles.otherMonth,
                 )}
                 key={date.toString()}
               >
-                <span className="bg-neutral text-neutral-content w-full pb-1 text-center">
+                <span className={styles.dayNumber}>
                   {date.toLocaleDateString("default", { day: "numeric" })}
                 </span>
-                <div className="flex flex-1 flex-col gap-1 overflow-y-scroll p-2">
+                <div className={styles.dayGames}>
                   {gameList.map((game) => (
                     <Game key={game.id} game={game} />
                   ))}
@@ -105,10 +106,8 @@ function Game({
     <Link
       to={`/game/${game.id}`}
       className={classNames(
-        "w-full rounded-lg text-center",
-        game.state === "scheduled"
-          ? "bg-accent text-accent-content"
-          : "bg-success text-success-content",
+        styles.game,
+        game.state === "scheduled" ? styles.gameScheduled : styles.gameComplete,
       )}
     >
       {game.awayDetails.teamName} @ {game.homeDetails.teamName}

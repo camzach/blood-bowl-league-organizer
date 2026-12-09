@@ -7,6 +7,7 @@ import { Link, useSearchParams } from "react-router";
 import { z } from "zod";
 import fetchGames from "./fetch-games";
 import { getOrCreateCalendarToken } from "~/app/utils/calendar-feed.server";
+import styles from "./schedule.module.css";
 
 export async function loader({ context, request }: Route.LoaderArgs) {
   const leagueId = context.get(activeLeagueContext)?.id ?? "";
@@ -59,8 +60,8 @@ export default function Schedule({ loaderData }: Route.ComponentProps) {
   const parsedYear = yearParam.safeParse(searchParams.get("year")).data;
 
   return (
-    <div className="mx-auto flex flex-col gap-4 p-3 lg:flex-row">
-      <div className="lg:mt-16">
+    <div className={styles.layout}>
+      <div className={styles.sidebar}>
         <Controls teams={teams} />
         {exportLink && (
           <Link to={exportLink} reloadDocument>
@@ -68,7 +69,7 @@ export default function Schedule({ loaderData }: Route.ComponentProps) {
           </Link>
         )}
       </div>
-      <div className="basis-full">
+      <div className={styles.content}>
         {mode === "list" ? (
           <List games={games} />
         ) : (

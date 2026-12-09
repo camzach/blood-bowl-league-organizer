@@ -2,6 +2,7 @@ import { useId } from "react";
 import { Checkbox, Radio } from "~/app/components/form";
 import { Button } from "~/app/components/button";
 import { useSearchParams } from "react-router";
+import styles from "./schedule.module.css";
 
 type Props = {
   teams: Array<{
@@ -21,7 +22,7 @@ export default function Controls({ teams }: Props) {
   const anchorName = `--filters-anchor-${id.replace(/:/g, "")}`;
 
   return (
-    <div className="bg-base-200 [&_input]:mr-2 [&_label]:w-fit">
+    <div className={styles.controls}>
       <Button
         type="button"
         size="sm"
@@ -41,8 +42,8 @@ export default function Controls({ teams }: Props) {
           } as React.CSSProperties
         }
       >
-        <ul className="flex w-full flex-row lg:flex-col">
-          <li className="flex-1">
+        <ul className={styles.filterGroups}>
+          <li className={styles.filterGroup}>
             Display
             <ul>
               <li>
@@ -87,7 +88,7 @@ export default function Controls({ teams }: Props) {
               </li>
             </ul>
           </li>
-          <li className="flex-1">
+          <li className={styles.filterGroup}>
             State
             <ul>
               <li>
@@ -152,12 +153,12 @@ export default function Controls({ teams }: Props) {
               </li>
             </ul>
           </li>
-          <li className="flex-2">
+          <li className={styles.filterGroupWide}>
             Teams
             <ul>
               {teams.map((team) => (
                 <li key={team.id}>
-                  <label className="text-wrap">
+                  <label className={styles.wrapLabel}>
                     <Checkbox
                       checked={selected?.includes(team.id) ?? false}
                       onChange={(e) => {
