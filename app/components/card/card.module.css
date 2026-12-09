@@ -1,0 +1,31 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-box);
+  background-color: var(--color-base-100);
+}
+
+.body {
+  display: flex;
+  flex: auto;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  font-size: var(--text-sm);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-2);
+}

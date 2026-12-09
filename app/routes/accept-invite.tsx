@@ -1,3 +1,4 @@
+import { Card, CardBody, CardTitle } from "~/app/components/card";
 import { Link, redirect, useFetcher } from "react-router";
 import { isAPIError } from "better-auth/api";
 import { z } from "zod";
@@ -61,11 +62,11 @@ export default function AcceptInvitePage({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className="grid w-full place-content-center">
-      <div className="card bg-base-100 w-96 shadow-xl">
-        <div className="card-body">
+      <Card className="w-96 shadow-xl">
+        <CardBody>
           {invitation ? (
             <>
-              <h2 className="card-title">Join {invitation.leagueName}</h2>
+              <CardTitle>Join {invitation.leagueName}</CardTitle>
               <p>
                 {invitation.inviterName} has invited you to join{" "}
                 {invitation.leagueName}.
@@ -88,15 +89,15 @@ export default function AcceptInvitePage({ loaderData }: Route.ComponentProps) {
             </>
           ) : (
             <>
-              <h2 className="card-title">Invite unavailable</h2>
+              <CardTitle>Invite unavailable</CardTitle>
               <p>{error}</p>
               <Link to="/" className={buttonClassName({ block: true })}>
                 Go to home page
               </Link>
             </>
           )}
-        </div>
-      </div>
+        </CardBody>
+      </Card>
     </div>
   );
 }

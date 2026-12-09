@@ -1,4 +1,9 @@
+import { Card, CardBody, CardTitle } from "~/app/components/card";
 import { authClient } from "~/app/utils/auth.client";
+import classNames from "classnames";
+import { linkClassName } from "~/app/components/link";
+import { Spinner } from "~/app/components/spinner";
+import { Divider } from "~/app/components/divider";
 import { useContext, useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { useNavigate, useSearchParams } from "react-router";
@@ -93,11 +98,11 @@ export default function LoginPage() {
 
   return (
     <div className="grid h-screen w-full place-content-center">
-      <div className="card bg-base-100 w-96 shadow-xl">
-        <div className="card-body">
-          <h2 className="card-title">
+      <Card className="w-96 shadow-xl">
+        <CardBody>
+          <CardTitle>
             {isLoginMode ? "Sign In to BBLO" : "Create Account"}
-          </h2>
+          </CardTitle>
           <form
             className="flex flex-col gap-2"
             onSubmit={
@@ -141,14 +146,14 @@ export default function LoginPage() {
             />
             <Button type="submit" block variant="primary">
               {isSigningIn || isSigningUp ? (
-                <div className="loading loading-spinner" />
+                <Spinner />
               ) : isLoginMode ? (
                 "Log In with Email"
               ) : (
                 "Sign Up with Email"
               )}
             </Button>
-            <div className="divider">OR</div>
+            <Divider>OR</Divider>
           </form>
           <Button onClick={handleDiscordSignin}>
             <svg
@@ -174,7 +179,7 @@ export default function LoginPage() {
           <div className="mt-4 text-center">
             <button
               type="button"
-              className="link link-hover text-sm"
+              className={classNames(linkClassName({ hover: true }), "text-sm")}
               onClick={() => setIsLoginMode(!isLoginMode)}
             >
               {isLoginMode
@@ -182,8 +187,8 @@ export default function LoginPage() {
                 : "Already have an account? Log in"}
             </button>
           </div>
-        </div>
-      </div>
+        </CardBody>
+      </Card>
     </div>
   );
 }

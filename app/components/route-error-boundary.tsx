@@ -1,3 +1,5 @@
+import styles from "./route-error-boundary.module.css";
+import { Card, CardActions } from "./card";
 import { buttonClassName } from "./button";
 import { isRouteErrorResponse, Link, useRouteError } from "react-router";
 
@@ -12,14 +14,14 @@ export function ErrorBoundary() {
       : "An unexpected error occurred.";
 
   return (
-    <div className="card bg-base-200 mx-auto max-w-lg p-6 text-center shadow-lg">
-      <h2 className="text-2xl font-bold">{message}</h2>
-      <p className="text-base-content/80 py-4">{details}</p>
-      <div className="card-actions justify-center">
+    <Card className={styles.card}>
+      <h2 className={styles.heading}>{message}</h2>
+      <p className={styles.details}>{details}</p>
+      <CardActions className={styles.actions}>
         <Link to="/" className={buttonClassName({ variant: "primary" })}>
           Back to Home
         </Link>
-      </div>
-    </div>
+      </CardActions>
+    </Card>
   );
 }
