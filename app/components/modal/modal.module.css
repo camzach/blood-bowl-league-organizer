@@ -1,0 +1,49 @@
+/* The dialog itself acts as the backdrop overlay. */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  place-items: center;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: clip;
+
+  &[open] {
+    display: grid;
+  }
+
+  &::backdrop {
+    background-color: var(--color-backdrop);
+  }
+}
+
+.box {
+  position: relative;
+  width: 91.6667%;
+  max-width: 32rem;
+  max-height: calc(100vh - 5em);
+  padding: 1.5rem;
+  border-radius: var(--radius-box);
+  background-color: var(--color-base-100);
+  box-shadow: var(--shadow-xl);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.closeButton {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.fit {
+  width: fit-content;
+  max-width: 40rem;
+}

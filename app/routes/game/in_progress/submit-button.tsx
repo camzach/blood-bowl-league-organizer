@@ -4,6 +4,7 @@ import { useFetcher } from "react-router";
 import { Modal } from "~/app/components/modal";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
 import { Die } from "~/app/components/die";
+import { BaseTable } from "~/app/components/table";
 import { EndGameModal } from "./end-game-modal";
 import { gameEvent } from "../game-events";
 import type { EndGameActionData } from "../game.action";
@@ -92,10 +93,10 @@ export default function SubmitButton({
         <Modal
           isOpen={!resultDismissed}
           title="Post-Game Sequence"
-          className="w-fit max-w-(--breakpoint-sm)"
+          fit
           onRequestClose={() => setResultDismissed(true)}
         >
-          <table className="table-sm table">
+          <BaseTable size="sm">
             <thead>
               <tr>
                 <th>Team</th>
@@ -138,7 +139,7 @@ export default function SubmitButton({
                 </td>
               </tr>
             </tbody>
-          </table>
+          </BaseTable>
         </Modal>
         <Button variant="success" className={className}>
           Success! Good game!
