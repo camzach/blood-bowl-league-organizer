@@ -2,25 +2,11 @@
   display: inline-flex;
   align-items: stretch;
 
-  /* Default horizontal orientation */
   --join-v: 0;
   --join-h: 1;
 
-  /* First child keeps its start-side radius */
-  & > :first-child {
-    --button-radius-ss: var(--radius-field);
-    --button-radius-se: calc(var(--radius-field) * var(--join-v));
-    --button-radius-es: calc(var(--radius-field) * var(--join-h));
-    --button-radius-ee: 0;
-
-    --join-ss: var(--radius-field);
-    --join-se: calc(var(--radius-field) * var(--join-v));
-    --join-es: calc(var(--radius-field) * var(--join-h));
-    --join-ee: 0;
-  }
-
-  /* Middle children have sharp corners */
-  & > :not(:first-child):not(:last-child) {
+  /* Ignore the <dialog> a modal trigger renders beside itself. */
+  & > :where(:not(dialog)) {
     --button-radius-ss: 0;
     --button-radius-se: 0;
     --button-radius-es: 0;
@@ -32,8 +18,19 @@
     --join-ee: 0;
   }
 
-  /* Last child keeps its end-side radius */
-  & > :last-child {
+  & > :where(:not(dialog):not(:not(dialog) ~ *)) {
+    --button-radius-ss: var(--radius-field);
+    --button-radius-se: calc(var(--radius-field) * var(--join-v));
+    --button-radius-es: calc(var(--radius-field) * var(--join-h));
+    --button-radius-ee: 0;
+
+    --join-ss: var(--radius-field);
+    --join-se: calc(var(--radius-field) * var(--join-v));
+    --join-es: calc(var(--radius-field) * var(--join-h));
+    --join-ee: 0;
+  }
+
+  & > :where(:not(dialog):not(:has(~ :not(dialog)))) {
     --button-radius-ss: 0;
     --button-radius-se: calc(var(--radius-field) * var(--join-h));
     --button-radius-es: calc(var(--radius-field) * var(--join-v));
@@ -45,8 +42,7 @@
     --join-ee: var(--radius-field);
   }
 
-  /* Only child keeps all radius */
-  & > :only-child {
+  & > :where(:not(dialog):not(:not(dialog) ~ *):not(:has(~ :not(dialog)))) {
     --button-radius-ss: var(--radius-field);
     --button-radius-se: var(--radius-field);
     --button-radius-es: var(--radius-field);
@@ -58,10 +54,9 @@
     --join-ee: var(--radius-field);
   }
 
-  /* Overlap borders so they don't double up */
-  & > :not(:first-child) {
-    margin-inline-start: calc(var(--border-width, 1px) * -1 * var(--join-h));
-    margin-block-start: calc(var(--border-width, 1px) * -1 * var(--join-v));
+  & > :where(:not(dialog) ~ :not(dialog)) {
+    margin-inline-start: calc(var(--border-width) * -1 * var(--join-h));
+    margin-block-start: calc(var(--border-width) * -1 * var(--join-v));
   }
 }
 
