@@ -1,5 +1,7 @@
 "use client";
 import useTooltip from "~/app/components/tooltip";
+import tooltipStyles from "~/app/components/tooltip.module.css";
+import styles from "./skill.module.css";
 
 type Props = {
   skill: { name: string; rules: string; faq?: Array<{ q: string; a: string }> };
@@ -10,7 +12,7 @@ export default function Skill({ skill }: Props) {
   return (
     <>
       <a
-        className="nth-of-type-[2n]:text-accent whitespace-nowrap"
+        className={styles.name}
         data-tooltip-id={tooltipId}
         data-tooltip-position-strategy="fixed"
       >
@@ -18,15 +20,15 @@ export default function Skill({ skill }: Props) {
       </a>
       <Tooltip
         clickable
-        className={`max-h-64 max-w-xl overflow-auto leading-6 whitespace-pre-wrap [&:has(p+p)>p]:ps-4 [&:has(p+p)>p]:-indent-4`}
+        className={`${tooltipStyles.content} ${tooltipStyles.hanging}`}
       >
         {skill.rules.split("\n").map((text, i) => (
-          <p className="mt-2" key={i}>
+          <p className={tooltipStyles.paragraph} key={i}>
             {text}
           </p>
         ))}
         {skill.faq && (
-          <ul className="mt-3 gap-4">
+          <ul className={tooltipStyles.faq}>
             {skill.faq.map(({ q, a }, x) => (
               <li key={x}>
                 Q: {q}
