@@ -63,3 +63,11 @@
     background-color: var(--color-primary);
   }
 }
+
+.resultTable {
+  margin-bottom: 1rem;
+
+  & :is(th, td):first-child {
+    text-align: right;
+  }
+}

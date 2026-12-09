@@ -9,6 +9,9 @@ import {
   getExpensiveMistake,
 } from "~/app/utils/expensive-mistakes";
 import { Button } from "~/app/components/button";
+import { Badge } from "~/app/components/badge";
+import { BaseTable } from "~/app/components/table";
+import styles from "./team-state.module.css";
 
 type Props = {
   teamId: string;
@@ -80,7 +83,7 @@ export default function ReadyButton({ teamId, treasury }: Props) {
           You are at risk of losing money to Expensive Mistakes. Spend some more
           to reduce your risk.
         </p>
-        <table className="mb-4 table [&_td]:first:text-right [&_th]:first:text-right">
+        <BaseTable className={styles.resultTable}>
           <thead>
             <tr>
               <th>Die Roll</th>
@@ -99,7 +102,7 @@ export default function ReadyButton({ teamId, treasury }: Props) {
               );
             })}
           </tbody>
-        </table>
+        </BaseTable>
         <div className="flex w-full gap-4">
           <Button
             type="button"
@@ -159,7 +162,7 @@ function CrisisAverted() {
   return (
     <>
       <a data-tooltip-id={tooltipId}>
-        <div className="badge badge-success">Crisis Averted</div>
+        <Badge variant="success">Crisis Averted</Badge>
       </a>
       <Tooltip>No gold lost</Tooltip>
     </>
@@ -171,7 +174,7 @@ function MinorIncident() {
   return (
     <>
       <a data-tooltip-id={tooltipId}>
-        <div className="badge badge-info">Minor Incident</div>
+        <Badge variant="info">Minor Incident</Badge>
       </a>
       <Tooltip>Lose D3 x 10,000 gold</Tooltip>
     </>
@@ -183,7 +186,7 @@ function MajorIncident() {
   return (
     <>
       <a data-tooltip-id={tooltipId}>
-        <div className="badge badge-warning">Major Incident</div>
+        <Badge variant="warning">Major Incident</Badge>
       </a>
       <Tooltip>Lose half of your treasury (rounded down)</Tooltip>
     </>
@@ -195,7 +198,7 @@ function Catastrophe() {
   return (
     <>
       <a data-tooltip-id={tooltipId}>
-        <div className="badge badge-error">Catastrophe</div>
+        <Badge variant="error">Catastrophe</Badge>
       </a>
       <Tooltip>Lose all but 2D6 x 10,000 gold</Tooltip>
     </>

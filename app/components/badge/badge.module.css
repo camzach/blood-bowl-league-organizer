@@ -1,0 +1,51 @@
+.badge {
+  --badge-bg: var(--color-base-100);
+  --badge-fg: var(--color-base-content);
+  --badge-border: var(--color-base-200);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: fit-content;
+  height: var(--space-6);
+  padding-inline: var(--space-3);
+  border: var(--border-width) solid var(--badge-border);
+  border-radius: var(--radius-selector);
+  background-color: var(--badge-bg);
+  color: var(--badge-fg);
+  font-size: var(--text-sm);
+  vertical-align: middle;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.primary {
+  --badge-bg: var(--color-primary);
+  --badge-fg: var(--color-primary-content);
+  --badge-border: var(--color-primary);
+}
+
+.success {
+  --badge-bg: var(--color-success);
+  --badge-fg: var(--color-success-content);
+  --badge-border: var(--color-success);
+}
+
+.info {
+  --badge-bg: var(--color-info);
+  --badge-fg: var(--color-info-content);
+  --badge-border: var(--color-info);
+}
+
+.warning {
+  --badge-bg: var(--color-warning);
+  --badge-fg: var(--color-warning-content);
+  --badge-border: var(--color-warning);
+}
+
+.error {
+  --badge-bg: var(--color-error);
+  --badge-fg: var(--color-error-content);
+  --badge-border: var(--color-error);
+}
