@@ -10,6 +10,7 @@ export default function NavLinks(props: {
   showPlayoffsLink: boolean;
   isAdmin: boolean;
   onNavigate?: () => void;
+  expandSubmenus?: boolean;
 }) {
   return (
     <ul
@@ -19,7 +20,7 @@ export default function NavLinks(props: {
       }}
     >
       <li>
-        <NavDropdown title="Codex">
+        <NavDropdown title="Codex" expand={props.expandSubmenus}>
           <li>
             <Link to="/codex/skills">Skills</Link>
           </li>
@@ -29,7 +30,7 @@ export default function NavLinks(props: {
         </NavDropdown>
       </li>
       <li>
-        <NavDropdown title="Teams">
+        <NavDropdown title="Teams" expand={props.expandSubmenus}>
           {props.teams.map((team) => (
             <li key={team.id}>
               <Link to={`/team/${team.id}`}>{team.name}</Link>
@@ -50,7 +51,7 @@ export default function NavLinks(props: {
       )}
       {props.isAdmin && (
         <li>
-          <NavDropdown title="Admin">
+          <NavDropdown title="Admin" expand={props.expandSubmenus}>
             <li>
               <Link to="/admin/schedule-manager">Schedule Manager</Link>
             </li>

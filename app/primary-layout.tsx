@@ -163,6 +163,7 @@ export default function RootLayout({ loaderData }: Route.ComponentProps) {
             showPlayoffsLink={(activeSeason?.totalBracketGames ?? 0) > 0}
             isAdmin={loaderData.isLeagueAdmin}
             onNavigate={() => setSidebarOpen(false)}
+            expandSubmenus
           />
         </nav>
       </div>

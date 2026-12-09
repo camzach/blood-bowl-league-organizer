@@ -5,14 +5,26 @@ import styles from "./nav-dropdown.module.css";
 
 type Props = {
   title: string;
+  /** Expand in place (for the drawer) instead of opening a popover. */
+  expand?: boolean;
 };
 
 export default function NavDropdown({
   title,
+  expand,
   children,
 }: PropsWithChildren<Props>) {
   const id = useId();
   const anchorName = `--nav-anchor-${id.replace(/:/g, "")}`;
+
+  if (expand) {
+    return (
+      <details className={styles.details}>
+        <summary className={styles.summary}>{title}</summary>
+        <ul className={styles.nested}>{children}</ul>
+      </details>
+    );
+  }
 
   return (
     <>
