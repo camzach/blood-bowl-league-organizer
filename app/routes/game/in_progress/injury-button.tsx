@@ -1,9 +1,13 @@
 import { Modal } from "~/app/components/modal";
 import { PropsWithChildren, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
-import classNames from "classnames";
 import { casualtyEvent, injuryType } from "../game-events";
 import z from "zod";
+import {
+  Button,
+  buttonClassName,
+  type ButtonVariant,
+} from "~/app/components/button";
 
 type InjuryType = z.infer<typeof injuryType>;
 
@@ -30,6 +34,9 @@ type Props = {
   };
   className?: string;
   ariaLabel?: string;
+  variant?: ButtonVariant;
+  size?: "sm";
+  outline?: boolean;
 };
 
 type FormValues = {
@@ -44,6 +51,9 @@ export default function InjuryButton({
   actors,
   className,
   ariaLabel,
+  variant,
+  size,
+  outline,
   children,
   onSubmit,
 }: PropsWithChildren<Props>) {
@@ -242,18 +252,19 @@ export default function InjuryButton({
             </>
           )}
 
-          <button
-            className="btn"
+          <Button
+            type="button"
             onClick={() => {
               void onFormSubmit();
             }}
           >
             Done
-          </button>
+          </Button>
         </div>
       </Modal>
       <button
-        className={classNames("btn", className)}
+        type="button"
+        className={buttonClassName({ variant, size, outline, className })}
         aria-label={ariaLabel}
         onClick={() => setIsOpen(true)}
       >

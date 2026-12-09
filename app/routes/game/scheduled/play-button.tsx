@@ -1,4 +1,5 @@
 "use client";
+import { Button, buttonClassName } from "~/app/components/button";
 import { Die } from "~/app/components/die";
 import { Link, useFetcher } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
@@ -33,7 +34,7 @@ export function PlayButton({ gameId }: { gameId: string }) {
           {result.data.weatherResult}
         </span>
         <br />
-        <Link className="btn" to={`/game/${gameId}`}>
+        <Link className={buttonClassName()} to={`/game/${gameId}`}>
           Continue
         </Link>
       </>
@@ -41,8 +42,8 @@ export function PlayButton({ gameId }: { gameId: string }) {
   }
 
   return (
-    <button
-      className="btn"
+    <Button
+      type="button"
       disabled={isLoading}
       onClick={() => {
         fetcher.submit(
@@ -56,6 +57,6 @@ export function PlayButton({ gameId }: { gameId: string }) {
       }}
     >
       {isLoading ? "Starting..." : "Play!!!"}
-    </button>
+    </Button>
   );
 }

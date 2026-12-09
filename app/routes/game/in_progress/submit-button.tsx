@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
 import { useFetcher } from "react-router";
-import classNames from "classnames";
 import { Modal } from "~/app/components/modal";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
 import { Die } from "~/app/components/die";
@@ -9,6 +8,7 @@ import { EndGameModal } from "./end-game-modal";
 import { gameEvent } from "../game-events";
 import type { EndGameActionData } from "../game.action";
 import z from "zod";
+import { Button, type ButtonVariant } from "~/app/components/button";
 
 type BasePlayer = {
   id: string;
@@ -34,12 +34,18 @@ type Props = {
   homeTeam: TeamProps;
   awayTeam: TeamProps;
   className?: string;
+  variant?: ButtonVariant;
+  size?: "sm";
+  outline?: boolean;
 };
 
-export default function Button({
+export default function SubmitButton({
   events,
   gameId,
   className,
+  variant,
+  size,
+  outline,
   homeTeam,
   awayTeam,
 }: Props) {
@@ -54,21 +60,29 @@ export default function Button({
 
   if (isLoading)
     return (
-      <button className={classNames("btn btn-disabled", className)} disabled>
+      <Button
+        variant={variant}
+        size={size}
+        outline={outline}
+        className={className}
+        disabled
+      >
         Submitting...
-      </button>
+      </Button>
     );
   if (hasError) {
     return (
-      <button
+      <Button
+        type="button"
         onClick={(): void => {
           void navigator.clipboard.writeText(JSON.stringify(events));
         }}
-        className={classNames("btn btn-error", className)}
+        variant="error"
+        className={className}
       >
         There was an error with your submission. Click to copy your submission
         parameters.
-      </button>
+      </Button>
     );
   }
 
@@ -126,9 +140,9 @@ export default function Button({
             </tbody>
           </table>
         </Modal>
-        <button className={classNames("btn btn-success", className)}>
+        <Button variant="success" className={className}>
           Success! Good game!
-        </button>
+        </Button>
       </>
     );
   }
@@ -186,13 +200,17 @@ export default function Button({
           }}
         />
       )}
-      <button
-        className={classNames("btn", className)}
+      <Button
+        type="button"
+        variant={variant}
+        size={size}
+        outline={outline}
+        className={className}
         aria-label="Done — end game"
         onClick={() => setMvpModalOpen(true)}
       >
         Done
-      </button>
+      </Button>
     </>
   );
 }

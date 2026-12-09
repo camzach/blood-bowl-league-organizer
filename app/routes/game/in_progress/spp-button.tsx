@@ -2,9 +2,13 @@ import { Modal } from "~/app/components/modal";
 import { PropsWithChildren, useState } from "react";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
-import classNames from "classnames";
 import { gameEvent } from "../game-events";
 import z from "zod";
+import {
+  Button,
+  buttonClassName,
+  type ButtonVariant,
+} from "~/app/components/button";
 
 type SPPType = "completion" | "interception" | "safeLanding" | "otherSPP";
 type PlayerType = { id: string; name: string | null; number: number };
@@ -20,6 +24,9 @@ type Props = {
   journeymen: PlayerType[];
   className?: string;
   ariaLabel?: string;
+  variant?: ButtonVariant;
+  size?: "sm";
+  outline?: boolean;
 };
 
 export default function SPPButton({
@@ -27,6 +34,9 @@ export default function SPPButton({
   journeymen,
   className,
   ariaLabel,
+  variant,
+  size,
+  outline,
   children,
   onSubmit,
 }: PropsWithChildren<Props>) {
@@ -80,17 +90,18 @@ export default function SPPButton({
             <option value="otherSPP">Misc.</option>
           </select>
         </label>
-        <button
-          className="btn"
+        <Button
+          type="button"
           onClick={() => {
             void onSubmitForm();
           }}
         >
           Done
-        </button>
+        </Button>
       </Modal>
       <button
-        className={classNames("btn", className)}
+        type="button"
+        className={buttonClassName({ variant, size, outline, className })}
         aria-label={ariaLabel}
         onClick={() => setIsOpen(true)}
       >

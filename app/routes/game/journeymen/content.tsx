@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useFetcher, useNavigate } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
+import { Button } from "~/app/components/button";
 
 type TeamWithChoices = {
   name: string;
@@ -103,13 +104,13 @@ export default function Journeymen({ home, away, gameId }: Props) {
         />
       )}
       <br />
-      <button
-        className="btn"
+      <Button
+        type="button"
         onClick={handleSubmit}
         disabled={isLoading || !canSubmit}
       >
         {isLoading ? "Submitting..." : "Submit!"}
-      </button>
+      </Button>
     </>
   );
 }

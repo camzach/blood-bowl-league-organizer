@@ -11,6 +11,7 @@ import PlayerUpdatesButton from "./player-updates-button";
 import { nanoid } from "nanoid";
 import { gameEvent } from "../game-events";
 import { useSearchParams } from "react-router";
+import { Join } from "~/app/components/join";
 
 type BasePlayer = {
   id: string;
@@ -207,7 +208,10 @@ export default function ScoreWidget({ home, away, gameId }: Props) {
         </span>
         <span className="text-xl">
           <TDButton
-            className="btn-outline btn-accent btn-sm mx-2"
+            outline
+            variant="accent"
+            size="sm"
+            className="mx-2"
             ariaLabel={`Record touchdown for ${home.name}`}
             onSubmit={(player, type) => onTD("home", player, type)}
             players={home.players}
@@ -220,7 +224,10 @@ export default function ScoreWidget({ home, away, gameId }: Props) {
         </span>
         <span className="text-xl">
           <InjuryButton
-            className="btn-outline btn-accent btn-sm mx-2"
+            outline
+            variant="accent"
+            size="sm"
+            className="mx-2"
             ariaLabel={`Record casualty caused by ${home.name}`}
             onSubmit={dispatchEvent}
             actors={{
@@ -242,7 +249,9 @@ export default function ScoreWidget({ home, away, gameId }: Props) {
           onSubmit={dispatchEvent}
           players={home.players}
           journeymen={home.journeymen}
-          className="btn-outline btn-accent btn-sm"
+          outline
+          variant="accent"
+          size="sm"
           ariaLabel={`Record SPP for ${home.name}`}
         >
           SPP
@@ -260,7 +269,10 @@ export default function ScoreWidget({ home, away, gameId }: Props) {
         <span className="text-xl">
           {touchdowns[1]} Touchdowns
           <TDButton
-            className="btn-outline btn-accent btn-sm mx-2"
+            outline
+            variant="accent"
+            size="sm"
+            className="mx-2"
             ariaLabel={`Record touchdown for ${away.name}`}
             onSubmit={(player, type) => onTD("away", player, type)}
             players={away.players}
@@ -273,7 +285,10 @@ export default function ScoreWidget({ home, away, gameId }: Props) {
         <span className="text-xl">
           {casualties[1]} Casualties
           <InjuryButton
-            className="btn-outline btn-accent btn-sm mx-2"
+            outline
+            variant="accent"
+            size="sm"
+            className="mx-2"
             ariaLabel={`Record casualty caused by ${away.name}`}
             onSubmit={dispatchEvent}
             actors={{
@@ -294,20 +309,22 @@ export default function ScoreWidget({ home, away, gameId }: Props) {
           onSubmit={dispatchEvent}
           players={away.players}
           journeymen={away.journeymen}
-          className="btn-outline btn-accent btn-sm"
+          outline
+          variant="accent"
+          size="sm"
           ariaLabel={`Record SPP for ${away.name}`}
         >
           SPP
         </SPPButton>
         {away.song && <audio src={`/songs/${away.id}`} ref={awaySongRef} />}
       </div>
-      <div className="join col-span-2 mx-auto">
+      <Join className="col-span-2 mx-auto">
         <SubmitButton
           events={gameState}
           gameId={gameId}
           homeTeam={home}
           awayTeam={away}
-          className="btn-outline join-item"
+          outline
         />
         <InjuryButton
           onSubmit={dispatchEvent}
@@ -316,7 +333,7 @@ export default function ScoreWidget({ home, away, gameId }: Props) {
             journeymen: home.journeymen,
             stars: home.starPlayers,
           }}
-          className="btn btn-outline join-item"
+          outline
         >
           Casualty (non-Block) (home)
         </InjuryButton>
@@ -327,7 +344,7 @@ export default function ScoreWidget({ home, away, gameId }: Props) {
             journeymen: away.journeymen,
             stars: away.starPlayers,
           }}
-          className="btn btn-outline join-item"
+          outline
         >
           Casualty (non-Block) (away)
         </InjuryButton>
@@ -338,7 +355,7 @@ export default function ScoreWidget({ home, away, gameId }: Props) {
           }
           playerMap={idToPlayerMap}
         />
-      </div>
+      </Join>
     </div>
   );
 }

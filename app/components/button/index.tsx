@@ -10,7 +10,7 @@ export type ButtonVariant =
   | "warning"
   | "error";
 
-type StyleProps = {
+export type ButtonStyleProps = {
   variant?: ButtonVariant;
   size?: "sm";
   shape?: "square" | "circle";
@@ -32,7 +32,7 @@ export function buttonClassName({
   block,
   wide,
   className,
-}: StyleProps = {}) {
+}: ButtonStyleProps = {}) {
   return classNames(
     styles.button,
     variant && styles[variant],
@@ -45,7 +45,7 @@ export function buttonClassName({
   );
 }
 
-type Props = StyleProps & ButtonHTMLAttributes<HTMLButtonElement>;
+type Props = ButtonStyleProps & ButtonHTMLAttributes<HTMLButtonElement>;
 
 export function Button({
   variant,

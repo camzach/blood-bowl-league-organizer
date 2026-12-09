@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Modal } from "~/app/components/modal";
+import { Button } from "~/app/components/button";
 
 type BasePlayer = {
   id: string;
@@ -124,13 +125,14 @@ export function EndGameModal({
         </fieldset>
       </div>
       <div className="mt-4 flex justify-end">
-        <button
-          className="btn btn-primary"
+        <Button
+          type="button"
+          variant="primary"
           onClick={handleSubmit}
           disabled={homeNominees.length !== 6 || awayNominees.length !== 6}
         >
           Submit Nominations
-        </button>
+        </Button>
       </div>
     </Modal>
   );

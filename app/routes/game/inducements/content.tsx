@@ -5,6 +5,7 @@ import { toggleStar } from "./star-selection";
 import type { SelectableStar } from "./star-selection";
 import { useFetcher, useNavigate } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
+import { Button } from "~/app/components/button";
 
 type InducementArray = Array<{ name: string; price: number; max: number }>;
 type StarsArray = SelectableStar[];
@@ -205,9 +206,9 @@ export default function Content(props: Props) {
             }}
           />
         </section>
-        <button className="btn" onClick={submit} disabled={isLoading}>
+        <Button type="button" onClick={submit} disabled={isLoading}>
           {isLoading ? "Submitting..." : "Done :)"}
-        </button>
+        </Button>
         <section aria-label={`${awayTeam} inducements`}>
           <InducementSelector
             inducements={awayInducements}
