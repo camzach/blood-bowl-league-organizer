@@ -1,0 +1,9 @@
+.captain {
+  margin-left: var(--space-1);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+.preWrap {
+  white-space: pre-wrap;
+}
