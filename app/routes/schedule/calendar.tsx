@@ -13,6 +13,7 @@ import classNames from "classnames";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { shownMonth } from "~/app/utils/shown-month";
 import type fetchGames from "./fetch-games";
+import { Button } from "~/app/components/button";
 
 type Props = {
   year?: number;
@@ -44,24 +45,24 @@ export default function Calendar(props: Props) {
   return (
     <div className="w-full">
       <span className="mb-4 flex items-center justify-center gap-4 text-3xl">
-        <button
-          className="btn"
+        <Button
+          type="button"
           onClick={() => navigate(`?${lastMonthSearch.toString()}`)}
         >
           &lt;
-        </button>
+        </Button>
         <h1>
           {shown.toLocaleDateString("default", {
             month: "long",
             year: "numeric",
           })}
         </h1>
-        <button
-          className="btn"
+        <Button
+          type="button"
           onClick={() => navigate(`?${nextMonthSearch.toString()}`)}
         >
           &gt;
-        </button>
+        </Button>
       </span>
       <div className="grid auto-rows-fr grid-cols-[repeat(7,1fr)] gap-3 overflow-scroll">
         {Array.from(Array(nDays + 1), (_, i) => addDays(firstDay, i)).map(

@@ -8,6 +8,8 @@ import { auth } from "~/app/utils/auth.server";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
 import { notificationContext } from "~/app/components/notification-provider";
 import { baseURL } from "~/app/utils/auth.client";
+import { Button } from "~/app/components/button";
+import { Join } from "~/app/components/join";
 
 export async function loader({ context, request }: Route.LoaderArgs) {
   const leagueId = context.get(activeLeagueContext)?.id;
@@ -79,26 +81,26 @@ export default function InviteManagerPage({
           },
         )}
       >
-        <div className="join join-horizontal mb-4">
+        <Join className="mb-4">
           <input
             aria-label="User email"
             placeholder="User email"
             type="email"
-            className="input join-item"
+            className="input"
             {...register("email", {
               validate: (value) =>
                 z.email().safeParse(value).success ||
                 "Enter a valid email address",
             })}
           />
-          <button
+          <Button
             type="submit"
-            className="btn btn-primary join-item"
+            variant="primary"
             disabled={generateFetcher.state !== "idle"}
           >
             {generateFetcher.state !== "idle" ? "Sending..." : "Send invite"}
-          </button>
-        </div>
+          </Button>
+        </Join>
       </form>
 
       {invites.length === 0 ? (
@@ -120,14 +122,14 @@ export default function InviteManagerPage({
                 <tr key={code.id}>
                   <td>{code.email}</td>
                   <td>
-                    <button
+                    <Button
                       type="button"
-                      className="btn btn-sm"
+                      size="sm"
                       onClick={() => copyInviteLink(code.id, sendNotification)}
                       disabled={code.status !== "pending" || code.isExpired}
                     >
                       Copy link
-                    </button>
+                    </Button>
                   </td>
                   <td>{code.status}</td>
                   <td>
@@ -145,15 +147,16 @@ export default function InviteManagerPage({
                     >
                       <input type="hidden" name="action" value="revoke" />
                       <input type="hidden" name="inviteId" value={code.id} />
-                      <button
+                      <Button
                         type="submit"
-                        className="btn btn-sm btn-warning"
+                        size="sm"
+                        variant="warning"
                         disabled={revokeFetcher.state !== "idle"}
                       >
                         {revokeFetcher.state !== "idle"
                           ? "Revoking..."
                           : "Revoke"}
-                      </button>
+                      </Button>
                     </revokeFetcher.Form>
                   </td>
                 </tr>

@@ -5,6 +5,7 @@ import DateTimePicker from "./date-time-picker";
 import { isEqual } from "date-fns";
 import { useFetcher } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
+import { Button } from "~/app/components/button";
 
 type Game = {
   id: string;
@@ -54,8 +55,8 @@ export default function ScheduleEditor(props: Props) {
 
   return (
     <>
-      <button
-        className="btn"
+      <Button
+        type="button"
         disabled={status === "executing"}
         onClick={() => {
           const modifiedGames = games
@@ -81,7 +82,7 @@ export default function ScheduleEditor(props: Props) {
             hasNavigated: "Redirecting...",
           }[status]
         }
-      </button>
+      </Button>
       <table className={classNames("table-zebra-zebra table")}>
         <thead>
           <tr>

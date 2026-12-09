@@ -4,6 +4,7 @@ import { SubmitHandler, useForm } from "react-hook-form";
 import { useNavigate, useSearchParams } from "react-router";
 import { notificationContext } from "~/app/components/notification-provider";
 import { safeRedirectPath } from "~/app/utils/safe-redirect";
+import { Button } from "~/app/components/button";
 
 type Inputs = {
   email: string;
@@ -169,7 +170,7 @@ export default function LoginPage() {
                   : signupForm.register("password"))}
               />
             </label>
-            <button type="submit" className="btn btn-block btn-primary">
+            <Button type="submit" block variant="primary">
               {isSigningIn || isSigningUp ? (
                 <div className="loading loading-spinner" />
               ) : isLoginMode ? (
@@ -177,10 +178,10 @@ export default function LoginPage() {
               ) : (
                 "Sign Up with Email"
               )}
-            </button>
+            </Button>
             <div className="divider">OR</div>
           </form>
-          <button className="btn" onClick={handleDiscordSignin}>
+          <Button onClick={handleDiscordSignin}>
             <svg
               className="mr-2 h-6 w-6"
               xmlns="http://www.w3.org/2000/svg"
@@ -200,7 +201,7 @@ export default function LoginPage() {
               </g>
             </svg>
             <span>Continue with Discord</span>
-          </button>
+          </Button>
           <div className="mt-4 text-center">
             <button
               className="link link-hover text-sm"

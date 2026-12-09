@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import { notificationContext } from "~/app/components/notification-provider";
+import { Button } from "~/app/components/button";
 
 export default function DiscordGuildLinkerPage() {
   const sendNotification = useContext(notificationContext);
@@ -44,8 +45,8 @@ export default function DiscordGuildLinkerPage() {
   return (
     <>
       <h1 className="mb-4 text-2xl font-bold">Discord Integration</h1>
-      <button
-        className="btn btn-primary join-item"
+      <Button
+        variant="primary"
         onClick={() => {
           window.open(
             "https://discord.com/oauth2/authorize?client_id=" +
@@ -57,7 +58,7 @@ export default function DiscordGuildLinkerPage() {
         }}
       >
         {guildName.name ? "Linked to " + guildName.name : "Link a guild"}
-      </button>
+      </Button>
     </>
   );
 }

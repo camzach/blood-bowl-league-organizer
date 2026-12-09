@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { authClient } from "~/app/utils/auth.client";
 import { useNavigate } from "react-router";
 import { notificationContext } from "~/app/components/notification-provider";
+import { Button } from "~/app/components/button";
 
 type Inputs = { leagueName: string };
 
@@ -64,13 +65,14 @@ export default function CreateLeaguePage() {
               value.trim() !== "" || "League name is required",
           })}
         />
-        <button
+        <Button
           type="submit"
-          className="btn btn-primary mt-4"
+          variant="primary"
+          className="mt-4"
           disabled={formState.isSubmitting}
         >
           Create League
-        </button>
+        </Button>
       </form>
     </div>
   );

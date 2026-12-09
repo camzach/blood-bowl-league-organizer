@@ -6,6 +6,7 @@ import { db } from "~/app/utils/drizzle";
 import { createValidatedAction } from "~/app/utils/action";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
 import type { Route } from "./+types/accept-invite";
+import { Button, buttonClassName } from "~/app/components/button";
 
 export async function loader({ request }: Route.LoaderArgs) {
   const url = new URL(request.url);
@@ -75,20 +76,21 @@ export default function AcceptInvitePage({ loaderData }: Route.ComponentProps) {
                   name="invitationId"
                   value={invitation.id}
                 />
-                <button
+                <Button
                   type="submit"
-                  className="btn btn-block btn-primary"
+                  block
+                  variant="primary"
                   disabled={fetcher.state !== "idle"}
                 >
                   {fetcher.state !== "idle" ? "Joining..." : "Accept invite"}
-                </button>
+                </Button>
               </fetcher.Form>
             </>
           ) : (
             <>
               <h2 className="card-title">Invite unavailable</h2>
               <p>{error}</p>
-              <Link to="/" className="btn btn-block">
+              <Link to="/" className={buttonClassName({ block: true })}>
                 Go to home page
               </Link>
             </>
