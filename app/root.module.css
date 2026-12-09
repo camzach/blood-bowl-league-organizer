@@ -1,0 +1,9 @@
+.errorRoot {
+  padding-top: calc(var(--space-16) - var(--space-4));
+}
+
+.stack {
+  width: 100%;
+  padding: var(--space-4);
+  overflow-x: auto;
+}

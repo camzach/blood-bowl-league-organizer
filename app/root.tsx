@@ -9,8 +9,10 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
+import { Container } from "./components/container";
 import { NotificationProvider } from "./components/notification-provider";
 import "./app.css";
+import styles from "./root.module.css";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -71,14 +73,16 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   }
 
   return (
-    <main className="container mx-auto p-4 pt-16">
-      <h1>{message}</h1>
-      <p>{details}</p>
-      {stack && (
-        <pre className="w-full overflow-x-auto p-4">
-          <code>{stack}</code>
-        </pre>
-      )}
+    <main className={styles.errorRoot}>
+      <Container>
+        <h1>{message}</h1>
+        <p>{details}</p>
+        {stack && (
+          <pre className={styles.stack}>
+            <code>{stack}</code>
+          </pre>
+        )}
+      </Container>
     </main>
   );
 }
