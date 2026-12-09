@@ -1,9 +1,6 @@
 import { config } from "dotenv";
 import { defineConfig, devices } from "@playwright/test";
 
-// E2E runs against a dev server you start yourself (`pnpm dev --mode test`).
-// BASE_URL is set before dotenv runs so it takes precedence over the value in
-// .env.test (override: false), and is inherited by the worker processes.
 const port = 5173;
 const baseURL = `http://localhost:${port}`;
 process.env.BASE_URL = baseURL;

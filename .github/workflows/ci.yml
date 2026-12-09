@@ -73,15 +73,20 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
 
-      - name: Start dev server
+      - name: Build
+        run: pnpm run build
+        env:
+          VITE_BASE_URL: http://localhost:5173
+
+      - name: Start server
         run: |
-          pnpm dev --mode test > dev-server.log 2>&1 &
-          for i in $(seq 1 60); do
+          NODE_ENV=production PORT=5173 pnpm start > server.log 2>&1 &
+          for i in $(seq 1 30); do
             if curl -s -o /dev/null http://localhost:5173; then exit 0; fi
-            sleep 2
+            sleep 1
           done
-          echo "Dev server did not start"
-          cat dev-server.log
+          echo "Server did not start"
+          cat server.log
           exit 1
 
       - run: pnpm run test:e2e
@@ -92,7 +97,7 @@ jobs:
           name: e2e-artifacts
           path: |
             test-results/
-            dev-server.log
+            server.log
           retention-days: 7
 
   build:
