@@ -7,6 +7,7 @@ import { auth } from "~/app/utils/auth.server";
 import { isAPIError } from "better-auth/api";
 import LeagueSelector from "./components/league-selector";
 import SignoutButton from "./components/signout-button";
+import UserMenu from "./components/user-menu";
 import { eq } from "drizzle-orm";
 import { bracketGame } from "~/db/schema";
 import { useId } from "react";
@@ -131,31 +132,14 @@ export default function RootLayout({ loaderData }: Route.ComponentProps) {
             />
           </nav>
           <span className="navbar-end">
-            <div className="dropdown dropdown-end dropdown-hover">
-              <div
-                tabIndex={0}
-                role="button"
-                aria-label="User menu"
-                className="btn btn-circle m-1 text-xl font-bold"
-              >
-                {user.name[0].toUpperCase()}
-              </div>
-              <ul
-                tabIndex={0}
-                className="menu dropdown-content rounded-box bg-base-100 z-1 w-52 p-2 shadow-sm"
-              >
-                <li>
-                  <LeagueSelector
-                    leagues={userLeagues}
-                    activeLeagueName={activeLeague?.name ?? "No active league"}
-                    activeLeagueId={activeLeague?.id ?? ""}
-                  />
-                </li>
-                <li>
-                  <SignoutButton />
-                </li>
-              </ul>
-            </div>
+            <UserMenu initial={user.name[0].toUpperCase()}>
+              <LeagueSelector
+                leagues={userLeagues}
+                activeLeagueName={activeLeague?.name ?? "No active league"}
+                activeLeagueId={activeLeague?.id ?? ""}
+              />
+              <SignoutButton />
+            </UserMenu>
           </span>
         </header>
         <main className="p-4">
