@@ -8,6 +8,7 @@ import Table from "~/app/components/table";
 import { Select } from "~/app/components/form";
 import { SearchFilter } from "../search-filter";
 import { db } from "~/app/utils/drizzle";
+import styles from "../codex.module.css";
 import { Route } from "./+types/page";
 
 export async function loader() {
@@ -41,18 +42,18 @@ export default function SkillsClientPage({
   }, [skills, skillName, category]);
 
   return (
-    <div className="mx-auto flex flex-col gap-4 p-3 lg:flex-row">
-      <div className="lg:mt-16">
+    <div className={styles.layout}>
+      <div className={styles.filters}>
         <Collapse>
           <CollapseTitle>Filters</CollapseTitle>
           <CollapseContent>
-            <div className="flex flex-col gap-4">
+            <div className={styles.filterStack}>
               <SearchFilter
                 placeholder="Search skills..."
                 onSearch={setSkillName}
               />
               <Select
-                className="w-full max-w-xs"
+                className={styles.filterControl}
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
               >
@@ -66,8 +67,8 @@ export default function SkillsClientPage({
           </CollapseContent>
         </Collapse>
       </div>
-      <div className="basis-full">
-        <h1 className="text-2xl">Skills</h1>
+      <div className={styles.results}>
+        <h1 className={styles.heading}>Skills</h1>
         <Table
           rows={filteredSkills.map((s) => ({ ...s, id: s.name }))}
           columns={[

@@ -12,6 +12,7 @@ import Skill from "~/app/components/team-table/skill";
 import { Route } from "./+types/page";
 import { activeLeagueContext } from "~/app/primary-layout";
 import { db } from "~/app/utils/drizzle";
+import styles from "../codex.module.css";
 
 export async function loader({ context }: Route.LoaderArgs) {
   const leagueId = context.get(activeLeagueContext)?.id;
@@ -86,20 +87,20 @@ export default function Component({ loaderData }: Route.ComponentProps) {
   );
 
   return (
-    <div className="mx-auto flex flex-col gap-4 p-3 lg:flex-row">
-      <div className="lg:mt-16">
+    <div className={styles.layout}>
+      <div className={styles.filters}>
         <Collapse>
           <CollapseTitle>Filters</CollapseTitle>
           <CollapseContent>
-            <div className="flex flex-col gap-4">
+            <div className={styles.filterStack}>
               <SearchFilter
                 placeholder="Search star players..."
                 onSearch={setStarPlayerName}
               />
-              <div className="flex gap-4">
+              <div className={styles.filterRow}>
                 {teams && (
                   <Select
-                    className="w-full max-w-xs"
+                    className={styles.filterControl}
                     onChange={(e) => setSelectedTeamId(e.target.value)}
                     value={selectedTeamId}
                   >
@@ -114,7 +115,7 @@ export default function Component({ loaderData }: Route.ComponentProps) {
                 <Input
                   type="number"
                   placeholder="Price Cap"
-                  className="w-full max-w-xs"
+                  className={styles.filterControl}
                   value={priceCap}
                   step={1000}
                   onChange={(e) => setPriceCap(e.target.valueAsNumber)}
@@ -122,8 +123,10 @@ export default function Component({ loaderData }: Route.ComponentProps) {
               </div>
               {selectedTeamId !== "all" &&
                 applicableSpecialRules.length > 0 && (
-                  <div className="flex flex-wrap gap-4">
-                    <p className="font-bold">Applicable Special Rules:</p>
+                  <div className={styles.filterWrap}>
+                    <p className={styles.filterLabel}>
+                      Applicable Special Rules:
+                    </p>
                     {applicableSpecialRules.map((rule) => (
                       <Badge key={rule} variant="primary">
                         {rule}
@@ -135,8 +138,8 @@ export default function Component({ loaderData }: Route.ComponentProps) {
           </CollapseContent>
         </Collapse>
       </div>
-      <div className="basis-full">
-        <h1 className="text-2xl">Star Players</h1>
+      <div className={styles.results}>
+        <h1 className={styles.heading}>Star Players</h1>
         <Table
           rows={filteredStarPlayers.map((p) => ({ ...p, id: p.name }))}
           columns={[
@@ -174,7 +177,7 @@ export default function Component({ loaderData }: Route.ComponentProps) {
               id: "skills",
               name: "Skills",
               Component: ({ skills }) => (
-                <div className="whitespace-pre-wrap">
+                <div className={styles.preWrap}>
                   {skills.map((skill, idx) => (
                     <Fragment key={skill.name}>
                       <Skill skill={skill} />
