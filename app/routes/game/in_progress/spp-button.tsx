@@ -2,9 +2,14 @@ import { Modal } from "~/app/components/modal";
 import { PropsWithChildren, useState } from "react";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
-import classNames from "classnames";
 import { gameEvent } from "../game-events";
 import z from "zod";
+import {
+  Button,
+  buttonClassName,
+  type ButtonVariant,
+} from "~/app/components/button";
+import { Select } from "~/app/components/form";
 
 type SPPType = "completion" | "interception" | "safeLanding" | "otherSPP";
 type PlayerType = { id: string; name: string | null; number: number };
@@ -20,6 +25,9 @@ type Props = {
   journeymen: PlayerType[];
   className?: string;
   ariaLabel?: string;
+  variant?: ButtonVariant;
+  size?: "sm";
+  outline?: boolean;
 };
 
 export default function SPPButton({
@@ -27,6 +35,9 @@ export default function SPPButton({
   journeymen,
   className,
   ariaLabel,
+  variant,
+  size,
+  outline,
   children,
   onSubmit,
 }: PropsWithChildren<Props>) {
@@ -51,7 +62,7 @@ export default function SPPButton({
       >
         <label>
           Player:
-          <select className="select" {...register("player")}>
+          <Select {...register("player")}>
             <optgroup label="Rostered">
               {players.map((p) => (
                 <option value={p.id} key={p.id}>
@@ -68,29 +79,30 @@ export default function SPPButton({
                 </option>
               ))}
             </optgroup>
-          </select>
+          </Select>
         </label>
         <br />
         <label>
           Type of SPP:
-          <select className="select" {...register("type")}>
+          <Select {...register("type")}>
             <option value="interception">Interception</option>
             <option value="completion">Completion</option>
             <option value="safeLanding">Safe Landing</option>
             <option value="otherSPP">Misc.</option>
-          </select>
+          </Select>
         </label>
-        <button
-          className="btn"
+        <Button
+          type="button"
           onClick={() => {
             void onSubmitForm();
           }}
         >
           Done
-        </button>
+        </Button>
       </Modal>
       <button
-        className={classNames("btn", className)}
+        type="button"
+        className={buttonClassName({ variant, size, outline, className })}
         aria-label={ariaLabel}
         onClick={() => setIsOpen(true)}
       >

@@ -1,11 +1,14 @@
 "use client";
 import classNames from "classnames";
+import { Button } from "../button";
 import { PropsWithChildren, useEffect, useId, useRef } from "react";
+import styles from "./modal.module.css";
 
 type Props = {
   isOpen: boolean;
   onRequestClose?: () => void;
   className?: string;
+  fit?: boolean;
   /** Rendered as the dialog's heading and used as its accessible name. */
   title?: string;
 };
@@ -15,6 +18,7 @@ export function Modal({
   onRequestClose,
   children,
   className,
+  fit,
   title,
 }: PropsWithChildren<Props>) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -33,7 +37,7 @@ export function Modal({
   return (
     <dialog
       ref={ref}
-      className="modal"
+      className={styles.modal}
       aria-labelledby={title ? titleId : undefined}
       onClose={onRequestClose}
       onClick={(e) => {
@@ -41,16 +45,19 @@ export function Modal({
         if (e.target === ref.current) onRequestClose?.();
       }}
     >
-      <div className={classNames("modal-box", className)}>
-        <button
+      <div className={classNames(styles.box, fit && styles.fit, className)}>
+        <Button
+          type="button"
           aria-label="Close"
-          className="btn btn-circle btn-sm absolute top-2 right-2"
+          shape="circle"
+          size="sm"
+          className={styles.closeButton}
           onClick={onRequestClose}
         >
           ✕
-        </button>
+        </Button>
         {title && (
-          <h2 id={titleId} className="mb-4 text-2xl font-bold">
+          <h2 id={titleId} className={styles.title}>
             {title}
           </h2>
         )}

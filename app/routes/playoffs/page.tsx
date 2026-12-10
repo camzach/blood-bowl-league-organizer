@@ -2,7 +2,8 @@ import { db } from "~/app/utils/drizzle";
 import { gameWithTeamNames } from "~/db/query-fragments/game.fragments";
 import { activeLeagueContext } from "~/app/primary-layout";
 import type { Route } from "./+types/page";
-import { Link } from "react-router";
+import { Link } from "~/app/components/link";
+import styles from "./playoffs.module.css";
 
 async function getPlayoffsBracket(seasonId: string) {
   return db.query.bracketGame.findMany({
@@ -119,20 +120,20 @@ export default function Playoffs({ loaderData }: Route.ComponentProps) {
         gridTemplateRows: `repeat(${Math.pow(2, rounds.length - 1) + 1}, 1fr)`,
         gridTemplateAreas: buildGrid(rounds.length),
       }}
-      className="mx-auto grid max-h-full w-3/4 gap-6"
+      className={styles.bracket}
     >
       {rounds.flatMap((round) =>
         round.map((game) => {
           return (
             <div
               key={`${game.round}/${game.seed}`}
-              className="border-accent bg-base-300 text-base-content grid place-items-center rounded-md border leading-10"
+              className={styles.game}
               style={{
                 gridArea: `g-${game.round}-${game.seed}`,
               }}
             >
               {game.game ? (
-                <Link className="link" to={`/game/${game.game.id}`}>
+                <Link to={`/game/${game.game.id}`}>
                   {game.game.awayDetails?.team.name ?? "TBD"}
                   {" @ "}
                   {game.game.homeDetails?.team.name ?? "TBD"}

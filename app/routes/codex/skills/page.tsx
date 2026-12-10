@@ -1,7 +1,14 @@
+import {
+  Collapse,
+  CollapseTitle,
+  CollapseContent,
+} from "~/app/components/collapse";
 import { useMemo, useState } from "react";
 import Table from "~/app/components/table";
+import { Select } from "~/app/components/form";
 import { SearchFilter } from "../search-filter";
 import { db } from "~/app/utils/drizzle";
+import styles from "../codex.module.css";
 import { Route } from "./+types/page";
 
 export async function loader() {
@@ -35,20 +42,17 @@ export default function SkillsClientPage({
   }, [skills, skillName, category]);
 
   return (
-    <div className="mx-auto flex flex-col gap-4 p-3 lg:flex-row">
-      <div className="lg:mt-16">
-        <details className="collapse-arrow bg-base-200 collapse">
-          <summary className="collapse-title text-xl font-medium">
-            Filters
-          </summary>
-          <div className="collapse-content">
-            <div className="flex flex-col gap-4">
+    <div className={styles.layout}>
+      <div>
+        <Collapse>
+          <CollapseTitle>Filters</CollapseTitle>
+          <CollapseContent>
+            <div className={styles.filterStack}>
               <SearchFilter
                 placeholder="Search skills..."
                 onSearch={setSkillName}
               />
-              <select
-                className="select select-bordered w-full max-w-xs"
+              <Select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
               >
@@ -57,13 +61,13 @@ export default function SkillsClientPage({
                     {c.charAt(0).toUpperCase().concat(c.slice(1))}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
-          </div>
-        </details>
+          </CollapseContent>
+        </Collapse>
       </div>
-      <div className="basis-full">
-        <h1 className="text-2xl">Skills</h1>
+      <div className={styles.results}>
+        <h1 className={styles.heading}>Skills</h1>
         <Table
           rows={filteredSkills.map((s) => ({ ...s, id: s.name }))}
           columns={[

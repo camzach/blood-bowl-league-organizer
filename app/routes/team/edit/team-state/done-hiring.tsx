@@ -1,5 +1,6 @@
 import { useFetcher } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
+import { Button } from "~/app/components/button";
 
 type Props = {
   teamId: string;
@@ -18,8 +19,9 @@ export default function DoneHiringButton({ teamId }: Props) {
       {isSubmitting ? (
         "Submitting..."
       ) : (
-        <button
-          className="btn btn-primary"
+        <Button
+          type="button"
+          variant="primary"
           onClick={() => {
             fetcher.submit(
               { action: "done-hiring" },
@@ -28,7 +30,7 @@ export default function DoneHiringButton({ teamId }: Props) {
           }}
         >
           Done hiring players
-        </button>
+        </Button>
       )}
     </>
   );

@@ -1,5 +1,8 @@
 import { useId } from "react";
+import { Checkbox, Radio } from "~/app/components/form";
+import { Button } from "~/app/components/button";
 import { useSearchParams } from "react-router";
+import styles from "./schedule.module.css";
 
 type Props = {
   teams: Array<{
@@ -19,10 +22,15 @@ export default function Controls({ teams }: Props) {
   const anchorName = `--filters-anchor-${id.replace(/:/g, "")}`;
 
   return (
-    <div className="bg-base-200 [&_input[type=checkbox]]:checkbox [&_input[type=radio]]:radio [&_label]:label [&_input]:mr-2 [&_label]:w-fit">
-      <button popoverTarget={id} style={{ anchorName } as React.CSSProperties}>
+    <div className={styles.controls}>
+      <Button
+        type="button"
+        size="sm"
+        popoverTarget={id}
+        style={{ anchorName } as React.CSSProperties}
+      >
         Filters
-      </button>
+      </Button>
       <div
         id={id}
         popover="auto"
@@ -34,14 +42,13 @@ export default function Controls({ teams }: Props) {
           } as React.CSSProperties
         }
       >
-        <ul className="flex w-full flex-row lg:flex-col">
-          <li className="flex-1">
+        <ul className={styles.filterGroups}>
+          <li className={styles.filterGroup}>
             Display
             <ul>
               <li>
                 <label>
-                  <input
-                    type="radio"
+                  <Radio
                     name="display"
                     value="calendar"
                     checked={mode === "calendar"}
@@ -61,8 +68,7 @@ export default function Controls({ teams }: Props) {
               </li>
               <li>
                 <label>
-                  <input
-                    type="radio"
+                  <Radio
                     name="display"
                     value="list"
                     checked={mode === "list"}
@@ -82,13 +88,12 @@ export default function Controls({ teams }: Props) {
               </li>
             </ul>
           </li>
-          <li className="flex-1">
+          <li className={styles.filterGroup}>
             State
             <ul>
               <li>
                 <label>
-                  <input
-                    type="radio"
+                  <Radio
                     name="state"
                     value="completed"
                     checked={state === "completed"}
@@ -108,8 +113,7 @@ export default function Controls({ teams }: Props) {
               </li>
               <li>
                 <label>
-                  <input
-                    type="radio"
+                  <Radio
                     name="state"
                     value="scheduled"
                     checked={state === "scheduled"}
@@ -129,8 +133,7 @@ export default function Controls({ teams }: Props) {
               </li>
               <li>
                 <label>
-                  <input
-                    type="radio"
+                  <Radio
                     name="state"
                     value="any"
                     checked={state === "any"}
@@ -150,14 +153,13 @@ export default function Controls({ teams }: Props) {
               </li>
             </ul>
           </li>
-          <li className="flex-2">
+          <li className={styles.filterGroupWide}>
             Teams
             <ul>
               {teams.map((team) => (
                 <li key={team.id}>
-                  <label className="text-wrap">
-                    <input
-                      type="checkbox"
+                  <label className={styles.wrapLabel}>
+                    <Checkbox
                       checked={selected?.includes(team.id) ?? false}
                       onChange={(e) => {
                         setSearchParams(

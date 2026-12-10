@@ -1,0 +1,28 @@
+.alert {
+  --alert-color: var(--color-surface);
+  --alert-fg: var(--color-text);
+
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: auto;
+  justify-content: start;
+  place-items: center start;
+  gap: var(--space-md);
+  padding-block: var(--space-sm);
+  padding-inline: var(--space-md);
+  border: var(--border-width) solid var(--alert-color);
+  border-radius: var(--radius-lg);
+  background-color: var(--alert-color);
+  color: var(--alert-fg);
+  text-align: start;
+  font-size: var(--text-sm);
+
+  &:has(> :nth-child(2)) {
+    grid-template-columns: auto minmax(auto, 1fr);
+  }
+}
+
+.warning {
+  --alert-color: var(--color-warning);
+  --alert-fg: var(--color-warning-content);
+}

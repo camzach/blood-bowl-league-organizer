@@ -3,6 +3,11 @@ import { useForm } from "react-hook-form";
 import { authClient } from "~/app/utils/auth.client";
 import { useNavigate } from "react-router";
 import { notificationContext } from "~/app/components/notification-provider";
+import { Button } from "~/app/components/button";
+import styles from "./create-league.module.css";
+import { Input } from "~/app/components/form";
+import { Container } from "~/app/components/container";
+import { PageTitle } from "~/app/components/page-title";
 
 type Inputs = { leagueName: string };
 
@@ -12,10 +17,10 @@ export default function CreateLeaguePage() {
   const { register, handleSubmit, formState } = useForm<Inputs>();
 
   return (
-    <div className="container mx-auto p-4">
-      <h1 className="mb-4 text-2xl font-bold">Create New League</h1>
+    <Container>
+      <PageTitle>Create New League</PageTitle>
       <form
-        className="form-control w-full max-w-xs"
+        className={styles.form}
         noValidate
         onSubmit={handleSubmit(
           async ({ leagueName }) => {
@@ -51,27 +56,28 @@ export default function CreateLeaguePage() {
           },
         )}
       >
-        <label className="label" htmlFor="leagueName">
-          <span className="label-text">League Name</span>
+        <label className={styles.label} htmlFor="leagueName">
+          League Name
         </label>
-        <input
+        <Input
           id="leagueName"
           type="text"
           placeholder="Type here"
-          className="input input-bordered w-full max-w-xs"
+          block
           {...register("leagueName", {
             validate: (value) =>
               value.trim() !== "" || "League name is required",
           })}
         />
-        <button
+        <Button
           type="submit"
-          className="btn btn-primary mt-4"
+          variant="primary"
+          className={styles.submit}
           disabled={formState.isSubmitting}
         >
           Create League
-        </button>
+        </Button>
       </form>
-    </div>
+    </Container>
   );
 }

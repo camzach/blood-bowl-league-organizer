@@ -2,13 +2,15 @@ import { authClient } from "~/app/utils/auth.client";
 import { useNavigate } from "react-router";
 import { useContext } from "react";
 import { notificationContext } from "./notification-provider";
+import { Button } from "./button";
 
 export default function SignoutButton() {
   const nav = useNavigate();
   const sendNotification = useContext(notificationContext);
   return (
-    <button
-      className="btn btn-outline btn-primary"
+    <Button
+      variant="primary"
+      outline
       onClick={() => {
         authClient
           .signOut()
@@ -23,6 +25,6 @@ export default function SignoutButton() {
       }}
     >
       Sign Out
-    </button>
+    </Button>
   );
 }

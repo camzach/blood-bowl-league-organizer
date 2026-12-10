@@ -1,3 +1,5 @@
+import { BaseTable } from "~/app/components/table";
+import completeStyles from "./complete.module.css";
 import type { Route } from "./+types/page";
 import { activeLeagueContext } from "~/app/primary-layout";
 import { PlayButton } from "./scheduled/play-button";
@@ -44,11 +46,11 @@ export default function Game({ loaderData }: Route.ComponentProps) {
     case "complete": {
       const { game } = loaderData;
       return (
-        <div className="grid w-full place-items-center">
-          <table className="bg-base-300 table w-1/4">
+        <div className={completeStyles.completeWrapper}>
+          <BaseTable className={completeStyles.completeTable}>
             <thead>
               <tr>
-                <th className="border-0" />
+                <th />
                 <th>{game.homeDetails.team.name}</th>
                 <th>{game.awayDetails.team.name}</th>
               </tr>
@@ -78,7 +80,7 @@ export default function Game({ loaderData }: Route.ComponentProps) {
                 </td>
               </tr>
             </tbody>
-          </table>
+          </BaseTable>
         </div>
       );
     }

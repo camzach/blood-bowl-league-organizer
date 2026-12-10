@@ -1,25 +1,15 @@
-@import url("react-tooltip/dist/react-tooltip.css");
-@import "tailwindcss";
-@plugin "daisyui";
-
 /*
-  The default border color has changed to `currentColor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
+  Entry stylesheet. Declares cascade layer order, lowest to highest priority:
 
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
+    reset    browser normalisation
+    tokens   design tokens (custom properties)
+    base     bare element defaults (body, a, table, ...)
+
+  CSS modules are unlayered so they cleanly override global defaults.
 */
-@layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
-  }
-}
+@layer reset, tokens, base;
 
-body {
-  margin: 0;
-}
+@import url("react-tooltip/dist/react-tooltip.css");
+@import "./styles/tokens.css" layer(tokens);
+@import "./styles/reset.css" layer(reset);
+@import "./styles/base.css" layer(base);

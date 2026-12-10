@@ -1,7 +1,6 @@
 {
   "printWidth": 80,
   "sortPackageJson": false,
-  "sortTailwindcss": {},
   "ignorePatterns": [
     "node_modules/",
     "build/",

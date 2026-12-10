@@ -1,0 +1,83 @@
+.tablist {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs);
+  /* Field radius plus the padding, so the tabs nest concentrically. */
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm) var(--space-xs);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  user-select: none;
+  cursor: pointer;
+  transition: var(--transition-colors);
+
+  &:hover:not(:disabled) {
+    color: var(--color-text);
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid;
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  &[aria-selected="true"] {
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    box-shadow:
+      0 1px var(--color-shine) inset,
+      0 1px 3px var(--color-shadow);
+  }
+
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.4;
+  }
+}
+
+.divider {
+  align-self: stretch;
+  width: var(--space-md);
+  background: linear-gradient(var(--color-border), var(--color-border)) center /
+    var(--border-width-thick) 100% no-repeat;
+}
+
+.pendingSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.buttonRow {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.buttonWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.preWrap {
+  white-space: pre-wrap;
+}

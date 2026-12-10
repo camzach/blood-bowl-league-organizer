@@ -1,0 +1,139 @@
+.drawer {
+  display: grid;
+  grid-auto-columns: max-content auto;
+  width: 100%;
+  position: relative;
+}
+
+.content {
+  grid-row-start: 1;
+  grid-column-start: 2;
+  min-width: 0;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+}
+
+.start,
+.end {
+  display: inline-flex;
+  align-items: center;
+  width: 50%;
+}
+
+.start {
+  justify-content: flex-start;
+}
+
+.end {
+  justify-content: flex-end;
+}
+
+.menuToggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-xl);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.brand {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  font-size: var(--text-xl);
+  line-height: 1.2;
+}
+
+.desktopNav {
+  display: none;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.main {
+  padding: var(--space-md);
+}
+
+.side {
+  position: fixed;
+  inset: 0 auto 0 0;
+  display: grid;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--duration) var(--ease) calc(var(--duration) / 2),
+    visibility var(--duration) var(--ease) calc(var(--duration) / 2);
+  place-items: flex-start start;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+
+  & > * {
+    grid-row-start: 1;
+    grid-column-start: 1;
+  }
+}
+
+.side[data-open="true"] {
+  pointer-events: auto;
+  visibility: visible;
+  opacity: 1;
+}
+
+.overlay {
+  position: sticky;
+  top: 0;
+  place-self: stretch;
+  background-color: var(--color-backdrop);
+  cursor: pointer;
+}
+
+.panel {
+  min-height: 100%;
+  width: fit-content;
+  padding: var(--space-md);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  translate: -100%;
+  transition: translate var(--duration) var(--ease);
+  will-change: transform;
+}
+
+.side[data-open="true"] .panel {
+  translate: 0;
+  will-change: auto;
+}
+
+@media (min-width: 48rem) {
+  .start {
+    display: none;
+  }
+
+  /* The two half-width slots must be able to shrink to make room for the
+     nav links, otherwise the header overflows horizontally. */
+  .brand {
+    width: 50%;
+    flex-shrink: 1;
+  }
+
+  .desktopNav {
+    display: flex;
+  }
+
+  .side {
+    display: none;
+  }
+}

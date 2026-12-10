@@ -19,7 +19,7 @@ test("league-switch: switching active league shows that league's teams", async (
   await expect(page.getByRole("link", { name: team2.name })).toBeVisible();
   await expect(page.getByRole("link", { name: team.name })).toBeHidden();
 
-  await page.getByRole("button", { name: "User menu" }).hover();
+  await page.getByRole("button", { name: "User menu" }).click();
   await page
     .getByRole("combobox", { name: "Active league" })
     .selectOption({ label: leagueName });
@@ -46,7 +46,7 @@ test.describe("as a member of one league and the admin of another", () => {
     });
 
     await test.step("switching to the league they only belong to hides it", async () => {
-      await page.getByRole("button", { name: "User menu" }).hover();
+      await page.getByRole("button", { name: "User menu" }).click();
       await page
         .getByRole("combobox", { name: "Active league" })
         .selectOption({ label: leagueName });
@@ -54,7 +54,7 @@ test.describe("as a member of one league and the admin of another", () => {
     });
 
     await test.step("switching back shows it again", async () => {
-      await page.getByRole("button", { name: "User menu" }).hover();
+      // The menu is still open from the previous step.
       await page
         .getByRole("combobox", { name: "Active league" })
         .selectOption({ label: ownLeagueName });
@@ -70,7 +70,7 @@ test.describe("as a member of one league and the admin of another", () => {
     const ownLeagueName = `own-${nanoid()}`;
     await nav.createLeague(ownLeagueName);
     await page.reload();
-    await page.getByRole("button", { name: "User menu" }).hover();
+    await page.getByRole("button", { name: "User menu" }).click();
     const switcher = page.getByRole("combobox", { name: "Active league" });
 
     await expect(switcher.getByRole("option")).toHaveCount(2);

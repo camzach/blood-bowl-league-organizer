@@ -1,0 +1,15 @@
+.form {
+  width: 100%;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-xs);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.submit {
+  margin-top: var(--space-md);
+}

@@ -1,17 +1,17 @@
 "use client";
-import classNames from "classnames";
 import { format, parse } from "date-fns";
+import { Input } from "~/app/components/form";
 
 type Props = {
   value?: Date;
   onChange?: (value: Date) => void;
-  className?: string;
+  invalid?: boolean;
 };
-export default function dateTimePicker({ value, onChange, className }: Props) {
+export default function dateTimePicker({ value, onChange, invalid }: Props) {
   return (
     <div>
-      <input
-        className={classNames("input", className)}
+      <Input
+        invalid={invalid}
         type="datetime-local"
         aria-label="Scheduled time"
         value={value ? format(value, "yyyy-MM-dd'T'HH:mm") : ""}

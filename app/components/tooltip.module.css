@@ -1,0 +1,27 @@
+.content {
+  max-width: 36rem;
+  max-height: 16rem;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+/* Left-align and use the body font for rules text inside a table. */
+.plain {
+  font-family: var(--font-sans);
+  text-align: start;
+}
+
+.hanging:has(p + p) > p {
+  padding-inline-start: var(--space-md);
+  text-indent: calc(-1 * var(--space-md));
+}
+
+.paragraph {
+  margin-top: var(--space-sm);
+}
+
+.faq {
+  margin-top: var(--space-sm);
+  padding: 0;
+  list-style: none;
+}

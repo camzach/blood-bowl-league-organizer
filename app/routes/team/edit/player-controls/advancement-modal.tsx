@@ -1,5 +1,6 @@
 import { useState } from "react";
-import classNames from "classnames";
+import { Divider } from "~/app/components/divider";
+import { Select } from "~/app/components/form";
 import type {
   skill,
   SkillCategory,
@@ -11,6 +12,8 @@ import { useFetcher } from "react-router";
 import { getBlockedSkills } from "~/app/utils/get-blocked-skills";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
 import { characteristicsByRoll, sppCostTable } from "~/app/utils/advancement";
+import { Button } from "~/app/components/button";
+import styles from "./advancement-modal.module.css";
 
 function upperFirst(str: string) {
   return (str.charAt(0)?.toUpperCase() ?? "") + str.slice(1);
@@ -169,11 +172,12 @@ export function Popup({ player, skills, skillRelations, teamId }: Props) {
   return (
     <>
       {player.pendingRandomSkill && (
-        <div className="flex flex-col gap-2">
+        <div className={styles.pendingSection}>
           <p>Choose one of the following random skills:</p>
-          <div className="flex gap-2">
-            <button
-              className="btn btn-primary"
+          <div className={styles.buttonRow}>
+            <Button
+              type="button"
+              variant="primary"
               onClick={() =>
                 executeConfirmRandomSkill({
                   player: player.id,
@@ -182,9 +186,10 @@ export function Popup({ player, skills, skillRelations, teamId }: Props) {
               }
             >
               {player.pendingRandomSkill.skillName1}
-            </button>
-            <button
-              className="btn btn-primary"
+            </Button>
+            <Button
+              type="button"
+              variant="primary"
               onClick={() =>
                 executeConfirmRandomSkill({
                   player: player.id,
@@ -193,22 +198,23 @@ export function Popup({ player, skills, skillRelations, teamId }: Props) {
               }
             >
               {player.pendingRandomSkill.skillName2}
-            </button>
+            </Button>
           </div>
         </div>
       )}
       {player.pendingRandomStat && (
-        <div className="flex flex-col gap-2">
+        <div className={styles.pendingSection}>
           <p>
             You rolled a {player.pendingRandomStat.roll} for a stat increase.
             Choose one of the following:
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className={styles.buttonWrap}>
             {characteristicsByRoll[player.pendingRandomStat.roll - 1].map(
               (stat) => (
-                <button
+                <Button
                   key={stat}
-                  className="btn btn-primary"
+                  type="button"
+                  variant="primary"
                   onClick={() =>
                     executeConfirmRandomStat({
                       player: player.id,
@@ -217,15 +223,14 @@ export function Popup({ player, skills, skillRelations, teamId }: Props) {
                   }
                 >
                   {stat.toUpperCase()}
-                </button>
+                </Button>
               ),
             )}
           </div>
-          <div className="divider">OR</div>
+          <Divider>OR</Divider>
           <p>Choose a new skill</p>
-          <div className="flex gap-2">
-            <select
-              className="select select-bordered w-full max-w-xs"
+          <div className={styles.buttonRow}>
+            <Select
               value={fallbackSkill ?? ""}
               onChange={(e) => setFallbackSkill(e.target.value)}
             >
@@ -254,9 +259,10 @@ export function Popup({ player, skills, skillRelations, teamId }: Props) {
                     ))}
                 </optgroup>
               ))}
-            </select>
-            <button
-              className="btn btn-primary"
+            </Select>
+            <Button
+              type="button"
+              variant="primary"
               disabled={!fallbackSkill}
               onClick={() => {
                 if (fallbackSkill) {
@@ -269,74 +275,73 @@ export function Popup({ player, skills, skillRelations, teamId }: Props) {
               }}
             >
               Confirm
-            </button>
+            </Button>
           </div>
         </div>
       )}
       {!player.pendingRandomStat && !player.pendingRandomSkill && (
         <>
-          <div role="tablist" className="tabs tabs-box">
+          <div role="tablist" className={styles.tablist}>
             {player.position.primary.map((category) => (
-              <a
+              <button
+                type="button"
                 role="tab"
                 key={category}
-                aria-disabled={!canTakeRandom}
-                className={classNames(
-                  "tab px-1",
-                  tab === category && "tab-active",
-                  !canTakeRandom && "tab-disabled",
-                )}
-                onClick={() => canTakeRandom && setTab(category)}
+                aria-selected={tab === category}
+                disabled={!canTakeRandom}
+                className={styles.tab}
+                onClick={() => setTab(category)}
               >
                 {upperFirst(category)}
-              </a>
+              </button>
             ))}
             {player.position.primary.length > 0 && (
-              <div className="divider divider-horizontal mx-0 px-0" />
+              <div
+                className={styles.divider}
+                role="separator"
+                aria-orientation="vertical"
+              />
             )}
             {player.position.secondary.map((category) => (
-              <a
+              <button
+                type="button"
                 role="tab"
                 key={category}
-                aria-disabled={!canTakeSecondary}
-                className={classNames(
-                  "tab px-1",
-                  tab === category && "tab-active",
-                  !canTakeSecondary && "tab-disabled",
-                )}
-                onClick={() => canTakeSecondary && setTab(category)}
+                aria-selected={tab === category}
+                disabled={!canTakeSecondary}
+                className={styles.tab}
+                onClick={() => setTab(category)}
               >
                 {upperFirst(category)}
-              </a>
+              </button>
             ))}
             {player.position.secondary.length > 0 && (
-              <div className="divider divider-horizontal mx-0 px-0" />
+              <div
+                className={styles.divider}
+                role="separator"
+                aria-orientation="vertical"
+              />
             )}
-            <a
+            <button
+              type="button"
               role="tab"
-              aria-disabled={!canTakeCharacteristic}
-              className={classNames(
-                "tab px-1",
-                tab === "stat" && "tab-active",
-                !canTakeCharacteristic && "tab-disabled",
-              )}
-              onClick={() => canTakeCharacteristic && setTab("stat")}
+              aria-selected={tab === "stat"}
+              disabled={!canTakeCharacteristic}
+              className={styles.tab}
+              onClick={() => setTab("stat")}
             >
               Stat
-            </a>
+            </button>
           </div>
-          <div className="divider my-0 py-0" />
+          <Divider flush />
           {tab !== "stat" && (
-            <div className="form-control gap-2">
-              <div className="grid grid-cols-4 gap-2">
+            <div>
+              <div className={styles.skillsGrid}>
                 {skillsByCategory[tab].map((s) => (
-                  <button
+                  <Button
                     key={s.name}
-                    className={classNames([
-                      "btn leading-4",
-                      player.skills.some((ps) => ps.name === s.name) &&
-                        "btn-outline",
-                    ])}
+                    type="button"
+                    outline={player.skills.some((ps) => ps.name === s.name)}
                     disabled={
                       hasPending ||
                       blockedSkills.has(s.name) ||
@@ -348,31 +353,34 @@ export function Popup({ player, skills, skillRelations, teamId }: Props) {
                     onClick={purchaseSkill(s.name)}
                   >
                     {s.name}
-                  </button>
+                  </Button>
                 ))}
               </div>
               {player.position.primary.includes(tab) && (
-                <button
-                  className="btn btn-secondary btn-wide mx-auto"
+                <Button
+                  type="button"
+                  variant="secondary"
+                  wide
                   onClick={purchaseRandom}
                   disabled={hasPending || !canTakeRandom}
                 >
                   {`Random - ${
                     sppCostTable.random_primary[player.totalImprovements]
                   } SPP`}
-                </button>
+                </Button>
               )}
             </div>
           )}
           {tab === "stat" && (
-            <div className="form-control gap-2">
-              <button
-                className="btn btn-secondary"
+            <div>
+              <Button
+                type="button"
+                variant="secondary"
                 onClick={purchaseStat}
                 disabled={hasPending || !canTakeCharacteristic}
               >
                 Roll for Stat Increase
-              </button>
+              </Button>
             </div>
           )}
         </>

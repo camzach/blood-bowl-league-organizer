@@ -1,0 +1,26 @@
+.warning {
+  margin-bottom: var(--space-md);
+}
+
+.warningTitle {
+  font-weight: var(--font-weight-bold);
+}
+
+.list {
+  padding: 0;
+  list-style: inside disc;
+}
+
+.teamList {
+  composes: list;
+  margin-bottom: var(--space-lg);
+}
+
+.quickLinks {
+  padding: 0;
+  list-style: none;
+}
+
+.quickLinksTitle {
+  margin-top: var(--space-lg);
+}

@@ -1,4 +1,7 @@
-import { Link } from "react-router";
+import { Alert } from "~/app/components/alert";
+import { Link } from "~/app/components/link";
+import { PageTitle } from "~/app/components/page-title";
+import styles from "./home.module.css";
 import type { Route } from "./+types/home";
 import { activeLeagueContext, authContext } from "../primary-layout";
 import { db } from "~/app/utils/drizzle";
@@ -45,49 +48,42 @@ export default function Home({ loaderData }: Route.ComponentProps) {
   const { activeLeague, myTeams, myLeagues, upcomingGames } = loaderData;
   if (!activeLeague && myLeagues.length === 0) {
     return (
-      <div
-        className="mb-4 border-yellow-500 bg-yellow-100 p-4 text-yellow-700"
-        role="alert"
-      >
-        <strong className="font-bold">Warning!</strong>
-        <span className="block sm:inline">
+      <Alert variant="warning" className={styles.warning}>
+        <strong className={styles.warningTitle}>Warning!</strong>
+        <span>
           You are not currently part of any leagues. Ask an admin to be added,
           or <Link to="/create-league">create your own</Link>.
         </span>
-      </div>
+      </Alert>
     );
   }
 
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold">Your Teams</h1>
+      <PageTitle>Your Teams</PageTitle>
       {myTeams.length === 0 ? (
         <p>
           You don&apos;t have any teams yet.{" "}
-          <Link className="link" to="/team/new">
-            Create one!
-          </Link>
+          <Link to="/team/new">Create one!</Link>
         </p>
       ) : (
-        <ul className="mb-8 list-inside list-disc">
+        <ul className={styles.teamList}>
           {myTeams.map((t) => (
             <li key={t.id}>
-              <Link className="link" to={`/team/${t.id}`}>
-                {t.name}
-              </Link>
+              <Link to={`/team/${t.id}`}>{t.name}</Link>
             </li>
           ))}
         </ul>
       )}
 
-      <h1 className="mb-4 text-2xl font-bold">Upcoming Games</h1>
+      <PageTitle>Upcoming Games</PageTitle>
       {upcomingGames.length === 0 ? (
         <p>No upcoming games.</p>
       ) : (
-        <ul className="list-inside list-disc">
+        <ul className={styles.list}>
           {upcomingGames.map((game) => (
             <li key={game.gameId}>
-              <Link className="link" to={`/game/${game.gameId}/scheduled`}>
+              <Link to={`/game/${game.gameId}/scheduled`}>
                 {game.game.homeDetails?.team.name ?? "TBD"} vs{" "}
                 {game.game.awayDetails?.team.name ?? "TBD"}
                 on{" "}
@@ -100,17 +96,13 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         </ul>
       )}
 
-      <h1 className="mt-8 mb-4 text-2xl font-bold">Quick Links</h1>
-      <ul>
+      <PageTitle className={styles.quickLinksTitle}>Quick Links</PageTitle>
+      <ul className={styles.quickLinks}>
         <li>
-          <Link className="link" to="/schedule">
-            View full schedule
-          </Link>
+          <Link to="/schedule">View full schedule</Link>
         </li>
         <li>
-          <Link className="link" to="/league-table">
-            View league table
-          </Link>
+          <Link to="/league-table">View league table</Link>
         </li>
       </ul>
     </>

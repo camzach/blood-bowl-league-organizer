@@ -1,6 +1,7 @@
 import { ChangeEvent, useContext } from "react";
 import { useRevalidator } from "react-router";
 import { authClient } from "~/app/utils/auth.client";
+import { Select } from "./form";
 import { notificationContext } from "./notification-provider";
 
 interface LeagueSelectorProps {
@@ -34,7 +35,7 @@ export default function LeagueSelector({
   };
 
   return (
-    <select
+    <Select
       aria-label="Active league"
       value={activeLeagueId}
       onChange={handleLeagueChange}
@@ -44,6 +45,6 @@ export default function LeagueSelector({
           {league.name}
         </option>
       ))}
-    </select>
+    </Select>
   );
 }

@@ -1,12 +1,20 @@
-import classNames from "classnames";
 import { Modal } from "~/app/components/modal";
 import { PropsWithChildren, useState } from "react";
 import { useForm } from "react-hook-form";
+import {
+  Button,
+  buttonClassName,
+  type ButtonVariant,
+} from "~/app/components/button";
+import { Select } from "~/app/components/form";
 
 type Props = {
   onSubmit: (player: string, type: "player" | "star") => void;
   className?: string;
   ariaLabel?: string;
+  variant?: ButtonVariant;
+  size?: "sm";
+  outline?: boolean;
   stars: string[];
 } & Record<
   "players" | "journeymen",
@@ -24,6 +32,9 @@ export default function TDButton({
   onSubmit,
   className,
   ariaLabel,
+  variant,
+  size,
+  outline,
   children,
 }: PropsWithChildren<Props>) {
   const { register, handleSubmit } = useForm<FormValues>({
@@ -46,10 +57,7 @@ export default function TDButton({
       >
         <label>
           Scored By:
-          <select
-            className="select-outlined select select-sm"
-            {...register("scoredBy")}
-          >
+          <Select size="sm" {...register("scoredBy")}>
             <optgroup label="Rostered Players">
               {players.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -77,19 +85,20 @@ export default function TDButton({
                 ))}
               </optgroup>
             )}
-          </select>
+          </Select>
         </label>
-        <button
-          className="btn"
+        <Button
+          type="button"
           onClick={() => {
             void onFormSubmit();
           }}
         >
           Done
-        </button>
+        </Button>
       </Modal>
       <button
-        className={classNames("btn", className)}
+        type="button"
+        className={buttonClassName({ variant, size, outline, className })}
         aria-label={ariaLabel}
         onClick={() => setIsOpen(true)}
       >

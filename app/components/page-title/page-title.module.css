@@ -1,0 +1,5 @@
+.title {
+  margin-bottom: var(--space-md);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-bold);
+}

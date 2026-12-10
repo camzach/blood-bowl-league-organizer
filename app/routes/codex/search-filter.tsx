@@ -1,6 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { Input } from "~/app/components/form";
+import styles from "./codex.module.css";
+import hidden from "~/app/styles/visually-hidden.module.css";
 
 export function SearchFilter({
   placeholder,
@@ -12,13 +15,13 @@ export function SearchFilter({
   const [searchTerm, setSearchTerm] = useState("");
 
   return (
-    <div className="relative flex flex-1 flex-shrink-0">
-      <label htmlFor="search" className="sr-only">
+    <div className={styles.search}>
+      <label htmlFor="search" className={hidden.visuallyHidden}>
         Search
       </label>
-      <input
+      <Input
         type="text"
-        className="input input-bordered w-full"
+        className={styles.searchInput}
         placeholder={placeholder}
         onChange={(e) => {
           const newSearchTerm = e.target.value;

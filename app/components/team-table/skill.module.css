@@ -1,0 +1,7 @@
+.name {
+  white-space: nowrap;
+}
+
+.name:nth-of-type(2n) {
+  color: var(--color-accent);
+}

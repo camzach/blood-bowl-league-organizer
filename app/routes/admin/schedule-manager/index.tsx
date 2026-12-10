@@ -1,10 +1,12 @@
 "use client";
-import classNames from "classnames";
 import { useState } from "react";
 import DateTimePicker from "./date-time-picker";
+import { BaseTable } from "~/app/components/table";
 import { isEqual } from "date-fns";
 import { useFetcher } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
+import { Button } from "~/app/components/button";
+import styles from "./schedule-manager.module.css";
 
 type Game = {
   id: string;
@@ -54,8 +56,8 @@ export default function ScheduleEditor(props: Props) {
 
   return (
     <>
-      <button
-        className="btn"
+      <Button
+        type="button"
         disabled={status === "executing"}
         onClick={() => {
           const modifiedGames = games
@@ -81,8 +83,8 @@ export default function ScheduleEditor(props: Props) {
             hasNavigated: "Redirecting...",
           }[status]
         }
-      </button>
-      <table className={classNames("table-zebra-zebra table")}>
+      </Button>
+      <BaseTable zebra>
         <thead>
           <tr>
             <th>round</th>
@@ -101,9 +103,7 @@ export default function ScheduleEditor(props: Props) {
                 <td>{game.awayTeam ?? "BYE"}</td>
                 <td>
                   <DateTimePicker
-                    className={classNames(
-                      blockedMap.get(game) && "input-error",
-                    )}
+                    invalid={blockedMap.get(game)}
                     value={game.newTime ?? game.time ?? undefined}
                     onChange={(time) => {
                       game.newTime = time ?? null;
@@ -119,7 +119,7 @@ export default function ScheduleEditor(props: Props) {
                   />
                 </td>
                 <td>
-                  <ul>
+                  <ul className={styles.blockedBy}>
                     {blockedBy.get(game)?.map((g) => (
                       <li key={g.id}>{`${g.awayTeam} @ ${g.homeTeam}`}</li>
                     ))}
@@ -129,7 +129,7 @@ export default function ScheduleEditor(props: Props) {
             );
           })}
         </tbody>
-      </table>
+      </BaseTable>
     </>
   );
 }

@@ -1,15 +1,17 @@
 import calculateTV from "~/app/utils/calculate-tv";
+import { Checkbox } from "~/app/components/form";
 import { TeamTable } from "~/app/components/team-table";
 import EditButton from "./edit-button";
 import SongControls from "./touchdown-song-controls";
 import { useTeamLoaderData } from "../loader";
+import styles from "./team-page.module.css";
 
 export default function Component() {
   const { team, isEditable } = useTeamLoaderData();
 
   return (
     <>
-      <h1 className="text-4xl">
+      <h1 className={styles.title}>
         {team.name}
         {isEditable &&
           (team.state === "draft" ||
@@ -17,7 +19,7 @@ export default function Component() {
             team.state === "firing" ||
             team.state === "improving") && <EditButton teamId={team.id} />}
       </h1>
-      <div className="my-4 flex flex-col text-lg">
+      <div className={styles.summary}>
         <span>TV - {calculateTV(team).toLocaleString()}</span>
         <span>
           Current TV -{" "}
@@ -74,12 +76,7 @@ export default function Component() {
             <td>Apothecary</td>
             <td>50,000</td>
             <td>
-              <input
-                type="checkbox"
-                className="checkbox"
-                checked={team.apothecary}
-                disabled
-              />
+              <Checkbox checked={team.apothecary} disabled />
             </td>
             <td>{(team.apothecary ? 50_000 : 0).toLocaleString()}</td>
           </tr>

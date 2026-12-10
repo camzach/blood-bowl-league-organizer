@@ -1,9 +1,14 @@
+import { Alert } from "~/app/components/alert";
 import { activeLeagueContext } from "~/app/primary-layout";
 import type { Route } from "./+types/page";
 import { redirect, useFetcher } from "react-router";
 import { db } from "~/app/utils/drizzle";
 import ScheduleEditor from "./index";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
+import { Button } from "~/app/components/button";
+import { Join } from "~/app/components/join";
+import { PageTitle } from "~/app/components/page-title";
+import styles from "../admin.module.css";
 
 export async function loader({ context }: Route.LoaderArgs) {
   const leagueId = context.get(activeLeagueContext)?.id;
@@ -60,14 +65,14 @@ export default function ScheduleManagerPage({
   const isEnding = endSeasonFetcher.state !== "idle";
 
   return (
-    <div className="flex flex-col">
-      <h1 className="mb-4 text-2xl font-bold">Season Management</h1>
+    <div className={styles.page}>
+      <PageTitle>Season Management</PageTitle>
 
       {draftTeams.length > 0 && (
-        <div className="alert alert-warning mb-5">
+        <Alert variant="warning" className={styles.alert}>
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            className="h-6 w-6 shrink-0 stroke-current"
+            className={styles.alertIcon}
             fill="none"
             viewBox="0 0 24 24"
           >
@@ -82,12 +87,13 @@ export default function ScheduleManagerPage({
             The following teams are still in draft mode:{" "}
             {draftTeams.map((t) => t.name).join(", ")}
           </span>
-        </div>
+        </Alert>
       )}
 
-      <div className="join mb-5">
-        <button
-          className="btn btn-primary join-item"
+      <Join className={styles.actions}>
+        <Button
+          type="button"
+          variant="primary"
           disabled={isScheduling}
           onClick={() => {
             scheduleFetcher.submit(
@@ -97,9 +103,10 @@ export default function ScheduleManagerPage({
           }}
         >
           {isScheduling ? "Scheduling..." : "Begin Season"}
-        </button>
-        <button
-          className="btn btn-warning join-item"
+        </Button>
+        <Button
+          type="button"
+          variant="warning"
           disabled={isClearing}
           onClick={() => {
             clearFetcher.submit(
@@ -109,9 +116,10 @@ export default function ScheduleManagerPage({
           }}
         >
           {isClearing ? "Clearing..." : "Clear Season"}
-        </button>
-        <button
-          className="btn btn-secondary join-item"
+        </Button>
+        <Button
+          type="button"
+          variant="secondary"
           disabled={isSeeding}
           onClick={() => {
             seedBracketFetcher.submit(
@@ -121,9 +129,10 @@ export default function ScheduleManagerPage({
           }}
         >
           {isSeeding ? "Seeding..." : "Seed Bracket"}
-        </button>
-        <button
-          className="btn btn-accent join-item"
+        </Button>
+        <Button
+          type="button"
+          variant="accent"
           disabled={isEnding}
           onClick={() => {
             endSeasonFetcher.submit(
@@ -133,8 +142,8 @@ export default function ScheduleManagerPage({
           }}
         >
           {isEnding ? "Ending..." : "End Season"}
-        </button>
-      </div>
+        </Button>
+      </Join>
 
       <ScheduleEditor
         key={games.map((g) => g.game.id).join()}

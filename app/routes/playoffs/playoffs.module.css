@@ -1,0 +1,17 @@
+.bracket {
+  display: grid;
+  gap: var(--space-md);
+  width: 75%;
+  max-height: 100%;
+  margin-inline: auto;
+}
+
+.game {
+  display: grid;
+  place-items: center;
+  padding-block: var(--space-sm);
+  border: var(--border-width) solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-alt);
+  color: var(--color-text);
+}

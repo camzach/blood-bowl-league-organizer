@@ -1,5 +1,7 @@
 import PopupButton from "~/app/components/popup-button";
 import { GameState } from "./score-widget";
+import { Button } from "~/app/components/button";
+import styles from "./in-progress.module.css";
 
 type Props = {
   events: GameState;
@@ -50,17 +52,20 @@ export default function PlayerUpdatesButton({
     }
   }
   return (
-    <PopupButton className="btn-outline join-item" buttonText="History">
-      <ul className="[&_li:nth-of-type(2n)]:bg-base-300 leading-8">
+    <PopupButton outline buttonText="History">
+      <ul className={styles.historyList}>
         {events.map((e) => (
-          <li key={e.eventId} className="p-2">
-            <button
-              className="btn btn-circle btn-sm mr-2"
+          <li key={e.eventId} className={styles.historyItem}>
+            <Button
+              type="button"
+              shape="circle"
+              size="sm"
+              className={styles.historyButton}
               aria-label="Remove event"
               onClick={() => removeEvent(e.eventId)}
             >
               ✕
-            </button>
+            </Button>
             <span>{prettyEvent(e)}</span>
           </li>
         ))}

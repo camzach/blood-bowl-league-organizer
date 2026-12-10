@@ -1,0 +1,43 @@
+.root {
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  white-space: nowrap;
+  color: currentColor;
+}
+
+.controlGroup {
+  position: relative;
+  isolation: isolate;
+  width: 7rem;
+}
+
+/* The buttons come before the input in the DOM (for tab order), so the input
+   must not be positioned or it would paint over them. */
+.input {
+  position: static;
+  width: 100%;
+  padding-inline: var(--space-lg);
+  text-align: center;
+}
+
+.down {
+  position: absolute;
+  top: 0;
+  left: 0;
+  --button-radius-se: 0;
+  --button-radius-ee: 0;
+}
+
+.up {
+  position: absolute;
+  top: 0;
+  right: 0;
+  --button-radius-ss: 0;
+  --button-radius-es: 0;
+}

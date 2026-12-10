@@ -1,5 +1,6 @@
 import { useFetcher } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
+import { Button } from "~/app/components/button";
 
 type Props = {
   playerId: string;
@@ -16,8 +17,8 @@ export default function CaptainButton({ playerId, disabled, teamId }: Props) {
     fetcher.state === "submitting" || fetcher.state === "loading";
 
   return (
-    <button
-      className="btn"
+    <Button
+      type="button"
       onClick={() => {
         fetcher.submit(
           { action: "captain" },
@@ -30,6 +31,6 @@ export default function CaptainButton({ playerId, disabled, teamId }: Props) {
       disabled={disabled || isSubmitting}
     >
       Make Captain
-    </button>
+    </Button>
   );
 }

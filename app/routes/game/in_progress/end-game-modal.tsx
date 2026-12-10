@@ -1,5 +1,8 @@
 import { useState } from "react";
 import { Modal } from "~/app/components/modal";
+import { Button } from "~/app/components/button";
+import { Checkbox } from "~/app/components/form";
+import styles from "./in-progress.module.css";
 
 type BasePlayer = {
   id: string;
@@ -63,13 +66,12 @@ export function EndGameModal({
       onRequestClose={onRequestClose}
       title="MVP Nomination"
     >
-      <div className="grid grid-cols-2 gap-4">
+      <div className={styles.modalGrid}>
         <fieldset>
-          <legend className="text-lg font-semibold">{homeTeamName}</legend>
-          <div className="mb-2">
+          <legend className={styles.modalLegend}>{homeTeamName}</legend>
+          <div className={styles.modalFieldsetRow}>
             <label>
-              <input
-                type="checkbox"
+              <Checkbox
                 checked={homeStalled}
                 onChange={(e) => setHomeStalled(e.target.checked)}
               />
@@ -79,8 +81,7 @@ export function EndGameModal({
           {homePlayers.map((player) => (
             <div key={player.id}>
               <label>
-                <input
-                  type="checkbox"
+                <Checkbox
                   checked={homeNominees.includes(player.id)}
                   onChange={() => handleHomeSelect(player.id)}
                   disabled={
@@ -94,11 +95,10 @@ export function EndGameModal({
           ))}
         </fieldset>
         <fieldset>
-          <legend className="text-lg font-semibold">{awayTeamName}</legend>
-          <div className="mb-2">
+          <legend className={styles.modalLegend}>{awayTeamName}</legend>
+          <div className={styles.modalFieldsetRow}>
             <label>
-              <input
-                type="checkbox"
+              <Checkbox
                 checked={awayStalled}
                 onChange={(e) => setAwayStalled(e.target.checked)}
               />
@@ -108,8 +108,7 @@ export function EndGameModal({
           {awayPlayers.map((player) => (
             <div key={player.id}>
               <label>
-                <input
-                  type="checkbox"
+                <Checkbox
                   checked={awayNominees.includes(player.id)}
                   onChange={() => handleAwaySelect(player.id)}
                   disabled={
@@ -123,14 +122,15 @@ export function EndGameModal({
           ))}
         </fieldset>
       </div>
-      <div className="mt-4 flex justify-end">
-        <button
-          className="btn btn-primary"
+      <div className={styles.modalActions}>
+        <Button
+          type="button"
+          variant="primary"
           onClick={handleSubmit}
           disabled={homeNominees.length !== 6 || awayNominees.length !== 6}
         >
           Submit Nominations
-        </button>
+        </Button>
       </div>
     </Modal>
   );

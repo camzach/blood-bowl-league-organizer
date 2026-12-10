@@ -1,0 +1,45 @@
+.table {
+  position: relative;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--radius-lg);
+  text-align: left;
+  font-size: var(--text-sm);
+
+  & :is(th, td) {
+    padding-block: var(--space-sm);
+    padding-inline: var(--space-md);
+    vertical-align: middle;
+  }
+
+  & thead {
+    white-space: nowrap;
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  & :is(thead tr, tbody tr:not(:last-child)) :is(th, td) {
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+}
+
+.zebra tbody tr:nth-child(even) {
+  background-color: var(--color-surface);
+}
+
+.sm {
+  & tr {
+    font-size: var(--text-sm);
+  }
+
+  & :is(th, td) {
+    padding-block: var(--space-sm);
+    padding-inline: var(--space-sm);
+  }
+}
+
+.scroll {
+  overflow-x: auto;
+}

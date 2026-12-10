@@ -1,6 +1,10 @@
 import { NumberInput } from "~/app/components/number-input";
+import { Divider } from "~/app/components/divider";
+import { Checkbox } from "~/app/components/form";
 import { groupStars, isStarDisabled } from "./star-selection";
 import type { SelectableStar } from "./star-selection";
+import styles from "./inducements.module.css";
+import localStyles from "./inducement-selector.module.css";
 
 type Props = {
   inducements: Array<{ name: string; max: number; price: number }>;
@@ -23,9 +27,8 @@ export default function InducementSelector({
 }: Props) {
   const renderStar = (star: SelectableStar) => (
     <label>
-      <input
-        type="checkbox"
-        className="checkbox checkbox-sm"
+      <Checkbox
+        size="sm"
         checked={choices.stars.includes(star.name)}
         disabled={isStarDisabled(star, choices.stars, stars)}
         onChange={(e): void => {
@@ -39,7 +42,7 @@ export default function InducementSelector({
 
   return (
     <>
-      <ul className="menu w-full p-0">
+      <ul className={localStyles.list}>
         {groupStars(stars).map((group) =>
           group.length === 1 ? (
             <li key={group[0].name}>{renderStar(group[0])}</li>
@@ -56,22 +59,22 @@ export default function InducementSelector({
           ),
         )}
       </ul>
-      <div className="divider" />
-      <ul>
+      <Divider />
+      <ul className={styles.inducementList}>
         {inducements.map((ind) => (
           <li key={ind.name}>
             {
               <>
                 <NumberInput
-                  className="w-full"
+                  className={styles.inputFull}
                   min={0}
                   max={ind.max}
                   value={choices.inducements[ind.name] ?? 0}
                   label={ind.name}
                   labelElement={
                     <>
-                      <span className="mr-4">{ind.name}</span>
-                      <span className="ml-auto">
+                      <span className={styles.inducementName}>{ind.name}</span>
+                      <span className={styles.inducementPrice}>
                         {ind.price.toLocaleString()}
                       </span>
                     </>

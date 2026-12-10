@@ -1,17 +1,26 @@
 "use client";
 
 import { Link } from "react-router";
+import classNames from "classnames";
 import NavDropdown from "./nav-dropdown";
+import styles from "./nav-links.module.css";
 
 export default function NavLinks(props: {
   teams: Array<{ name: string; id: string }>;
   showPlayoffsLink: boolean;
   isAdmin: boolean;
+  onNavigate?: () => void;
+  expandSubmenus?: boolean;
 }) {
   return (
-    <ul className="menu md:menu-horizontal text-xl">
+    <ul
+      className={classNames(styles.menu, styles.horizontal)}
+      onClick={(e) => {
+        if ((e.target as HTMLElement).closest("a")) props.onNavigate?.();
+      }}
+    >
       <li>
-        <NavDropdown title="Codex">
+        <NavDropdown title="Codex" expand={props.expandSubmenus}>
           <li>
             <Link to="/codex/skills">Skills</Link>
           </li>
@@ -21,7 +30,7 @@ export default function NavLinks(props: {
         </NavDropdown>
       </li>
       <li>
-        <NavDropdown title="Teams">
+        <NavDropdown title="Teams" expand={props.expandSubmenus}>
           {props.teams.map((team) => (
             <li key={team.id}>
               <Link to={`/team/${team.id}`}>{team.name}</Link>
@@ -42,7 +51,7 @@ export default function NavLinks(props: {
       )}
       {props.isAdmin && (
         <li>
-          <NavDropdown title="Admin">
+          <NavDropdown title="Admin" expand={props.expandSubmenus}>
             <li>
               <Link to="/admin/schedule-manager">Schedule Manager</Link>
             </li>

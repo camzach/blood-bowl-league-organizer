@@ -42,7 +42,7 @@ export function TeamTable<T extends PlayerType>({
 }: TeamTableProps<T>) {
   return (
     <Table
-      className={compact ? "table-sm" : undefined}
+      size={compact ? "sm" : undefined}
       rows={players.toSorted((a, b) => a.number - b.number)}
       columns={displayCols
         .map((col) =>

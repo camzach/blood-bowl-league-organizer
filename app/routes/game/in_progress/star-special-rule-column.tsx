@@ -1,5 +1,7 @@
 "use client";
+import classNames from "classnames";
 import useTooltip from "~/app/components/tooltip";
+import tooltipStyles from "~/app/components/tooltip.module.css";
 
 type SpecialRuleColumnProps = {
   specialAbility: string;
@@ -12,7 +14,7 @@ export function SpecialRuleColumn({ specialAbility }: SpecialRuleColumnProps) {
     <>
       <a data-tooltip-id={tooltipId}>{ruleName}</a>
       <Tooltip
-        className={`max-h-64 max-w-xl overflow-auto text-start font-sans leading-6 whitespace-pre-wrap`}
+        className={classNames(tooltipStyles.content, tooltipStyles.plain)}
       >
         {ruleText}
       </Tooltip>

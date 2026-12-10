@@ -1,0 +1,59 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+
+  & li {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    align-items: stretch;
+    position: relative;
+  }
+
+  & li > label {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(auto, max-content) auto max-content;
+    align-content: flex-start;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-sm);
+    border-radius: var(--radius-sm);
+    text-align: start;
+    user-select: none;
+    cursor: pointer;
+    transition: var(--transition-colors);
+  }
+
+  & li > label:hover,
+  & li > label:focus-within {
+    background-color: var(--color-tint);
+  }
+
+  /* Stars that must be hired together: indented under a guide line. */
+  & li ul {
+    position: relative;
+    margin: 0;
+    margin-inline-start: var(--space-md);
+    padding: 0;
+    padding-inline-start: var(--space-sm);
+    list-style: none;
+    white-space: nowrap;
+  }
+
+  & li ul::before {
+    content: "";
+    position: absolute;
+    inset-block: var(--space-sm);
+    inset-inline-start: 0;
+    width: var(--border-width);
+    background-color: var(--color-text);
+    opacity: 0.1;
+  }
+}

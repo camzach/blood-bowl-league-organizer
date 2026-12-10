@@ -1,0 +1,14 @@
+.completeTable {
+  width: 25%;
+  background-color: var(--color-surface-alt);
+
+  & th:first-child {
+    border-bottom: 0;
+  }
+}
+
+.completeWrapper {
+  display: grid;
+  place-items: center;
+  width: 100%;
+}

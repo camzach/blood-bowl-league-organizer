@@ -2,6 +2,9 @@
 import { useEffect, useState } from "react";
 import { useFetcher, useNavigate } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
+import { Button } from "~/app/components/button";
+import { Radio } from "~/app/components/form";
+import styles from "./journeymen.module.css";
 
 type TeamWithChoices = {
   name: string;
@@ -32,12 +35,11 @@ function ChoicesList(props: {
       </legend>
       {choices.map((choice) => (
         <label key={choice.id}>
-          <input
-            type="radio"
+          <Radio
             name={teamName}
             value={choice.id}
             checked={value === choice.id}
-            className="mr-2"
+            className={styles.radio}
             onChange={(e): void => {
               onSelect(e.target.value);
             }}
@@ -103,13 +105,13 @@ export default function Journeymen({ home, away, gameId }: Props) {
         />
       )}
       <br />
-      <button
-        className="btn"
+      <Button
+        type="button"
         onClick={handleSubmit}
         disabled={isLoading || !canSubmit}
       >
         {isLoading ? "Submitting..." : "Submit!"}
-      </button>
+      </Button>
     </>
   );
 }

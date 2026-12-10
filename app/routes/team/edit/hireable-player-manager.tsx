@@ -1,4 +1,5 @@
 import type { TeamTableProps } from "~/app/components/team-table";
+import { Select } from "~/app/components/form";
 import { TeamTable } from "~/app/components/team-table";
 import { useState, useCallback } from "react";
 import { PlayerActions } from "./player-controls/action-buttons";
@@ -112,13 +113,13 @@ const NumberPicker = ({
   freeNumbers,
   onNumberChange,
 }: NumberPickerProps) => (
-  <select
-    className="select select-bordered select-sm"
+  <Select
+    size="sm"
     value={currentNumber}
     onChange={(e) => onNumberChange(+e.target.value)}
   >
     {freeNumbers.map((n) => (
       <option key={n}>{n}</option>
     ))}
-  </select>
+  </Select>
 );

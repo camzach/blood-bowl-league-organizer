@@ -1,9 +1,14 @@
 import { Modal } from "~/app/components/modal";
 import { PropsWithChildren, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
-import classNames from "classnames";
 import { casualtyEvent, injuryType } from "../game-events";
 import z from "zod";
+import {
+  Button,
+  buttonClassName,
+  type ButtonVariant,
+} from "~/app/components/button";
+import { Select } from "~/app/components/form";
 
 type InjuryType = z.infer<typeof injuryType>;
 
@@ -30,6 +35,9 @@ type Props = {
   };
   className?: string;
   ariaLabel?: string;
+  variant?: ButtonVariant;
+  size?: "sm";
+  outline?: boolean;
 };
 
 type FormValues = {
@@ -44,6 +52,9 @@ export default function InjuryButton({
   actors,
   className,
   ariaLabel,
+  variant,
+  size,
+  outline,
   children,
   onSubmit,
 }: PropsWithChildren<Props>) {
@@ -115,13 +126,10 @@ export default function InjuryButton({
         onRequestClose={() => setIsOpen(false)}
         title="Record Casualty"
       >
-        <div className="form-control">
+        <div>
           <label>
             Injured Player:
-            <select
-              className="select select-bordered select-sm"
-              {...register("injuredPlayer")}
-            >
+            <Select size="sm" {...register("injuredPlayer")}>
               <optgroup label="Rostered Players">
                 {targets.players.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -151,15 +159,12 @@ export default function InjuryButton({
                   ))}
                 </optgroup>
               )}
-            </select>
+            </Select>
           </label>
           <br />
           <label>
             Type of injury:
-            <select
-              className="select select-bordered select-sm"
-              {...register("type")}
-            >
+            <Select size="sm" {...register("type")}>
               <option value="regen">None (regenerated)</option>
               <option value="bh">Badly Hurt</option>
               <option value="mng">Miss Next Game</option>
@@ -170,15 +175,15 @@ export default function InjuryButton({
               <option value="ag">+1 AG</option>
               <option value="pa">+1 PA</option>
               <option value="dead">Dead</option>
-            </select>
+            </Select>
           </label>
           <br />
           {actors && (
             <>
               <label>
                 Caused By:
-                <select
-                  className="select select-bordered select-sm"
+                <Select
+                  size="sm"
                   {...register("causingPlayer", {
                     onChange(e) {
                       const player =
@@ -219,13 +224,13 @@ export default function InjuryButton({
                       ))}
                     </optgroup>
                   )}
-                </select>
+                </Select>
               </label>
               {causingPlayerKeywords.length > 0 && (
                 <label>
                   Keyword:
-                  <select
-                    className="select select-bordered select-sm"
+                  <Select
+                    size="sm"
                     disabled={causingPlayerKeywords.length < 2}
                     {...register("keyword")}
                   >
@@ -236,24 +241,25 @@ export default function InjuryButton({
                           {kw.name}
                         </option>
                       ))}
-                  </select>
+                  </Select>
                 </label>
               )}
             </>
           )}
 
-          <button
-            className="btn"
+          <Button
+            type="button"
             onClick={() => {
               void onFormSubmit();
             }}
           >
             Done
-          </button>
+          </Button>
         </div>
       </Modal>
       <button
-        className={classNames("btn", className)}
+        type="button"
+        className={buttonClassName({ variant, size, outline, className })}
         aria-label={ariaLabel}
         onClick={() => setIsOpen(true)}
       >

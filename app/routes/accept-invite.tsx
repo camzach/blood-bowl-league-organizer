@@ -1,3 +1,4 @@
+import { Card, CardBody, CardTitle } from "~/app/components/card";
 import { Link, redirect, useFetcher } from "react-router";
 import { isAPIError } from "better-auth/api";
 import { z } from "zod";
@@ -6,6 +7,8 @@ import { db } from "~/app/utils/drizzle";
 import { createValidatedAction } from "~/app/utils/action";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
 import type { Route } from "./+types/accept-invite";
+import { Button, buttonClassName } from "~/app/components/button";
+import styles from "./accept-invite.module.css";
 
 export async function loader({ request }: Route.LoaderArgs) {
   const url = new URL(request.url);
@@ -59,12 +62,12 @@ export default function AcceptInvitePage({ loaderData }: Route.ComponentProps) {
   useFetcherErrorNotification(fetcher);
 
   return (
-    <div className="grid w-full place-content-center">
-      <div className="card bg-base-100 w-96 shadow-xl">
-        <div className="card-body">
+    <div className={styles.page}>
+      <Card className={styles.card}>
+        <CardBody>
           {invitation ? (
             <>
-              <h2 className="card-title">Join {invitation.leagueName}</h2>
+              <CardTitle>Join {invitation.leagueName}</CardTitle>
               <p>
                 {invitation.inviterName} has invited you to join{" "}
                 {invitation.leagueName}.
@@ -75,26 +78,27 @@ export default function AcceptInvitePage({ loaderData }: Route.ComponentProps) {
                   name="invitationId"
                   value={invitation.id}
                 />
-                <button
+                <Button
                   type="submit"
-                  className="btn btn-block btn-primary"
+                  block
+                  variant="primary"
                   disabled={fetcher.state !== "idle"}
                 >
                   {fetcher.state !== "idle" ? "Joining..." : "Accept invite"}
-                </button>
+                </Button>
               </fetcher.Form>
             </>
           ) : (
             <>
-              <h2 className="card-title">Invite unavailable</h2>
+              <CardTitle>Invite unavailable</CardTitle>
               <p>{error}</p>
-              <Link to="/" className="btn btn-block">
+              <Link to="/" className={buttonClassName({ block: true })}>
                 Go to home page
               </Link>
             </>
           )}
-        </div>
-      </div>
+        </CardBody>
+      </Card>
     </div>
   );
 }

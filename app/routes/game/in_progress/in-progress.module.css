@@ -1,0 +1,122 @@
+.page {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-columns: minmax(0, 1fr);
+  place-items: start center;
+  gap: var(--space-sm) var(--space-lg);
+  width: 80%;
+  margin-inline: auto;
+}
+
+.teamColumn {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.widget {
+  display: grid;
+  grid-column: span 2;
+  grid-template-columns: subgrid;
+  row-gap: var(--space-sm);
+}
+
+.fireworks {
+  position: fixed;
+  inset: 0 33.333333% 0;
+  pointer-events: none;
+}
+
+.fireworksCanvas {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.team {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.home {
+  align-items: flex-end;
+  margin-left: auto;
+}
+
+.away {
+  align-items: flex-start;
+  margin-right: auto;
+}
+
+.teamName {
+  font-size: var(--text-xl);
+}
+
+.stats {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.statsReverse {
+  flex-direction: row-reverse;
+}
+
+.counter {
+  font-size: var(--text-lg);
+}
+
+.inlineButton {
+  margin-inline: var(--space-sm);
+}
+
+.controls {
+  grid-column: span 2;
+  margin-inline: auto;
+}
+
+.modalGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.modalLegend {
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.modalFieldsetRow {
+  margin-bottom: var(--space-sm);
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-md);
+}
+
+.historyList {
+  padding: 0;
+  list-style: none;
+}
+
+.historyList li:nth-of-type(2n) {
+  background-color: var(--color-surface-alt);
+}
+
+.historyItem {
+  padding: var(--space-sm);
+}
+
+.historyButton {
+  margin-right: var(--space-sm);
+}
+
+.cellRight {
+  text-align: right;
+}
+
+.cellCenter {
+  text-align: center;
+}

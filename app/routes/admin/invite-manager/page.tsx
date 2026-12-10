@@ -8,6 +8,12 @@ import { auth } from "~/app/utils/auth.server";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
 import { notificationContext } from "~/app/components/notification-provider";
 import { baseURL } from "~/app/utils/auth.client";
+import { Button } from "~/app/components/button";
+import { Join } from "~/app/components/join";
+import { BaseTable } from "~/app/components/table";
+import { Input } from "~/app/components/form";
+import { PageTitle } from "~/app/components/page-title";
+import styles from "../admin.module.css";
 
 export async function loader({ context, request }: Route.LoaderArgs) {
   const leagueId = context.get(activeLeagueContext)?.id;
@@ -56,8 +62,8 @@ export default function InviteManagerPage({
   useFetcherErrorNotification(revokeFetcher);
 
   return (
-    <div className="flex flex-col">
-      <h1 className="mb-4 text-2xl font-bold">Manage Invites</h1>
+    <div className={styles.page}>
+      <PageTitle>Manage Invites</PageTitle>
 
       <form
         noValidate
@@ -79,34 +85,33 @@ export default function InviteManagerPage({
           },
         )}
       >
-        <div className="join join-horizontal mb-4">
-          <input
+        <Join className={styles.form}>
+          <Input
             aria-label="User email"
             placeholder="User email"
             type="email"
-            className="input join-item"
             {...register("email", {
               validate: (value) =>
                 z.email().safeParse(value).success ||
                 "Enter a valid email address",
             })}
           />
-          <button
+          <Button
             type="submit"
-            className="btn btn-primary join-item"
+            variant="primary"
             disabled={generateFetcher.state !== "idle"}
           >
             {generateFetcher.state !== "idle" ? "Sending..." : "Send invite"}
-          </button>
-        </div>
+          </Button>
+        </Join>
       </form>
 
       {invites.length === 0 ? (
         <p>No active invite codes.</p>
       ) : (
         <div>
-          <h3 className="mb-2 text-lg font-semibold">Active Invite Codes:</h3>
-          <table className="table-zebra table">
+          <h3 className={styles.sectionTitle}>Active Invite Codes:</h3>
+          <BaseTable zebra>
             <thead>
               <tr>
                 <th>Email</th>
@@ -120,14 +125,14 @@ export default function InviteManagerPage({
                 <tr key={code.id}>
                   <td>{code.email}</td>
                   <td>
-                    <button
+                    <Button
                       type="button"
-                      className="btn btn-sm"
+                      size="sm"
                       onClick={() => copyInviteLink(code.id, sendNotification)}
                       disabled={code.status !== "pending" || code.isExpired}
                     >
                       Copy link
-                    </button>
+                    </Button>
                   </td>
                   <td>{code.status}</td>
                   <td>
@@ -145,21 +150,22 @@ export default function InviteManagerPage({
                     >
                       <input type="hidden" name="action" value="revoke" />
                       <input type="hidden" name="inviteId" value={code.id} />
-                      <button
+                      <Button
                         type="submit"
-                        className="btn btn-sm btn-warning"
+                        size="sm"
+                        variant="warning"
                         disabled={revokeFetcher.state !== "idle"}
                       >
                         {revokeFetcher.state !== "idle"
                           ? "Revoking..."
                           : "Revoke"}
-                      </button>
+                      </Button>
                     </revokeFetcher.Form>
                   </td>
                 </tr>
               ))}
             </tbody>
-          </table>
+          </BaseTable>
         </div>
       )}
     </div>

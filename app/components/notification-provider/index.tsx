@@ -53,7 +53,7 @@ function Notification({ notif }: NotificationProps) {
     <div role="alert" className={styles.notif}>
       <span
         className={styles["notif-timer"]}
-        style={{ "--duration": notif.time } as CSSProperties}
+        style={{ "--countdown": notif.time } as CSSProperties}
       />
       {notif.text}
     </div>

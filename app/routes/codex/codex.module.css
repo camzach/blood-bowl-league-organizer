@@ -1,0 +1,54 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-inline: auto;
+  padding: var(--space-sm);
+
+  @media (min-width: 64rem) {
+    flex-direction: row;
+  }
+}
+
+.filterStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.filterRow {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.filterWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.filterLabel {
+  font-weight: var(--font-weight-bold);
+}
+
+.results {
+  flex-basis: 100%;
+}
+
+.heading {
+  font-size: var(--text-lg);
+}
+
+.preWrap {
+  white-space: pre-wrap;
+}
+
+.search {
+  position: relative;
+  display: flex;
+  flex: 1 0 0%;
+}
+
+.searchInput {
+  width: 100%;
+}

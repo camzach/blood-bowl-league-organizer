@@ -7,9 +7,11 @@ import { auth } from "~/app/utils/auth.server";
 import { isAPIError } from "better-auth/api";
 import LeagueSelector from "./components/league-selector";
 import SignoutButton from "./components/signout-button";
+import UserMenu from "./components/user-menu";
 import { eq } from "drizzle-orm";
 import { bracketGame } from "~/db/schema";
-import { useId } from "react";
+import { useState } from "react";
+import styles from "./primary-layout.module.css";
 import { isLeagueAdmin, type ActiveLeague } from "./utils/permissions";
 import { loginRedirectUrl } from "./utils/login-redirect";
 
@@ -106,73 +108,62 @@ export async function loader({ context, request }: Route.LoaderArgs) {
 }
 
 export default function RootLayout({ loaderData }: Route.ComponentProps) {
-  const drawerId = useId();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const { user, teams, activeLeague, userLeagues, activeSeason } = loaderData;
 
   return (
-    <div className="drawer">
-      <input id={drawerId} type="checkbox" className="drawer-toggle" />
-      <div className="drawer-content">
-        <header className="navbar px-4">
-          <div className="navbar-start md:hidden">
-            <label htmlFor={drawerId} className="text-5xl">
+    <div className={styles.drawer}>
+      <div className={styles.content}>
+        <header className={styles.navbar}>
+          <div className={styles.start}>
+            <button
+              type="button"
+              className={styles.menuToggle}
+              aria-label="Open sidebar"
+              onClick={() => setSidebarOpen(true)}
+            >
               ≡
-            </label>
+            </button>
           </div>
-          <span className="max-sm:navbar-center md:navbar-start text-3xl">
+          <span className={styles.brand}>
             <Link to={"/"}>BBLO</Link>
           </span>
-          <nav className="navbar-center hidden gap-3 md:flex">
+          <nav className={styles.desktopNav}>
             <NavLinks
               teams={teams}
               showPlayoffsLink={(activeSeason?.totalBracketGames ?? 0) > 0}
               isAdmin={loaderData.isLeagueAdmin}
             />
           </nav>
-          <span className="navbar-end">
-            <div className="dropdown dropdown-end dropdown-hover">
-              <div
-                tabIndex={0}
-                role="button"
-                aria-label="User menu"
-                className="btn btn-circle m-1 text-xl font-bold"
-              >
-                {user.name[0].toUpperCase()}
-              </div>
-              <ul
-                tabIndex={0}
-                className="menu dropdown-content rounded-box bg-base-100 z-1 w-52 p-2 shadow-sm"
-              >
-                <li>
-                  <LeagueSelector
-                    leagues={userLeagues}
-                    activeLeagueName={activeLeague?.name ?? "No active league"}
-                    activeLeagueId={activeLeague?.id ?? ""}
-                  />
-                </li>
-                <li>
-                  <SignoutButton />
-                </li>
-              </ul>
-            </div>
+          <span className={styles.end}>
+            <UserMenu initial={user.name[0].toUpperCase()}>
+              <LeagueSelector
+                leagues={userLeagues}
+                activeLeagueName={activeLeague?.name ?? "No active league"}
+                activeLeagueId={activeLeague?.id ?? ""}
+              />
+              <SignoutButton />
+            </UserMenu>
           </span>
         </header>
-        <main className="p-4">
+        <main className={styles.main}>
           <Outlet />
         </main>
       </div>
-      <div className="drawer-side">
-        <label
-          htmlFor={drawerId}
-          aria-label="close sidebar"
-          className="drawer-overlay"
-        ></label>
-        <nav className="menu bg-base-200 text-base-content min-h-full w-fit p-4">
+      <div className={styles.side} data-open={sidebarOpen ? "true" : "false"}>
+        <div
+          className={styles.overlay}
+          role="presentation"
+          onClick={() => setSidebarOpen(false)}
+        />
+        <nav className={styles.panel}>
           <NavLinks
             teams={teams}
             showPlayoffsLink={(activeSeason?.totalBracketGames ?? 0) > 0}
             isAdmin={loaderData.isLeagueAdmin}
+            onNavigate={() => setSidebarOpen(false)}
+            expandSubmenus
           />
         </nav>
       </div>

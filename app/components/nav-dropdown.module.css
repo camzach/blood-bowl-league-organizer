@@ -1,0 +1,76 @@
+.popover {
+  /* Anchored under the trigger; margin/inset reset the UA popover centring. */
+  position: fixed;
+  inset: auto;
+  top: anchor(bottom);
+  left: anchor(left);
+  margin: 0;
+  width: max-content;
+  max-width: 20rem;
+  padding: var(--space-sm);
+  list-style: none;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 0;
+  box-shadow: 0 var(--space-xs) var(--space-md) var(--color-shadow);
+}
+
+.popover:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-sm);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  transition: var(--transition-colors);
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::after {
+    content: "";
+    width: 0.5em;
+    height: 0.5em;
+    border-right: var(--border-width-thick) solid currentColor;
+    border-bottom: var(--border-width-thick) solid currentColor;
+    rotate: 45deg;
+    translate: 0 -0.15em;
+    transition: rotate var(--duration) var(--ease);
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--color-tint);
+    outline: none;
+  }
+}
+
+.details[open] > .summary::after {
+  rotate: -135deg;
+  translate: 0 0.15em;
+}
+
+.nested {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  margin-inline-start: var(--space-md);
+  padding: 0;
+  padding-inline-start: var(--space-sm);
+  border-inline-start: var(--border-width) solid var(--color-border);
+  list-style: none;
+}

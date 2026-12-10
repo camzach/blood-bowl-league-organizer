@@ -5,6 +5,8 @@ import { toggleStar } from "./star-selection";
 import type { SelectableStar } from "./star-selection";
 import { useFetcher, useNavigate } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
+import { Button } from "~/app/components/button";
+import styles from "./inducements.module.css";
 
 type InducementArray = Array<{ name: string; price: number; max: number }>;
 type StarsArray = SelectableStar[];
@@ -150,12 +152,9 @@ export default function Content(props: Props) {
 
   return (
     <>
-      <div
-        className="mx-auto grid w-3/5 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)]"
-        style={{ placeItems: "start center" }}
-      >
+      <div className={styles.layout}>
         <div>
-          <h2 className="text-bold text-2xl">{homeTeam}</h2>
+          <h2 className={styles.teamHeading}>{homeTeam}</h2>
           {homePettyCash > 0 ? (
             <>
               Petty Cash:{" "}
@@ -179,7 +178,7 @@ export default function Content(props: Props) {
           {homePettyCash > 0 ? treasuryCostAway : treasuryCostHome}
         </div>
         <div>
-          <h2 className="text-bold text-2xl">{awayTeam}</h2>
+          <h2 className={styles.teamHeading}>{awayTeam}</h2>
           {awayPettyCash > 0 ? (
             <>
               Petty Cash:{" "}
@@ -205,9 +204,9 @@ export default function Content(props: Props) {
             }}
           />
         </section>
-        <button className="btn" onClick={submit} disabled={isLoading}>
+        <Button type="button" onClick={submit} disabled={isLoading}>
           {isLoading ? "Submitting..." : "Done :)"}
-        </button>
+        </Button>
         <section aria-label={`${awayTeam} inducements`}>
           <InducementSelector
             inducements={awayInducements}

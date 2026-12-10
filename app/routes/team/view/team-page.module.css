@@ -1,0 +1,28 @@
+.title {
+  font-size: var(--text-xl);
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  margin-block: var(--space-md);
+  font-size: var(--text-lg);
+}
+
+.section {
+  margin-block: var(--space-sm);
+}
+
+.inlineLarge {
+  font-size: var(--text-lg);
+}
+
+.song {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.audio {
+  max-width: 20rem;
+}

@@ -14,7 +14,7 @@ test.describe("create league", () => {
     await expect(
       page.getByRole("heading", { name: "Your Teams" }),
     ).toBeVisible();
-    await page.getByRole("button", { name: "User menu" }).hover();
+    await page.getByRole("button", { name: "User menu" }).click();
     await expect(
       page
         .getByRole("combobox", { name: "Active league" })

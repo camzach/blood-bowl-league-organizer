@@ -2,6 +2,7 @@ import Table from "~/app/components/table";
 import { ComponentProps, Fragment } from "react";
 import { PlayerType } from ".";
 import Skill from "./skill";
+import styles from "./team-table.module.css";
 
 type Base = ComponentProps<typeof Table<PlayerType>>["columns"];
 
@@ -17,7 +18,7 @@ export const cols = [
     Component: ({ name, isCaptain }) => (
       <>
         {name}
-        {isCaptain && <span className="text-primary ml-1 font-bold">(C)</span>}
+        {isCaptain && <span className={styles.captain}>(C)</span>}
       </>
     ),
   },
@@ -30,7 +31,7 @@ export const cols = [
     id: "skills",
     name: "Skills",
     Component: ({ skills }) => (
-      <div className="whitespace-pre-wrap">
+      <div className={styles.preWrap}>
         {skills.map((skill, idx) => (
           <Fragment key={skill.name}>
             <Skill skill={skill} />

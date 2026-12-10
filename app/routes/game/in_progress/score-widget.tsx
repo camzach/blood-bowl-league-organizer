@@ -1,4 +1,5 @@
 "use client";
+import classNames from "classnames";
 import { RefObject, useMemo } from "react";
 import { useEffect, useRef } from "react";
 import { z } from "zod";
@@ -11,6 +12,8 @@ import PlayerUpdatesButton from "./player-updates-button";
 import { nanoid } from "nanoid";
 import { gameEvent } from "../game-events";
 import { useSearchParams } from "react-router";
+import { Join } from "~/app/components/join";
+import styles from "./in-progress.module.css";
 
 type BasePlayer = {
   id: string;
@@ -189,25 +192,25 @@ export default function ScoreWidget({ home, away, gameId }: Props) {
   );
 
   return (
-    <div className="col-span-2 grid grid-cols-subgrid gap-y-3">
-      <div className="pointer-events-none fixed top-0 right-1/3 bottom-0 left-1/3">
-        <canvas
-          ref={fireworksCanvas}
-          className="pointer-events-none h-full w-full"
-        />
+    <div className={styles.widget}>
+      <div className={styles.fireworks}>
+        <canvas ref={fireworksCanvas} className={styles.fireworksCanvas} />
       </div>
 
-      <div className="ml-auto flex flex-col items-end gap-1 leading-10">
-        <h2 className="text-3xl">{home.name}</h2>
-        <span className="-mt-4 flex flex-row-reverse gap-2">
+      <div className={classNames(styles.team, styles.home)}>
+        <h2 className={styles.teamName}>{home.name}</h2>
+        <span className={classNames(styles.stats, styles.statsReverse)}>
           <span>Rerolls: {home.rerolls}</span>
           <span>Coaches: {home.assistantCoaches}</span>
           <span>Cheerleaders: {home.cheerleaders}</span>
           <span>Fan Factor: {home.fanFactor}</span>
         </span>
-        <span className="text-xl">
+        <span className={styles.counter}>
           <TDButton
-            className="btn-outline btn-accent btn-sm mx-2"
+            outline
+            variant="accent"
+            size="sm"
+            className={styles.inlineButton}
             ariaLabel={`Record touchdown for ${home.name}`}
             onSubmit={(player, type) => onTD("home", player, type)}
             players={home.players}
@@ -218,9 +221,12 @@ export default function ScoreWidget({ home, away, gameId }: Props) {
           </TDButton>
           Touchdowns {touchdowns[0]}
         </span>
-        <span className="text-xl">
+        <span className={styles.counter}>
           <InjuryButton
-            className="btn-outline btn-accent btn-sm mx-2"
+            outline
+            variant="accent"
+            size="sm"
+            className={styles.inlineButton}
             ariaLabel={`Record casualty caused by ${home.name}`}
             onSubmit={dispatchEvent}
             actors={{
@@ -242,25 +248,30 @@ export default function ScoreWidget({ home, away, gameId }: Props) {
           onSubmit={dispatchEvent}
           players={home.players}
           journeymen={home.journeymen}
-          className="btn-outline btn-accent btn-sm"
+          outline
+          variant="accent"
+          size="sm"
           ariaLabel={`Record SPP for ${home.name}`}
         >
           SPP
         </SPPButton>
         {home.song && <audio src={`/songs/${home.id}`} ref={homeSongRef} />}
       </div>
-      <div className="mr-auto flex flex-col items-start gap-1 leading-10">
-        <h2 className="text-3xl">{away.name}</h2>
-        <span className="-mt-4 flex gap-2">
+      <div className={classNames(styles.team, styles.away)}>
+        <h2 className={styles.teamName}>{away.name}</h2>
+        <span className={styles.stats}>
           <span>Rerolls: {away.rerolls}</span>
           <span>Coaches: {away.assistantCoaches}</span>
           <span>Cheerleaders: {away.cheerleaders}</span>
           <span>Fan Factor: {away.fanFactor}</span>
         </span>
-        <span className="text-xl">
+        <span className={styles.counter}>
           {touchdowns[1]} Touchdowns
           <TDButton
-            className="btn-outline btn-accent btn-sm mx-2"
+            outline
+            variant="accent"
+            size="sm"
+            className={styles.inlineButton}
             ariaLabel={`Record touchdown for ${away.name}`}
             onSubmit={(player, type) => onTD("away", player, type)}
             players={away.players}
@@ -270,10 +281,13 @@ export default function ScoreWidget({ home, away, gameId }: Props) {
             +1
           </TDButton>
         </span>
-        <span className="text-xl">
+        <span className={styles.counter}>
           {casualties[1]} Casualties
           <InjuryButton
-            className="btn-outline btn-accent btn-sm mx-2"
+            outline
+            variant="accent"
+            size="sm"
+            className={styles.inlineButton}
             ariaLabel={`Record casualty caused by ${away.name}`}
             onSubmit={dispatchEvent}
             actors={{
@@ -294,20 +308,22 @@ export default function ScoreWidget({ home, away, gameId }: Props) {
           onSubmit={dispatchEvent}
           players={away.players}
           journeymen={away.journeymen}
-          className="btn-outline btn-accent btn-sm"
+          outline
+          variant="accent"
+          size="sm"
           ariaLabel={`Record SPP for ${away.name}`}
         >
           SPP
         </SPPButton>
         {away.song && <audio src={`/songs/${away.id}`} ref={awaySongRef} />}
       </div>
-      <div className="join col-span-2 mx-auto">
+      <Join className={styles.controls}>
         <SubmitButton
           events={gameState}
           gameId={gameId}
           homeTeam={home}
           awayTeam={away}
-          className="btn-outline join-item"
+          outline
         />
         <InjuryButton
           onSubmit={dispatchEvent}
@@ -316,7 +332,7 @@ export default function ScoreWidget({ home, away, gameId }: Props) {
             journeymen: home.journeymen,
             stars: home.starPlayers,
           }}
-          className="btn btn-outline join-item"
+          outline
         >
           Casualty (non-Block) (home)
         </InjuryButton>
@@ -327,7 +343,7 @@ export default function ScoreWidget({ home, away, gameId }: Props) {
             journeymen: away.journeymen,
             stars: away.starPlayers,
           }}
-          className="btn btn-outline join-item"
+          outline
         >
           Casualty (non-Block) (away)
         </InjuryButton>
@@ -338,7 +354,7 @@ export default function ScoreWidget({ home, away, gameId }: Props) {
           }
           playerMap={idToPlayerMap}
         />
-      </div>
+      </Join>
     </div>
   );
 }

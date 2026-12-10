@@ -1,7 +1,10 @@
-import classNames from "classnames";
-import { useState } from "react";
+import { Input, FileInput } from "~/app/components/form";
 import { useFetcher } from "react-router";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
+import { Button } from "~/app/components/button";
+import { Join } from "~/app/components/join";
+import PopupButton from "~/app/components/popup-button";
+import styles from "./team-page.module.css";
 
 type Props = { teamId: string; currentSong?: string; isEditable: boolean };
 
@@ -10,7 +13,6 @@ export default function SongControls({
   currentSong,
   isEditable,
 }: Props) {
-  const [showForm, setShowForm] = useState(false);
   const fetcher = useFetcher();
 
   useFetcherErrorNotification(fetcher);
@@ -20,51 +22,30 @@ export default function SongControls({
   if (isSubmitting) return <div>Submitting song...</div>;
 
   const editor = (
-    <>
-      <span
-        className={classNames([
-          "mx-1 inline-block h-full w-0 border-4 border-transparent",
-          !showForm && "border-l-current",
-          showForm && "-translate-y-1/3 border-r-current",
-        ])}
-        onClick={() => {
-          setShowForm((o) => !o);
-        }}
-      />
+    <PopupButton buttonText="Change Touchdown Song" outline>
       <fetcher.Form
         method="post"
         action={`/team/${teamId}/song`}
         encType="multipart/form-data"
-        className={showForm ? "join join-vertical" : "hidden"}
-        onSubmit={() => setShowForm(false)}
       >
         <input type="hidden" name="teamId" value={teamId} />
-        <input
-          name="songName"
-          placeholder="Song name"
-          className="input join-item"
-          required
-        />
-        <input
-          name="file"
-          type="file"
-          accept="audio/*"
-          className="file-input join-item"
-          required
-        />
-        <button className="btn join-item" type="submit" disabled={isSubmitting}>
-          Submit
-        </button>
+        <Join orientation="vertical">
+          <Input name="songName" placeholder="Song name" required />
+          <FileInput name="file" accept="audio/*" required />
+          <Button type="submit" disabled={isSubmitting}>
+            Submit
+          </Button>
+        </Join>
       </fetcher.Form>
-    </>
+    </PopupButton>
   );
 
   return (
     <div>
       {currentSong !== undefined ? (
-        <div className="flex items-center gap-2">
+        <div className={styles.song}>
           <span>Touchdown song: {currentSong}</span>
-          <audio controls src={`/songs/${teamId}`} className="max-w-xs">
+          <audio controls src={`/songs/${teamId}`} className={styles.audio}>
             Your browser does not support the audio element.
           </audio>
         </div>

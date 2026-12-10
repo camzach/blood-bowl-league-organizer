@@ -1,4 +1,8 @@
 import classNames from "classnames";
+import { Input } from "./form";
+import { Button } from "./button";
+import styles from "./number-input.module.css";
+import hidden from "~/app/styles/visually-hidden.module.css";
 import { useRef, ChangeEvent, useCallback, useId, ReactElement } from "react";
 
 type Props = {
@@ -41,24 +45,31 @@ export function NumberInput({
   );
   const id = useId();
   return (
-    <span className={classNames("inline-flex flex-col", className)}>
+    <span className={classNames(styles.root, className)}>
       <label
         htmlFor={id}
-        className={classNames("label", !showLabel && "invisible h-0 w-0")}
+        className={classNames(
+          styles.label,
+          !showLabel && hidden.visuallyHidden,
+        )}
       >
         {labelElement ?? label}
       </label>
-      <span className="relative isolate w-28">
-        <button
-          className="btn btn-square btn-sm absolute top-0 left-0 z-10 rounded-r-none"
+      <span className={styles.controlGroup}>
+        <Button
+          type="button"
+          size="sm"
+          shape="square"
+          className={styles.down}
           onClick={handleTick("down")}
           disabled={disabled || (min !== undefined && value <= min)}
         >
           -
-        </button>
-        <input
+        </Button>
+        <Input
           disabled={disabled}
-          className="input input-sm w-full px-12 text-center"
+          size="sm"
+          className={styles.input}
           style={{ appearance: "textfield" }}
           id={id}
           aria-label={label}
@@ -69,13 +80,16 @@ export function NumberInput({
           type="number"
           ref={inputRef}
         />
-        <button
-          className="btn btn-square btn-sm absolute top-0 right-0 z-10 rounded-l-none"
+        <Button
+          type="button"
+          size="sm"
+          shape="square"
+          className={styles.up}
           onClick={handleTick("up")}
           disabled={disabled || (max !== undefined && value >= max)}
         >
           +
-        </button>
+        </Button>
       </span>
     </span>
   );

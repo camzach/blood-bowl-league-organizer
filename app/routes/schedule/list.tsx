@@ -1,4 +1,5 @@
-import { Link } from "react-router";
+import { Link } from "~/app/components/link";
+import { BaseTable } from "~/app/components/table";
 import { Fragment } from "react";
 import LocalTimestamp from "./local-timestamp";
 import type fetchGames from "./fetch-games";
@@ -25,7 +26,7 @@ export default function Schedule({ games }: Props) {
       {games.length === 0 ? (
         "No games currently scheduled. Ask your league administrator when the next season begins!"
       ) : (
-        <table className="table-zebra table">
+        <BaseTable zebra>
           <thead>
             <tr>
               <th>Round</th>
@@ -62,7 +63,7 @@ export default function Schedule({ games }: Props) {
                         {homeDetails.casualties} - {awayDetails.casualties}
                       </td>
                       <td>
-                        <Link className="link" to={`/game/${id}`}>
+                        <Link to={`/game/${id}`}>
                           {state === "complete" ? "View Result" : "Play"}
                         </Link>
                       </td>
@@ -72,7 +73,7 @@ export default function Schedule({ games }: Props) {
               </Fragment>
             ))}
           </tbody>
-        </table>
+        </BaseTable>
       )}
     </>
   );

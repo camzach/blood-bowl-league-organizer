@@ -1,0 +1,145 @@
+.button {
+  --pad-block: var(--space-sm);
+  --pad: var(--space-md);
+  --font-size: var(--text-sm);
+  --color: var(--color-surface);
+  --fg: var(--color-text);
+  --tint: var(--color-text);
+  --tint-hover-bg: var(--color-tint);
+  --tint-hover-fg: var(--color-text);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: var(--space-sm);
+  padding-block: var(--pad-block);
+  padding-inline: var(--pad);
+  font-size: var(--font-size);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+
+  color: var(--fg);
+  background-color: var(--color);
+  border: var(--border-width) solid color-mix(in oklab, var(--color), black 5%);
+  /* Joined groups override single corners through --button-radius-*. */
+  --radius: var(--radius-sm);
+  border-start-start-radius: var(--button-radius-ss, var(--radius));
+  border-start-end-radius: var(--button-radius-se, var(--radius));
+  border-end-start-radius: var(--button-radius-es, var(--radius));
+  border-end-end-radius: var(--button-radius-ee, var(--radius));
+  transition:
+    var(--transition-colors),
+    translate var(--duration) var(--ease);
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--tint);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: color-mix(in oklab, var(--color), black 7%);
+    }
+  }
+
+  &:active {
+    background-color: color-mix(in oklab, var(--color), black 5%);
+    translate: 0 0.5px;
+  }
+
+  &:is(:disabled, [aria-disabled="true"]) {
+    pointer-events: none;
+    color: var(--color-muted);
+    background-color: var(--color-tint);
+    border-color: transparent;
+  }
+}
+
+.primary,
+.secondary,
+.accent,
+.success,
+.warning,
+.error {
+  --color: var(--variant);
+  --fg: var(--variant-content);
+  --tint: var(--variant);
+  --tint-hover-bg: var(--variant);
+  --tint-hover-fg: var(--variant-content);
+}
+
+.primary {
+  --variant: var(--color-primary);
+  --variant-content: var(--color-primary-content);
+}
+.secondary {
+  --variant: var(--color-secondary);
+  --variant-content: var(--color-secondary-content);
+}
+.accent {
+  --variant: var(--color-accent);
+  --variant-content: var(--color-accent-content);
+}
+.success {
+  --variant: var(--color-success);
+  --variant-content: var(--color-success-content);
+}
+.warning {
+  --variant: var(--color-warning);
+  --variant-content: var(--color-warning-content);
+}
+.error {
+  --variant: var(--color-error);
+  --variant-content: var(--color-error-content);
+}
+
+.outline {
+  color: var(--tint);
+  background-color: transparent;
+  border-color: var(--tint);
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--tint-hover-fg);
+      background-color: var(--tint-hover-bg);
+    }
+  }
+
+  &:active {
+    background-color: var(--tint-hover-bg);
+  }
+
+  &:is(:disabled, [aria-disabled="true"]) {
+    background-color: transparent;
+    border-color: var(--color-muted);
+  }
+}
+
+.sm {
+  --pad-block: var(--space-xs);
+  --pad: var(--space-sm);
+  --font-size: var(--text-sm);
+}
+
+.square,
+.circle {
+  /* One line of text plus padding and border on both axes. */
+  width: calc(1lh + 2 * var(--pad-block) + 2 * var(--border-width));
+  padding-inline: 0;
+}
+
+.circle {
+  --radius: var(--radius-full);
+}
+
+.block {
+  width: 100%;
+}
+
+.wide {
+  width: 100%;
+  max-width: 24ch;
+}

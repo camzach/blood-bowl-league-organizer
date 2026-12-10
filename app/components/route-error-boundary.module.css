@@ -1,0 +1,22 @@
+.card {
+  max-width: 32rem;
+  margin-inline: auto;
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+  box-shadow: 0 var(--space-xs) var(--space-md) var(--color-shadow);
+  text-align: center;
+}
+
+.heading {
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.details {
+  padding-block: var(--space-md);
+  color: var(--color-muted);
+}
+
+.actions {
+  justify-content: center;
+}
