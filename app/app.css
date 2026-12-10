@@ -1,13 +1,13 @@
 /*
   Entry stylesheet. Declares cascade layer order, lowest to highest priority:
 
-    tokens   design tokens (custom properties)
     reset    browser normalisation
+    tokens   design tokens (custom properties)
     base     bare element defaults (body, a, table, ...)
 
   CSS modules are unlayered so they cleanly override global defaults.
 */
-@layer tokens, reset, base;
+@layer reset, tokens, base;
 
 @import url("react-tooltip/dist/react-tooltip.css");
 @import "./styles/tokens.css" layer(tokens);
