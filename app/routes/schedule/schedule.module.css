@@ -83,9 +83,9 @@
   min-width: calc(var(--space-16) + var(--space-4));
   overflow: clip;
   border: var(--border-width) solid var(--color-neutral);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   background-color: var(--color-base-200);
-  box-shadow: var(--shadow-xl);
+  box-shadow: var(--shadow);
 
   @media (min-width: 64rem) {
     aspect-ratio: 1;

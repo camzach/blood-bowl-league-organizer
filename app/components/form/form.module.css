@@ -17,10 +17,10 @@
   height: var(--input-size);
   padding-inline: var(--space-3);
   border: var(--border-width) solid var(--input-color);
-  border-start-start-radius: var(--join-ss, var(--radius-field));
-  border-start-end-radius: var(--join-se, var(--radius-field));
-  border-end-end-radius: var(--join-ee, var(--radius-field));
-  border-end-start-radius: var(--join-es, var(--radius-field));
+  border-start-start-radius: var(--join-ss, var(--radius-sm));
+  border-start-end-radius: var(--join-se, var(--radius-sm));
+  border-end-end-radius: var(--join-ee, var(--radius-sm));
+  border-end-start-radius: var(--join-es, var(--radius-sm));
   background-color: var(--color-base-100);
   box-shadow:
     0 1px color-mix(in oklab, var(--input-color) 10%, transparent) inset,
@@ -163,14 +163,14 @@
   height: var(--size);
   padding: var(--space-1);
   border: var(--border-width) solid var(--input-color);
-  border-radius: var(--radius-selector);
+  border-radius: var(--radius-lg);
   box-shadow: 0 1px var(--color-shadow) inset;
   background-color: transparent;
   color: var(--color-base-content);
   cursor: pointer;
   transition:
-    background-color var(--duration-normal),
-    box-shadow var(--duration-normal);
+    background-color var(--duration),
+    box-shadow var(--duration);
 
   &.sm {
     --size: var(--space-5);

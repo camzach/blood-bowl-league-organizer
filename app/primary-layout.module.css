@@ -76,8 +76,8 @@
   visibility: hidden;
   opacity: 0;
   transition:
-    opacity var(--duration-normal) var(--ease-out) var(--delay-short),
-    visibility var(--duration-slow) var(--ease-out) var(--delay-short);
+    opacity var(--duration) var(--ease) calc(var(--duration) / 2),
+    visibility var(--duration) var(--ease) calc(var(--duration) / 2);
   place-items: flex-start start;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
@@ -109,7 +109,7 @@
   color: var(--color-base-content);
   background-color: var(--color-base-200);
   translate: -100%;
-  transition: translate var(--duration-slow) var(--ease-out);
+  transition: translate var(--duration) var(--ease);
   will-change: transform;
 }
 

@@ -1,5 +1,5 @@
 .notif-column {
-  --inset: 20px;
+  --inset: var(--space-5);
   position: absolute;
   right: var(--inset);
   top: var(--inset);
@@ -29,7 +29,7 @@
   left: 0;
   background: var(--color-error);
 
-  animation: calc(1ms * var(--duration, 0)) 1 ease-out countdown;
+  animation: calc(1ms * var(--countdown, 0)) 1 ease-out countdown;
 }
 
 @keyframes countdown {

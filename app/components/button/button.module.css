@@ -25,14 +25,14 @@
   background-color: var(--color);
   border: var(--border-width) solid color-mix(in oklab, var(--color), black 5%);
   /* Joined groups override single corners through --button-radius-*. */
-  --radius: var(--radius-field);
+  --radius: var(--radius-sm);
   border-start-start-radius: var(--button-radius-ss, var(--radius));
   border-start-end-radius: var(--button-radius-se, var(--radius));
   border-end-start-radius: var(--button-radius-es, var(--radius));
   border-end-end-radius: var(--button-radius-ee, var(--radius));
   transition:
     var(--transition-colors),
-    translate var(--duration-normal) var(--ease-standard);
+    translate var(--duration) var(--ease);
 
   &:focus-visible {
     outline: var(--focus-ring-width) solid var(--tint);

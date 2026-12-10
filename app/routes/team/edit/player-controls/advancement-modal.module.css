@@ -6,7 +6,7 @@
   gap: var(--space-1);
   padding: var(--space-1);
   /* Field radius plus the padding, so the tabs nest concentrically. */
-  border-radius: calc(var(--radius-field) + var(--space-1));
+  border-radius: calc(var(--radius-sm) + var(--space-1));
   background-color: var(--color-base-200);
 }
 
@@ -17,7 +17,7 @@
   height: var(--space-10);
   padding-inline: var(--space-1);
   border: var(--border-width) solid transparent;
-  border-radius: var(--radius-field);
+  border-radius: var(--radius-sm);
   background: none;
   color: var(--color-muted);
   font: inherit;

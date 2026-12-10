@@ -10,7 +10,7 @@
   display: grid;
   place-items: center;
   border: var(--border-width) solid var(--color-accent);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background-color: var(--color-base-300);
   color: var(--color-base-content);
   line-height: var(--space-10);

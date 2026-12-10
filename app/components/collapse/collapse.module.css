@@ -2,7 +2,7 @@
   position: relative;
   display: grid;
   width: 100%;
-  border-radius: var(--radius-box);
+  border-radius: var(--radius-lg);
   background-color: var(--color-base-200);
 }
 
@@ -15,7 +15,7 @@
   cursor: pointer;
   list-style: none;
   font-size: var(--text-xl);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-semibold);
   outline: none;
 
   &::-webkit-details-marker {
@@ -34,7 +34,7 @@
     transform: translateY(-100%) rotate(45deg);
     transform-origin: 75% 75%;
     pointer-events: none;
-    transition: transform var(--duration-normal) var(--ease-standard);
+    transition: transform var(--duration) var(--ease);
   }
 
   &:focus-visible {

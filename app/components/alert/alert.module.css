@@ -11,7 +11,7 @@
   padding-block: var(--space-3);
   padding-inline: var(--space-4);
   border: var(--border-width) solid var(--alert-color);
-  border-radius: var(--radius-box);
+  border-radius: var(--radius-lg);
   background-color: var(--alert-color);
   color: var(--alert-fg);
   text-align: start;

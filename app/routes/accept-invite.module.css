@@ -6,5 +6,5 @@
 
 .card {
   width: var(--width-md);
-  box-shadow: var(--shadow-xl);
+  box-shadow: var(--shadow);
 }

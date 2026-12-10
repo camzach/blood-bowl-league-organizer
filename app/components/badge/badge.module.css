@@ -11,7 +11,7 @@
   height: var(--space-6);
   padding-inline: var(--space-3);
   border: var(--border-width) solid var(--badge-border);
-  border-radius: var(--radius-selector);
+  border-radius: var(--radius-lg);
   background-color: var(--badge-bg);
   color: var(--badge-fg);
   font-size: var(--text-sm);

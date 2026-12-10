@@ -30,9 +30,9 @@
   max-width: var(--width-lg);
   max-height: calc(100vh - 5em);
   padding: var(--space-6);
-  border-radius: var(--radius-box);
+  border-radius: var(--radius-lg);
   background-color: var(--color-base-100);
-  box-shadow: var(--shadow-xl);
+  box-shadow: var(--shadow);
   overflow-y: auto;
   overscroll-behavior: contain;
 }

@@ -15,8 +15,8 @@
   color: var(--color-base-content);
   background-color: var(--color-base-200);
   border: 0;
-  border-radius: var(--radius-box);
-  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
 }
 
 /* Only set display while open, or it would override the popover's display:none. */
@@ -29,7 +29,7 @@
 .popover select {
   padding: var(--space-1-5) var(--space-3);
   border: 0;
-  border-radius: var(--radius-field);
+  border-radius: var(--radius-sm);
   background-color: transparent;
   color: inherit;
   font: inherit;

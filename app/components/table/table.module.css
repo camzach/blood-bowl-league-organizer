@@ -3,7 +3,7 @@
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  border-radius: var(--radius-box);
+  border-radius: var(--radius-lg);
   text-align: left;
   font-size: var(--text-sm);
 
