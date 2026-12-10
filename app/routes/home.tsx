@@ -1,3 +1,4 @@
+import { Alert } from "~/app/components/alert";
 import { Link } from "~/app/components/link";
 import { PageTitle } from "~/app/components/page-title";
 import styles from "./home.module.css";
@@ -47,13 +48,13 @@ export default function Home({ loaderData }: Route.ComponentProps) {
   const { activeLeague, myTeams, myLeagues, upcomingGames } = loaderData;
   if (!activeLeague && myLeagues.length === 0) {
     return (
-      <div className={styles.warning} role="alert">
+      <Alert variant="warning" className={styles.warning}>
         <strong className={styles.warningTitle}>Warning!</strong>
         <span>
           You are not currently part of any leagues. Ask an admin to be added,
           or <Link to="/create-league">create your own</Link>.
         </span>
-      </div>
+      </Alert>
     );
   }
 

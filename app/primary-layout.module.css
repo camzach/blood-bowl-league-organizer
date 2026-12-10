@@ -105,8 +105,8 @@
   min-height: 100%;
   width: fit-content;
   padding: var(--space-md);
-  color: var(--color-base-content);
-  background-color: var(--color-base-200);
+  color: var(--color-text);
+  background-color: var(--color-surface);
   translate: -100%;
   transition: translate var(--duration) var(--ease);
   will-change: transform;

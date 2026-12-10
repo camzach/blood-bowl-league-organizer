@@ -1,7 +1,7 @@
 .badge {
-  --badge-bg: var(--color-base-100);
-  --badge-fg: var(--color-base-content);
-  --badge-border: var(--color-base-200);
+  --badge-bg: var(--color-bg);
+  --badge-fg: var(--color-text);
+  --badge-border: var(--color-surface);
 
   display: inline-flex;
   align-items: center;

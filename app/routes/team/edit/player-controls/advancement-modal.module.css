@@ -7,7 +7,7 @@
   padding: var(--space-xs);
   /* Field radius plus the padding, so the tabs nest concentrically. */
   border-radius: var(--radius-lg);
-  background-color: var(--color-base-200);
+  background-color: var(--color-surface);
 }
 
 .tab {
@@ -26,7 +26,7 @@
   transition: var(--transition-colors);
 
   &:hover:not(:disabled) {
-    color: var(--color-base-content);
+    color: var(--color-text);
   }
 
   &:focus-visible {
@@ -35,12 +35,11 @@
   }
 
   &[aria-selected="true"] {
-    color: var(--color-base-content);
-    background-color: var(--color-base-100);
+    color: var(--color-text);
+    background-color: var(--color-bg);
     box-shadow:
       0 1px var(--color-shine) inset,
-      0 1px 1px -1px color-mix(in oklab, var(--color-neutral) 50%, transparent),
-      0 1px 6px -4px color-mix(in oklab, var(--color-neutral) 100%, transparent);
+      0 1px 3px var(--color-shadow);
   }
 
   &:disabled {
@@ -52,8 +51,8 @@
 .divider {
   align-self: stretch;
   width: var(--space-md);
-  background: linear-gradient(var(--color-divider), var(--color-divider))
-    center / var(--border-width-thick) 100% no-repeat;
+  background: linear-gradient(var(--color-border), var(--color-border)) center /
+    var(--border-width-thick) 100% no-repeat;
 }
 
 .pendingSection {

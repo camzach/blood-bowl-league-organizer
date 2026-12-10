@@ -2,11 +2,11 @@
   --pad-block: var(--space-sm);
   --pad: var(--space-md);
   --font-size: var(--text-sm);
-  --color: var(--color-base-200);
-  --fg: var(--color-base-content);
-  --tint: var(--color-base-content);
-  --tint-hover-bg: var(--color-hover);
-  --tint-hover-fg: var(--color-base-content);
+  --color: var(--color-surface);
+  --fg: var(--color-text);
+  --tint: var(--color-text);
+  --tint-hover-bg: var(--color-tint);
+  --tint-hover-fg: var(--color-text);
 
   display: inline-flex;
   align-items: center;
@@ -52,8 +52,8 @@
 
   &:is(:disabled, [aria-disabled="true"]) {
     pointer-events: none;
-    color: var(--color-disabled);
-    background-color: var(--color-hover);
+    color: var(--color-muted);
+    background-color: var(--color-tint);
     border-color: transparent;
   }
 }
@@ -114,7 +114,7 @@
 
   &:is(:disabled, [aria-disabled="true"]) {
     background-color: transparent;
-    border-color: var(--color-disabled);
+    border-color: var(--color-muted);
   }
 }
 

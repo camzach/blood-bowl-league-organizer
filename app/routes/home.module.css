@@ -1,8 +1,5 @@
 .warning {
   margin-bottom: var(--space-md);
-  padding: var(--space-md);
-  background-color: var(--color-warning-soft);
-  color: var(--color-warning-soft-content);
 }
 
 .warningTitle {

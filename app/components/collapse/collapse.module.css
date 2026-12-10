@@ -3,7 +3,7 @@
   display: grid;
   width: 100%;
   border-radius: var(--radius-lg);
-  background-color: var(--color-base-200);
+  background-color: var(--color-surface);
 }
 
 .title {
@@ -38,7 +38,7 @@
   }
 
   &:focus-visible {
-    outline: var(--focus-ring-width) solid var(--color-base-content);
+    outline: var(--focus-ring-width) solid var(--color-text);
     outline-offset: var(--focus-ring-offset);
   }
 }

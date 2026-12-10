@@ -7,7 +7,7 @@
   align-items: center;
   padding: var(--space-xs);
   font-size: var(--text-sm);
-  color: color-mix(in oklab, currentColor 60%, transparent);
+  color: var(--color-muted);
 }
 
 .submit {

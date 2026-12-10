@@ -2,8 +2,8 @@
   max-width: 32rem;
   margin-inline: auto;
   padding: var(--space-md);
-  background-color: var(--color-base-200);
-  box-shadow: var(--shadow);
+  background-color: var(--color-surface);
+  box-shadow: 0 var(--space-xs) var(--space-md) var(--color-shadow);
   text-align: center;
 }
 
@@ -14,7 +14,7 @@
 
 .details {
   padding-block: var(--space-md);
-  color: color-mix(in oklab, var(--color-base-content) 80%, transparent);
+  color: var(--color-muted);
 }
 
 .actions {

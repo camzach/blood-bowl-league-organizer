@@ -15,7 +15,7 @@
 }
 
 .controls {
-  background-color: var(--color-base-200);
+  background-color: var(--color-surface);
 
   & input {
     margin-right: var(--space-sm);
@@ -76,10 +76,10 @@
   aspect-ratio: 1 / 2;
   min-width: 5rem;
   overflow: clip;
-  border: var(--border-width) solid var(--color-neutral);
+  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-lg);
-  background-color: var(--color-base-200);
-  box-shadow: var(--shadow);
+  background-color: var(--color-surface);
+  box-shadow: 0 var(--space-xs) var(--space-md) var(--color-shadow);
 
   @media (min-width: 64rem) {
     aspect-ratio: 1;
@@ -98,8 +98,7 @@
   width: 100%;
   padding-bottom: var(--space-xs);
   text-align: center;
-  background-color: var(--color-neutral);
-  color: var(--color-neutral-content);
+  background-color: var(--color-surface-strong);
 }
 
 .dayGames {

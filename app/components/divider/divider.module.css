@@ -13,7 +13,7 @@
     flex-grow: 1;
     width: 100%;
     height: var(--border-width-thick);
-    background-color: var(--color-divider);
+    background-color: var(--color-border);
   }
 
   &:not(:empty) {

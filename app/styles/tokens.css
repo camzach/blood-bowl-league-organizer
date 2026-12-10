@@ -1,7 +1,4 @@
-/*
-  Design tokens and root variables. Color values mirror the default
-  light and dark themes (light by default, dark when preferred).
-*/
+/* Design tokens. Light by default, dark when the system prefers it. */
 
 :root {
   color-scheme: light dark;
@@ -35,9 +32,6 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
-  /* Elevation */
-  --shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-
   /* Focus ring */
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
@@ -50,43 +44,18 @@
     background-color var(--duration) var(--ease),
     border-color var(--duration) var(--ease);
 
-  /* Common interactive states & overlays */
-  --color-hover: color-mix(
-    in oklab,
-    var(--color-base-content) 10%,
-    transparent
-  );
-  --color-muted: color-mix(
-    in oklab,
-    var(--color-base-content) 50%,
-    transparent
-  );
-  --color-disabled: color-mix(
-    in oklab,
-    var(--color-base-content) 20%,
-    transparent
-  );
-  --color-border: color-mix(
-    in oklab,
-    var(--color-base-content) 20%,
-    transparent
-  );
-  --color-divider: color-mix(
-    in oklab,
-    var(--color-base-content) 10%,
-    transparent
-  );
+  /* Overlays */
   --color-backdrop: oklch(0% 0 0 / 0.4);
   --color-shadow: oklch(0% 0 0 / 0.1);
   --color-shine: oklch(100% 0 0 / 0.1);
 
-  /* Semantic colors shared by both schemes */
+  /* Accents shared by both schemes */
   --color-secondary: oklch(65% 0.241 354.308);
   --color-secondary-content: oklch(94% 0.028 342.258);
   --color-accent: oklch(77% 0.152 181.912);
   --color-accent-content: oklch(38% 0.063 188.416);
-  --color-neutral: oklch(14% 0.005 285.823);
-  --color-neutral-content: oklch(92% 0.004 286.32);
+
+  /* Severity */
   --color-info: oklch(74% 0.16 232.661);
   --color-info-content: oklch(29% 0.066 243.157);
   --color-success: oklch(76% 0.177 163.223);
@@ -95,24 +64,27 @@
   --color-warning-content: oklch(41% 0.112 45.904);
   --color-error: oklch(71% 0.194 13.428);
   --color-error-content: oklch(27% 0.105 12.094);
-  --color-warning-soft: oklch(97.3% 0.071 103.193);
-  --color-warning-soft-content: oklch(55.4% 0.135 66.442);
 
-  /* Light scheme (default) */
-  --color-base-100: oklch(100% 0 0);
-  --color-base-200: oklch(98% 0 0);
-  --color-base-300: oklch(95% 0 0);
-  --color-base-content: oklch(21% 0.006 285.885);
+  /* Surfaces and text (light scheme is the default) */
+  --color-bg: oklch(100% 0 0);
+  --color-surface: oklch(98% 0 0);
+  --color-surface-strong: oklch(95% 0 0);
+  --color-text: oklch(21% 0.006 285.885);
   --color-primary: oklch(45% 0.24 277.023);
   --color-primary-content: oklch(93% 0.034 272.788);
+
+  /* Text-colored tints: hover fill, borders and dividers, muted/disabled text */
+  --color-tint: color-mix(in oklab, var(--color-text) 10%, transparent);
+  --color-border: color-mix(in oklab, var(--color-text) 20%, transparent);
+  --color-muted: color-mix(in oklab, var(--color-text) 50%, transparent);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-base-100: oklch(25.33% 0.016 252.42);
-    --color-base-200: oklch(23.26% 0.014 253.1);
-    --color-base-300: oklch(21.15% 0.012 254.09);
-    --color-base-content: oklch(97.807% 0.029 256.847);
+    --color-bg: oklch(25.33% 0.016 252.42);
+    --color-surface: oklch(23.26% 0.014 253.1);
+    --color-surface-strong: oklch(21.15% 0.012 254.09);
+    --color-text: oklch(97.807% 0.029 256.847);
     --color-primary: oklch(58% 0.233 277.117);
     --color-primary-content: oklch(96% 0.018 272.314);
   }

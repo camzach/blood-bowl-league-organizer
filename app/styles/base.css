@@ -1,8 +1,30 @@
+html {
+  line-height: 1.5;
+  tab-size: 4;
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.2;
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-mono);
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
-  color: var(--color-base-content);
-  background-color: var(--color-base-100);
+  color: var(--color-text);
+  background-color: var(--color-bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

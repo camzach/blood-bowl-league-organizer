@@ -36,14 +36,14 @@
   & li > button:hover,
   & li > a:focus-visible,
   & li > button:focus-visible {
-    background-color: var(--color-hover);
+    background-color: var(--color-tint);
     outline: none;
   }
 
   & li > a:active,
   & li > a[aria-current]:not([aria-current="false"]) {
-    color: var(--color-neutral-content);
-    background-color: var(--color-neutral);
+    color: var(--color-primary-content);
+    background-color: var(--color-primary);
   }
 }
 

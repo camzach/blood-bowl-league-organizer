@@ -32,8 +32,8 @@
   max-height: 100%;
   padding: var(--space-md);
   border-radius: var(--radius-lg);
-  background-color: var(--color-base-100);
-  box-shadow: var(--shadow);
+  background-color: var(--color-bg);
+  box-shadow: 0 var(--space-xs) var(--space-md) var(--color-shadow);
   overflow-y: auto;
   overscroll-behavior: contain;
 }

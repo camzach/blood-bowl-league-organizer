@@ -12,11 +12,11 @@
   inset-block-end: auto;
   width: max-content;
   padding: var(--space-sm);
-  color: var(--color-base-content);
-  background-color: var(--color-base-200);
+  color: var(--color-text);
+  background-color: var(--color-surface);
   border: 0;
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
+  box-shadow: 0 var(--space-xs) var(--space-md) var(--color-shadow);
 }
 
 /* Only set display while open, or it would override the popover's display:none. */
@@ -40,6 +40,6 @@
 
 .popover select:hover,
 .popover select:focus-visible {
-  background-color: var(--color-hover);
+  background-color: var(--color-tint);
   outline: none;
 }

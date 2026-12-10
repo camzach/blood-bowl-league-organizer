@@ -9,10 +9,10 @@
   max-width: 20rem;
   padding: var(--space-sm);
   list-style: none;
-  color: var(--color-base-content);
-  background-color: var(--color-base-200);
+  color: var(--color-text);
+  background-color: var(--color-surface);
   border: 0;
-  box-shadow: var(--shadow);
+  box-shadow: 0 var(--space-xs) var(--space-md) var(--color-shadow);
 }
 
 .popover:popover-open {
@@ -54,7 +54,7 @@
 
   &:hover,
   &:focus-visible {
-    background-color: var(--color-hover);
+    background-color: var(--color-tint);
     outline: none;
   }
 }
@@ -71,6 +71,6 @@
   margin-inline-start: var(--space-md);
   padding: 0;
   padding-inline-start: var(--space-sm);
-  border-inline-start: var(--border-width) solid var(--color-divider);
+  border-inline-start: var(--border-width) solid var(--color-border);
   list-style: none;
 }

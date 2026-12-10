@@ -12,6 +12,6 @@
   padding-block: var(--space-sm);
   border: var(--border-width) solid var(--color-accent);
   border-radius: var(--radius-lg);
-  background-color: var(--color-base-300);
-  color: var(--color-base-content);
+  background-color: var(--color-surface-strong);
+  color: var(--color-text);
 }

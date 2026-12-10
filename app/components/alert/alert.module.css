@@ -1,6 +1,6 @@
 .alert {
-  --alert-color: var(--color-base-200);
-  --alert-fg: var(--color-base-content);
+  --alert-color: var(--color-surface);
+  --alert-fg: var(--color-text);
 
   display: grid;
   grid-auto-flow: column;
