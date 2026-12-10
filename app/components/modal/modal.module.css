@@ -9,7 +9,8 @@
   height: 100%;
   max-height: none;
   margin: 0;
-  padding: 0;
+  /* Keeps the box clear of the viewport edges. */
+  padding: var(--space-md);
   border: 0;
   background: transparent;
   color: inherit;
@@ -26,9 +27,9 @@
 
 .box {
   position: relative;
-  width: 91.6667%;
+  width: 100%;
   max-width: 32rem;
-  max-height: calc(100vh - 5em);
+  max-height: 100%;
   padding: var(--space-md);
   border-radius: var(--radius-lg);
   background-color: var(--color-base-100);

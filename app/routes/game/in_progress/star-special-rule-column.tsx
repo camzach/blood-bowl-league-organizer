@@ -1,4 +1,5 @@
 "use client";
+import classNames from "classnames";
 import useTooltip from "~/app/components/tooltip";
 import tooltipStyles from "~/app/components/tooltip.module.css";
 
@@ -12,7 +13,9 @@ export function SpecialRuleColumn({ specialAbility }: SpecialRuleColumnProps) {
   return (
     <>
       <a data-tooltip-id={tooltipId}>{ruleName}</a>
-      <Tooltip className={`${tooltipStyles.content} ${tooltipStyles.plain}`}>
+      <Tooltip
+        className={classNames(tooltipStyles.content, tooltipStyles.plain)}
+      >
         {ruleText}
       </Tooltip>
     </>

@@ -1,4 +1,5 @@
 "use client";
+import classNames from "classnames";
 import { RefObject, useMemo } from "react";
 import { useEffect, useRef } from "react";
 import { z } from "zod";
@@ -196,9 +197,9 @@ export default function ScoreWidget({ home, away, gameId }: Props) {
         <canvas ref={fireworksCanvas} className={styles.fireworksCanvas} />
       </div>
 
-      <div className={`${styles.team} ${styles.home}`}>
+      <div className={classNames(styles.team, styles.home)}>
         <h2 className={styles.teamName}>{home.name}</h2>
-        <span className={`${styles.stats} ${styles.statsReverse}`}>
+        <span className={classNames(styles.stats, styles.statsReverse)}>
           <span>Rerolls: {home.rerolls}</span>
           <span>Coaches: {home.assistantCoaches}</span>
           <span>Cheerleaders: {home.cheerleaders}</span>
@@ -256,7 +257,7 @@ export default function ScoreWidget({ home, away, gameId }: Props) {
         </SPPButton>
         {home.song && <audio src={`/songs/${home.id}`} ref={homeSongRef} />}
       </div>
-      <div className={`${styles.team} ${styles.away}`}>
+      <div className={classNames(styles.team, styles.away)}>
         <h2 className={styles.teamName}>{away.name}</h2>
         <span className={styles.stats}>
           <span>Rerolls: {away.rerolls}</span>

@@ -2,11 +2,7 @@
 .field,
 .select,
 .fileInput {
-  --input-color: color-mix(
-    in oklab,
-    var(--color-base-content) 20%,
-    transparent
-  );
+  --input-color: var(--color-border);
   --input-font-size: var(--text-sm);
   --input-pad: var(--space-sm);
 
@@ -30,13 +26,14 @@
   color: inherit;
   font-family: inherit;
 
-  &:focus {
+  /* focus-within also covers .field, whose inner input has the focus. */
+  &:focus-within {
     --input-color: var(--color-base-content);
     outline: var(--focus-ring-width) solid var(--input-color);
     outline-offset: var(--focus-ring-offset);
   }
 
-  &:disabled {
+  &:is(:disabled, :has(:disabled)) {
     cursor: not-allowed;
     border-color: var(--color-base-200);
     background-color: var(--color-base-200);
@@ -54,20 +51,6 @@
    input is stripped back to fill it. */
 .field {
   gap: var(--space-sm);
-
-  &:focus-within {
-    --input-color: var(--color-base-content);
-    outline: var(--focus-ring-width) solid var(--input-color);
-    outline-offset: var(--focus-ring-offset);
-  }
-
-  &:has(:disabled) {
-    cursor: not-allowed;
-    border-color: var(--color-base-200);
-    background-color: var(--color-base-200);
-    box-shadow: none;
-    color: var(--color-disabled);
-  }
 }
 
 .bare {
@@ -120,17 +103,17 @@
 
 .select {
   gap: var(--space-sm);
-  padding-inline: var(--space-sm) 1.75rem;
+  padding-inline: var(--space-sm) var(--space-lg);
+  /* The chevron is two touching triangles, each --chevron wide. */
+  --chevron: 0.3em;
   background-image:
     linear-gradient(45deg, transparent 50%, currentColor 50%),
     linear-gradient(135deg, currentColor 50%, transparent 50%);
   background-position:
-    calc(100% - 20px) calc(1px + 50%),
-    calc(100% - 16.1px) calc(1px + 50%);
+    right calc(var(--space-sm) + var(--chevron)) center,
+    right var(--space-sm) center;
   background-repeat: no-repeat;
-  background-size:
-    4px 4px,
-    4px 4px;
+  background-size: var(--chevron) var(--chevron);
   white-space: nowrap;
   text-overflow: ellipsis;
   overflow: hidden;
@@ -149,11 +132,7 @@
 
 .checkbox {
   --size: 1.5em;
-  --input-color: color-mix(
-    in oklab,
-    var(--color-base-content) 20%,
-    transparent
-  );
+  --input-color: var(--color-border);
 
   appearance: none;
   display: inline-block;
@@ -225,11 +204,7 @@
 
 .radio {
   --size: 1.5em;
-  --input-color: color-mix(
-    in oklab,
-    var(--color-base-content) 20%,
-    transparent
-  );
+  --input-color: var(--color-border);
 
   appearance: none;
   display: inline-block;

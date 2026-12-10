@@ -1,4 +1,5 @@
 "use client";
+import classNames from "classnames";
 import useTooltip from "~/app/components/tooltip";
 import tooltipStyles from "~/app/components/tooltip.module.css";
 import styles from "./skill.module.css";
@@ -20,7 +21,7 @@ export default function Skill({ skill }: Props) {
       </a>
       <Tooltip
         clickable
-        className={`${tooltipStyles.content} ${tooltipStyles.hanging}`}
+        className={classNames(tooltipStyles.content, tooltipStyles.hanging)}
       >
         {skill.rules.split("\n").map((text, i) => (
           <p className={tooltipStyles.paragraph} key={i}>

@@ -55,12 +55,14 @@ export function Button({
   block,
   wide,
   className,
+  type = "button",
   ...rest
 }: Props) {
-  // `type` is deliberately not defaulted: like a native <button>, it submits
-  // an enclosing form unless the caller says otherwise.
+  // Defaults to "button" so a Button inside a form never submits it by accident;
+  // pass type="submit" to opt in.
   return (
     <button
+      type={type}
       className={buttonClassName({
         variant,
         size,

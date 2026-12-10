@@ -58,47 +58,42 @@
   }
 }
 
+.primary,
+.secondary,
+.accent,
+.success,
+.warning,
+.error {
+  --color: var(--variant);
+  --fg: var(--variant-content);
+  --tint: var(--variant);
+  --tint-hover-bg: var(--variant);
+  --tint-hover-fg: var(--variant-content);
+}
+
 .primary {
-  --color: var(--color-primary);
-  --fg: var(--color-primary-content);
-  --tint: var(--color-primary);
-  --tint-hover-bg: var(--color-primary);
-  --tint-hover-fg: var(--color-primary-content);
+  --variant: var(--color-primary);
+  --variant-content: var(--color-primary-content);
 }
 .secondary {
-  --color: var(--color-secondary);
-  --fg: var(--color-secondary-content);
-  --tint: var(--color-secondary);
-  --tint-hover-bg: var(--color-secondary);
-  --tint-hover-fg: var(--color-secondary-content);
+  --variant: var(--color-secondary);
+  --variant-content: var(--color-secondary-content);
 }
 .accent {
-  --color: var(--color-accent);
-  --fg: var(--color-accent-content);
-  --tint: var(--color-accent);
-  --tint-hover-bg: var(--color-accent);
-  --tint-hover-fg: var(--color-accent-content);
+  --variant: var(--color-accent);
+  --variant-content: var(--color-accent-content);
 }
 .success {
-  --color: var(--color-success);
-  --fg: var(--color-success-content);
-  --tint: var(--color-success);
-  --tint-hover-bg: var(--color-success);
-  --tint-hover-fg: var(--color-success-content);
+  --variant: var(--color-success);
+  --variant-content: var(--color-success-content);
 }
 .warning {
-  --color: var(--color-warning);
-  --fg: var(--color-warning-content);
-  --tint: var(--color-warning);
-  --tint-hover-bg: var(--color-warning);
-  --tint-hover-fg: var(--color-warning-content);
+  --variant: var(--color-warning);
+  --variant-content: var(--color-warning-content);
 }
 .error {
-  --color: var(--color-error);
-  --fg: var(--color-error-content);
-  --tint: var(--color-error);
-  --tint-hover-bg: var(--color-error);
-  --tint-hover-fg: var(--color-error-content);
+  --variant: var(--color-error);
+  --variant-content: var(--color-error-content);
 }
 
 .outline {

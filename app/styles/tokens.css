@@ -66,6 +66,11 @@
     var(--color-base-content) 20%,
     transparent
   );
+  --color-border: color-mix(
+    in oklab,
+    var(--color-base-content) 20%,
+    transparent
+  );
   --color-divider: color-mix(
     in oklab,
     var(--color-base-content) 10%,

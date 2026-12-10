@@ -20,32 +20,37 @@
   white-space: nowrap;
 }
 
+.primary,
+.success,
+.info,
+.warning,
+.error {
+  --badge-bg: var(--variant);
+  --badge-fg: var(--variant-content);
+  --badge-border: var(--variant);
+}
+
 .primary {
-  --badge-bg: var(--color-primary);
-  --badge-fg: var(--color-primary-content);
-  --badge-border: var(--color-primary);
+  --variant: var(--color-primary);
+  --variant-content: var(--color-primary-content);
 }
 
 .success {
-  --badge-bg: var(--color-success);
-  --badge-fg: var(--color-success-content);
-  --badge-border: var(--color-success);
+  --variant: var(--color-success);
+  --variant-content: var(--color-success-content);
 }
 
 .info {
-  --badge-bg: var(--color-info);
-  --badge-fg: var(--color-info-content);
-  --badge-border: var(--color-info);
+  --variant: var(--color-info);
+  --variant-content: var(--color-info-content);
 }
 
 .warning {
-  --badge-bg: var(--color-warning);
-  --badge-fg: var(--color-warning-content);
-  --badge-border: var(--color-warning);
+  --variant: var(--color-warning);
+  --variant-content: var(--color-warning-content);
 }
 
 .error {
-  --badge-bg: var(--color-error);
-  --badge-fg: var(--color-error-content);
-  --badge-border: var(--color-error);
+  --variant: var(--color-error);
+  --variant-content: var(--color-error-content);
 }

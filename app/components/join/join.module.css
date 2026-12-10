@@ -1,4 +1,19 @@
+/*
+  Fuses adjacent controls into one group by squaring off the corners they share.
+
+  Each child gets --button-radius-* (read by Button) and --join-* (read by form
+  controls) for each of its corners. --join-h and --join-v are 1 along the axis
+  the group runs on and 0 across it, so multiplying a radius by them keeps or
+  removes the corners that face the neighbour. Children are matched by position:
+    - every child starts fully square,
+    - the first child (no non-dialog sibling before it) rounds its outer start corners,
+    - the last child (no non-dialog sibling after it) rounds its outer end corners,
+    - a lone child rounds all four.
+  The :not(dialog) parts skip the <dialog> a modal trigger renders next to itself.
+*/
 .join {
+  --join-radius: var(--radius-sm);
+
   display: inline-flex;
   align-items: stretch;
 
@@ -19,39 +34,39 @@
   }
 
   & > :where(:not(dialog):not(:not(dialog) ~ *)) {
-    --button-radius-ss: var(--radius-sm);
-    --button-radius-se: calc(var(--radius-sm) * var(--join-v));
-    --button-radius-es: calc(var(--radius-sm) * var(--join-h));
+    --button-radius-ss: var(--join-radius);
+    --button-radius-se: calc(var(--join-radius) * var(--join-v));
+    --button-radius-es: calc(var(--join-radius) * var(--join-h));
     --button-radius-ee: 0;
 
-    --join-ss: var(--radius-sm);
-    --join-se: calc(var(--radius-sm) * var(--join-v));
-    --join-es: calc(var(--radius-sm) * var(--join-h));
+    --join-ss: var(--join-radius);
+    --join-se: calc(var(--join-radius) * var(--join-v));
+    --join-es: calc(var(--join-radius) * var(--join-h));
     --join-ee: 0;
   }
 
   & > :where(:not(dialog):not(:has(~ :not(dialog)))) {
     --button-radius-ss: 0;
-    --button-radius-se: calc(var(--radius-sm) * var(--join-h));
-    --button-radius-es: calc(var(--radius-sm) * var(--join-v));
-    --button-radius-ee: var(--radius-sm);
+    --button-radius-se: calc(var(--join-radius) * var(--join-h));
+    --button-radius-es: calc(var(--join-radius) * var(--join-v));
+    --button-radius-ee: var(--join-radius);
 
     --join-ss: 0;
-    --join-se: calc(var(--radius-sm) * var(--join-h));
-    --join-es: calc(var(--radius-sm) * var(--join-v));
-    --join-ee: var(--radius-sm);
+    --join-se: calc(var(--join-radius) * var(--join-h));
+    --join-es: calc(var(--join-radius) * var(--join-v));
+    --join-ee: var(--join-radius);
   }
 
   & > :where(:not(dialog):not(:not(dialog) ~ *):not(:has(~ :not(dialog)))) {
-    --button-radius-ss: var(--radius-sm);
-    --button-radius-se: var(--radius-sm);
-    --button-radius-es: var(--radius-sm);
-    --button-radius-ee: var(--radius-sm);
+    --button-radius-ss: var(--join-radius);
+    --button-radius-se: var(--join-radius);
+    --button-radius-es: var(--join-radius);
+    --button-radius-ee: var(--join-radius);
 
-    --join-ss: var(--radius-sm);
-    --join-se: var(--radius-sm);
-    --join-es: var(--radius-sm);
-    --join-ee: var(--radius-sm);
+    --join-ss: var(--join-radius);
+    --join-se: var(--join-radius);
+    --join-es: var(--join-radius);
+    --join-ee: var(--join-radius);
   }
 
   & > :where(:not(dialog) ~ :not(dialog)) {
