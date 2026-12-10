@@ -96,8 +96,13 @@
   margin-top: var(--space-md);
 }
 
+.historyList {
+  padding: 0;
+  list-style: none;
+}
+
 .historyList li:nth-of-type(2n) {
-  background-color: var(--color-surface-strong);
+  background-color: var(--color-surface-alt);
 }
 
 .historyItem {

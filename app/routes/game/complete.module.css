@@ -1,6 +1,6 @@
 .completeTable {
   width: 25%;
-  background-color: var(--color-surface-strong);
+  background-color: var(--color-surface-alt);
 
   & th:first-child {
     border-bottom: 0;

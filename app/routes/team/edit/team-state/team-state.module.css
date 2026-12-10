@@ -18,7 +18,7 @@
   min-width: 4rem;
   text-align: center;
   font-size: var(--text-sm);
-  --step-bg: var(--color-surface-strong);
+  --step-bg: var(--color-surface-alt);
   --step-fg: var(--color-text);
 
   &::before {

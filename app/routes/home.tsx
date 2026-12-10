@@ -97,7 +97,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       )}
 
       <PageTitle className={styles.quickLinksTitle}>Quick Links</PageTitle>
-      <ul>
+      <ul className={styles.quickLinks}>
         <li>
           <Link to="/schedule">View full schedule</Link>
         </li>

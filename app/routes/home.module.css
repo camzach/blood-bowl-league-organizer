@@ -16,6 +16,11 @@
   margin-bottom: var(--space-lg);
 }
 
+.quickLinks {
+  padding: 0;
+  list-style: none;
+}
+
 .quickLinksTitle {
   margin-top: var(--space-lg);
 }

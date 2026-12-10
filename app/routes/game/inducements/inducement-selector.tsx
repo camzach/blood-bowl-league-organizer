@@ -60,7 +60,7 @@ export default function InducementSelector({
         )}
       </ul>
       <Divider />
-      <ul>
+      <ul className={styles.inducementList}>
         {inducements.map((ind) => (
           <li key={ind.name}>
             {

@@ -1,10 +1,52 @@
 *,
-::after,
-::before {
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+*:not(dialog) {
   margin: 0;
-  padding: 0;
-  border: 0 solid;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 h1,
@@ -13,83 +55,5 @@ h3,
 h4,
 h5,
 h6 {
-  font-size: inherit;
-  font-weight: inherit;
-}
-
-a {
-  color: inherit;
-  text-decoration: inherit;
-}
-
-b,
-strong {
-  font-weight: bolder;
-}
-
-code,
-kbd,
-samp,
-pre {
-  font-family: monospace;
-  font-size: 1em;
-}
-
-small {
-  font-size: 80%;
-}
-
-table {
-  text-indent: 0;
-  border-collapse: collapse;
-}
-
-ol,
-ul,
-menu {
-  list-style: none;
-}
-
-img,
-svg,
-video,
-canvas,
-audio,
-iframe,
-embed,
-object {
-  display: block;
-  vertical-align: middle;
-}
-
-img,
-video {
-  max-width: 100%;
-  height: auto;
-}
-
-button,
-input,
-select,
-optgroup,
-textarea,
-::file-selector-button {
-  font: inherit;
-  letter-spacing: inherit;
-  color: inherit;
-  border-radius: 0;
-  background-color: transparent;
-  opacity: 1;
-}
-
-textarea {
-  resize: vertical;
-}
-
-summary {
-  display: list-item;
-}
-
-[hidden]:where(:not([hidden="until-found"])) {
-  display: none !important;
+  text-wrap: balance;
 }

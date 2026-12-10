@@ -11,6 +11,11 @@
   font-size: var(--text-lg);
 }
 
+.inducementList {
+  padding: 0;
+  list-style: none;
+}
+
 .inputFull {
   width: 100%;
 }
