@@ -51,7 +51,7 @@
 
 .divider {
   align-self: stretch;
-  width: 1rem;
+  width: var(--space-md);
   background: linear-gradient(var(--color-divider), var(--color-divider))
     center / var(--border-width-thick) 100% no-repeat;
 }
@@ -71,11 +71,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-sm);
-}
-
-.fallbackSelect {
-  width: 100%;
-  max-width: 20rem;
 }
 
 .skillsGrid {

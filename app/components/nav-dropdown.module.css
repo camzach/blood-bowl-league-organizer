@@ -48,7 +48,7 @@
     border-right: var(--border-width-thick) solid currentColor;
     border-bottom: var(--border-width-thick) solid currentColor;
     rotate: 45deg;
-    translate: 0 -0.125rem;
+    translate: 0 -0.15em;
     transition: rotate var(--duration) var(--ease);
   }
 
@@ -61,7 +61,7 @@
 
 .details[open] > .summary::after {
   rotate: -135deg;
-  translate: 0 0.125rem;
+  translate: 0 0.15em;
 }
 
 .nested {

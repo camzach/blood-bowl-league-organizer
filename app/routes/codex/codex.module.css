@@ -10,12 +10,6 @@
   }
 }
 
-.filters {
-  @media (min-width: 64rem) {
-    margin-top: 4rem;
-  }
-}
-
 .filterStack {
   display: flex;
   flex-direction: column;
@@ -35,11 +29,6 @@
 
 .filterLabel {
   font-weight: var(--font-weight-bold);
-}
-
-.filterControl {
-  width: 100%;
-  max-width: 20rem;
 }
 
 .results {

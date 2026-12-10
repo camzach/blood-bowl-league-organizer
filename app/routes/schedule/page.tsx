@@ -61,7 +61,7 @@ export default function Schedule({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className={styles.layout}>
-      <div className={styles.sidebar}>
+      <div>
         <Controls teams={teams} />
         {exportLink && (
           <Link to={exportLink} reloadDocument>

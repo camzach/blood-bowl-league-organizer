@@ -10,12 +10,6 @@
   }
 }
 
-.sidebar {
-  @media (min-width: 64rem) {
-    margin-top: 4rem;
-  }
-}
-
 .content {
   flex-basis: 100%;
 }

@@ -231,7 +231,6 @@ export function Popup({ player, skills, skillRelations, teamId }: Props) {
           <p>Choose a new skill</p>
           <div className={styles.buttonRow}>
             <Select
-              className={styles.fallbackSelect}
               value={fallbackSkill ?? ""}
               onChange={(e) => setFallbackSkill(e.target.value)}
             >

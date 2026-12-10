@@ -43,7 +43,7 @@ export default function SkillsClientPage({
 
   return (
     <div className={styles.layout}>
-      <div className={styles.filters}>
+      <div>
         <Collapse>
           <CollapseTitle>Filters</CollapseTitle>
           <CollapseContent>
@@ -53,7 +53,6 @@ export default function SkillsClientPage({
                 onSearch={setSkillName}
               />
               <Select
-                className={styles.filterControl}
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
               >

@@ -10,7 +10,7 @@
   left: auto;
   margin: var(--space-sm) 0 0;
   inset-block-end: auto;
-  width: 13rem;
+  width: max-content;
   padding: var(--space-sm);
   color: var(--color-base-content);
   background-color: var(--color-base-200);

@@ -15,7 +15,6 @@
   display: flex;
   align-items: center;
   width: 100%;
-  min-height: 4rem;
   padding: var(--space-sm) var(--space-md);
 }
 

@@ -13,7 +13,7 @@
 
 .hanging:has(p + p) > p {
   padding-inline-start: var(--space-md);
-  text-indent: -1rem;
+  text-indent: calc(-1 * var(--space-md));
 }
 
 .paragraph {

@@ -88,7 +88,7 @@ export default function Component({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className={styles.layout}>
-      <div className={styles.filters}>
+      <div>
         <Collapse>
           <CollapseTitle>Filters</CollapseTitle>
           <CollapseContent>
@@ -100,7 +100,6 @@ export default function Component({ loaderData }: Route.ComponentProps) {
               <div className={styles.filterRow}>
                 {teams && (
                   <Select
-                    className={styles.filterControl}
                     onChange={(e) => setSelectedTeamId(e.target.value)}
                     value={selectedTeamId}
                   >
@@ -115,7 +114,6 @@ export default function Component({ loaderData }: Route.ComponentProps) {
                 <Input
                   type="number"
                   placeholder="Price Cap"
-                  className={styles.filterControl}
                   value={priceCap}
                   step={1000}
                   onChange={(e) => setPriceCap(e.target.valueAsNumber)}

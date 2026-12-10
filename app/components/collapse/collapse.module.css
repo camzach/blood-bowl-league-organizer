@@ -26,7 +26,7 @@
     content: "";
     position: absolute;
     top: 50%;
-    inset-inline-end: 1.4rem;
+    inset-inline-end: var(--space-md);
     display: block;
     width: 0.5em;
     height: 0.5em;
