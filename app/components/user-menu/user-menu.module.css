@@ -1,6 +1,6 @@
 .trigger {
-  margin: var(--space-1);
-  font-size: var(--text-xl);
+  margin: var(--space-xs);
+  font-size: var(--text-lg);
   font-weight: var(--font-weight-bold);
 }
 
@@ -8,10 +8,10 @@
   top: anchor(bottom);
   right: anchor(right);
   left: auto;
-  margin: var(--space-2) 0 0;
+  margin: var(--space-sm) 0 0;
   inset-block-end: auto;
   width: 13rem;
-  padding: var(--space-2);
+  padding: var(--space-sm);
   color: var(--color-base-content);
   background-color: var(--color-base-200);
   border: 0;
@@ -23,11 +23,11 @@
 .popover:popover-open {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-sm);
 }
 
 .popover select {
-  padding: var(--space-1-5) var(--space-3);
+  padding-block: var(--space-sm);
   border: 0;
   border-radius: var(--radius-sm);
   background-color: transparent;

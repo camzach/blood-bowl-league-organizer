@@ -27,9 +27,9 @@
 .box {
   position: relative;
   width: 91.6667%;
-  max-width: var(--width-lg);
+  max-width: 32rem;
   max-height: calc(100vh - 5em);
-  padding: var(--space-6);
+  padding: var(--space-md);
   border-radius: var(--radius-lg);
   background-color: var(--color-base-100);
   box-shadow: var(--shadow);
@@ -39,18 +39,17 @@
 
 .closeButton {
   position: absolute;
-  top: var(--space-2);
-  right: var(--space-2);
+  top: var(--space-sm);
+  right: var(--space-sm);
 }
 
 .fit {
   width: fit-content;
-  max-width: var(--width-2xl);
+  max-width: 40rem;
 }
 
 .title {
-  margin-bottom: var(--space-4);
-  font-size: var(--text-2xl);
-  line-height: var(--text-2xl-leading);
+  margin-bottom: var(--space-md);
+  font-size: var(--text-lg);
   font-weight: var(--font-weight-bold);
 }

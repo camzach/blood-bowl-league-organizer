@@ -11,10 +11,10 @@
   display: block;
   width: 100%;
   min-height: 1lh;
-  padding: var(--space-4) var(--space-12) var(--space-4) var(--space-4);
+  padding: var(--space-md) var(--space-lg) var(--space-md) var(--space-md);
   cursor: pointer;
   list-style: none;
-  font-size: var(--text-xl);
+  font-size: var(--text-lg);
   font-weight: var(--font-weight-semibold);
   outline: none;
 
@@ -28,8 +28,8 @@
     top: 50%;
     inset-inline-end: 1.4rem;
     display: block;
-    width: var(--space-2);
-    height: var(--space-2);
+    width: 0.5em;
+    height: 0.5em;
     box-shadow: var(--border-width-thick) var(--border-width-thick) currentColor;
     transform: translateY(-100%) rotate(45deg);
     transform-origin: 75% 75%;
@@ -48,5 +48,5 @@
 }
 
 .content {
-  padding: 0 var(--space-4) var(--space-4) var(--space-4);
+  padding: 0 var(--space-md) var(--space-md) var(--space-md);
 }

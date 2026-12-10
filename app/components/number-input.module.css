@@ -6,7 +6,7 @@
 .label {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1-5);
+  gap: var(--space-sm);
   white-space: nowrap;
   color: currentColor;
 }
@@ -22,7 +22,7 @@
 .input {
   position: static;
   width: 100%;
-  padding-inline: var(--space-12);
+  padding-inline: var(--space-lg);
   text-align: center;
 }
 

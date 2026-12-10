@@ -3,7 +3,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-auto-columns: minmax(0, 1fr);
   place-items: start center;
-  gap: var(--space-3) var(--space-12);
+  gap: var(--space-sm) var(--space-lg);
   width: 80%;
   margin-inline: auto;
 }
@@ -18,7 +18,7 @@
   display: grid;
   grid-column: span 2;
   grid-template-columns: subgrid;
-  row-gap: var(--space-3);
+  row-gap: var(--space-sm);
 }
 
 .fireworks {
@@ -36,8 +36,7 @@
 .team {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
-  line-height: var(--space-10);
+  gap: var(--space-sm);
 }
 
 .home {
@@ -51,14 +50,12 @@
 }
 
 .teamName {
-  font-size: var(--text-3xl);
-  line-height: var(--text-3xl-leading);
+  font-size: var(--text-xl);
 }
 
 .stats {
   display: flex;
-  gap: var(--space-2);
-  margin-top: calc(-1 * var(--space-4));
+  gap: var(--space-sm);
 }
 
 .statsReverse {
@@ -66,12 +63,11 @@
 }
 
 .counter {
-  font-size: var(--text-xl);
-  line-height: var(--text-xl-leading);
+  font-size: var(--text-lg);
 }
 
 .inlineButton {
-  margin-inline: var(--space-2);
+  margin-inline: var(--space-sm);
 }
 
 .controls {
@@ -82,7 +78,7 @@
 .modalGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
+  gap: var(--space-md);
 }
 
 .modalLegend {
@@ -91,17 +87,13 @@
 }
 
 .modalFieldsetRow {
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-sm);
 }
 
 .modalActions {
   display: flex;
   justify-content: flex-end;
-  margin-top: var(--space-4);
-}
-
-.historyList {
-  line-height: var(--space-8);
+  margin-top: var(--space-md);
 }
 
 .historyList li:nth-of-type(2n) {
@@ -109,11 +101,11 @@
 }
 
 .historyItem {
-  padding: var(--space-2);
+  padding: var(--space-sm);
 }
 
 .historyButton {
-  margin-right: var(--space-2);
+  margin-right: var(--space-sm);
 }
 
 .cellRight {

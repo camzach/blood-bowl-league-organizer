@@ -4,10 +4,9 @@
   flex-wrap: wrap;
   width: fit-content;
   margin: 0;
-  padding: var(--space-2);
+  padding: var(--space-sm);
   list-style: none;
-  font-size: var(--text-xl);
-  line-height: var(--text-xl-leading);
+  font-size: var(--text-lg);
 
   & li {
     display: flex;
@@ -20,7 +19,7 @@
   & li > a,
   & li > button {
     display: block;
-    padding: var(--space-1-5) var(--space-3);
+    padding: var(--space-sm) var(--space-sm);
     border: 0;
     border-radius: var(--radius-sm);
     background: none;

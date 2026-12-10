@@ -1,9 +1,9 @@
 .layout {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-md);
   margin-inline: auto;
-  padding: var(--space-3);
+  padding: var(--space-sm);
 
   @media (min-width: 64rem) {
     flex-direction: row;
@@ -12,25 +12,25 @@
 
 .filters {
   @media (min-width: 64rem) {
-    margin-top: var(--space-16);
+    margin-top: 4rem;
   }
 }
 
 .filterStack {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-md);
 }
 
 .filterRow {
   display: flex;
-  gap: var(--space-4);
+  gap: var(--space-md);
 }
 
 .filterWrap {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4);
+  gap: var(--space-md);
 }
 
 .filterLabel {
@@ -39,7 +39,7 @@
 
 .filterControl {
   width: 100%;
-  max-width: var(--width-sm);
+  max-width: 20rem;
 }
 
 .results {
@@ -47,8 +47,7 @@
 }
 
 .heading {
-  font-size: var(--text-2xl);
-  line-height: var(--text-2xl-leading);
+  font-size: var(--text-lg);
 }
 
 .preWrap {

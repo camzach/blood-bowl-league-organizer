@@ -3,8 +3,8 @@
   flex-direction: row;
   align-items: center;
   align-self: stretch;
-  height: var(--space-4);
-  margin-block: var(--space-4);
+  height: 1rem;
+  margin-block: var(--space-md);
   white-space: nowrap;
 
   &::before,
@@ -17,7 +17,7 @@
   }
 
   &:not(:empty) {
-    gap: var(--space-4);
+    gap: var(--space-md);
   }
 }
 

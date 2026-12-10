@@ -8,8 +8,7 @@
 }
 
 .teamHeading {
-  font-size: var(--text-2xl);
-  line-height: var(--text-2xl-leading);
+  font-size: var(--text-lg);
 }
 
 .inputFull {
@@ -17,7 +16,7 @@
 }
 
 .inducementName {
-  margin-right: var(--space-4);
+  margin-right: var(--space-md);
 }
 
 .inducementPrice {

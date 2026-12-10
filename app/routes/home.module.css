@@ -1,6 +1,6 @@
 .warning {
-  margin-bottom: var(--space-4);
-  padding: var(--space-4);
+  margin-bottom: var(--space-md);
+  padding: var(--space-md);
   background-color: var(--color-warning-soft);
   color: var(--color-warning-soft-content);
 }
@@ -16,9 +16,9 @@
 
 .teamList {
   composes: list;
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-lg);
 }
 
 .quickLinksTitle {
-  margin-top: var(--space-8);
+  margin-top: var(--space-lg);
 }

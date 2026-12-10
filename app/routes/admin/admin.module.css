@@ -4,27 +4,26 @@
 }
 
 .form {
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-md);
 }
 
 .sectionTitle {
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-sm);
   font-size: var(--text-lg);
-  line-height: var(--text-lg-leading);
   font-weight: var(--font-weight-semibold);
 }
 
 .alert {
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-md);
 }
 
 .alertIcon {
-  width: var(--space-6);
-  height: var(--space-6);
+  width: 1.25em;
+  height: 1.25em;
   flex-shrink: 0;
   stroke: currentColor;
 }
 
 .actions {
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-md);
 }

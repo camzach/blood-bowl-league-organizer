@@ -1,8 +1,7 @@
 .content {
-  max-width: var(--width-xl);
-  max-height: var(--width-xs);
+  max-width: 36rem;
+  max-height: 16rem;
   overflow: auto;
-  line-height: var(--space-6);
   white-space: pre-wrap;
 }
 
@@ -13,14 +12,14 @@
 }
 
 .hanging:has(p + p) > p {
-  padding-inline-start: var(--space-4);
-  text-indent: calc(-1 * var(--space-4));
+  padding-inline-start: var(--space-md);
+  text-indent: -1rem;
 }
 
 .paragraph {
-  margin-top: var(--space-2);
+  margin-top: var(--space-sm);
 }
 
 .faq {
-  margin-top: var(--space-3);
+  margin-top: var(--space-sm);
 }

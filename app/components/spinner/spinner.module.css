@@ -1,7 +1,7 @@
 .spinner {
   display: inline-block;
   flex-shrink: 0;
-  width: var(--space-6);
+  width: 1.25em;
   aspect-ratio: 1;
   background-color: currentColor;
   vertical-align: middle;

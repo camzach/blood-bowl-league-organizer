@@ -342,7 +342,6 @@ export function Popup({ player, skills, skillRelations, teamId }: Props) {
                   <Button
                     key={s.name}
                     type="button"
-                    className={styles.skillButton}
                     outline={player.skills.some((ps) => ps.name === s.name)}
                     disabled={
                       hasPending ||

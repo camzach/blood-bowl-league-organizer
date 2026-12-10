@@ -1,7 +1,7 @@
 .container {
   width: 100%;
   margin-inline: auto;
-  padding: var(--space-4);
+  padding: var(--space-md);
 
   @media (min-width: 40rem) {
     max-width: 40rem;

@@ -1,6 +1,6 @@
 .button {
-  --size: var(--space-10);
-  --pad: var(--space-4);
+  --pad-block: var(--space-sm);
+  --pad: var(--space-md);
   --font-size: var(--text-sm);
   --color: var(--color-base-200);
   --fg: var(--color-base-content);
@@ -12,8 +12,8 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  gap: var(--space-1-5);
-  height: var(--size);
+  gap: var(--space-sm);
+  padding-block: var(--pad-block);
   padding-inline: var(--pad);
   font-size: var(--font-size);
   font-weight: var(--font-weight-semibold);
@@ -124,14 +124,15 @@
 }
 
 .sm {
-  --size: var(--space-8);
-  --pad: var(--space-3);
-  --font-size: var(--text-xs);
+  --pad-block: var(--space-xs);
+  --pad: var(--space-sm);
+  --font-size: var(--text-sm);
 }
 
 .square,
 .circle {
-  width: var(--size);
+  /* One line of text plus padding and border on both axes. */
+  width: calc(1lh + 2 * var(--pad-block) + 2 * var(--border-width));
   padding-inline: 0;
 }
 
@@ -145,5 +146,5 @@
 
 .wide {
   width: 100%;
-  max-width: var(--width-xs);
+  max-width: 16rem;
 }

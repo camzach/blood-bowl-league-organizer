@@ -1,5 +1,5 @@
 .captain {
-  margin-left: var(--space-1);
+  margin-left: var(--space-xs);
   color: var(--color-primary);
   font-weight: var(--font-weight-bold);
 }

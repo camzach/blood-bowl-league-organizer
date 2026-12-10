@@ -1,19 +1,19 @@
 .notif-column {
-  --inset: var(--space-5);
+  --inset: var(--space-md);
   position: absolute;
   right: var(--inset);
   top: var(--inset);
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: var(--space-xs);
 }
 
 .notif {
-  height: 75px;
-  width: 300px;
-  padding: 10px;
+  height: 4.5rem;
+  width: 18rem;
+  padding: var(--space-sm);
   background: var(--color-base-200);
-  border-radius: 5px;
+  border-radius: var(--radius-lg);
   position: relative;
   overflow: hidden;
 
@@ -24,7 +24,7 @@
 .notif-timer {
   display: block;
   position: absolute;
-  height: 5px;
+  height: var(--space-xs);
   top: 0;
   left: 0;
   background: var(--color-error);

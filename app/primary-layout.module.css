@@ -15,8 +15,8 @@
   display: flex;
   align-items: center;
   width: 100%;
-  min-height: var(--space-16);
-  padding: var(--space-2) var(--space-4);
+  min-height: 4rem;
+  padding: var(--space-sm) var(--space-md);
 }
 
 .start,
@@ -40,7 +40,7 @@
   background: none;
   color: inherit;
   font: inherit;
-  font-size: var(--text-5xl);
+  font-size: var(--text-xl);
   line-height: 1;
   cursor: pointer;
 }
@@ -49,19 +49,19 @@
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
-  font-size: var(--text-3xl);
-  line-height: var(--text-3xl-leading);
+  font-size: var(--text-xl);
+  line-height: 1.2;
 }
 
 .desktopNav {
   display: none;
   flex-shrink: 0;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-sm);
 }
 
 .main {
-  padding: var(--space-4);
+  padding: var(--space-md);
 }
 
 .side {
@@ -105,7 +105,7 @@
 .panel {
   min-height: 100%;
   width: fit-content;
-  padding: var(--space-4);
+  padding: var(--space-md);
   color: var(--color-base-content);
   background-color: var(--color-base-200);
   translate: -100%;

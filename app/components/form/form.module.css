@@ -7,15 +7,15 @@
     var(--color-base-content) 20%,
     transparent
   );
-  --input-size: var(--space-10);
   --input-font-size: var(--text-sm);
+  --input-pad: var(--space-sm);
 
   appearance: none;
   display: inline-flex;
   align-items: center;
-  width: clamp(var(--space-12), var(--width-sm), 100%);
-  height: var(--input-size);
-  padding-inline: var(--space-3);
+  width: min(100%, 20rem);
+  padding-block: var(--input-pad);
+  padding-inline: var(--space-sm);
   border: var(--border-width) solid var(--input-color);
   border-start-start-radius: var(--join-ss, var(--radius-sm));
   border-start-end-radius: var(--join-se, var(--radius-sm));
@@ -53,7 +53,7 @@
 /* An input with a leading icon: the label draws the field and the inner
    input is stripped back to fill it. */
 .field {
-  gap: var(--space-2);
+  gap: var(--space-sm);
 
   &:focus-within {
     --input-color: var(--color-base-content);
@@ -90,8 +90,8 @@
 
 .icon {
   display: inline-flex;
-  width: var(--space-4);
-  height: var(--space-4);
+  width: 1em;
+  height: 1em;
   flex-shrink: 0;
   opacity: 0.7;
 
@@ -106,8 +106,8 @@
 }
 
 .sm {
-  --input-size: var(--space-8);
-  --input-font-size: var(--text-xs);
+  --input-pad: var(--space-xs);
+  --input-font-size: var(--text-sm);
 }
 
 .invalid {
@@ -119,8 +119,8 @@
 }
 
 .select {
-  gap: var(--space-1-5);
-  padding-inline: var(--space-3) calc(var(--space-6) + var(--space-1));
+  gap: var(--space-sm);
+  padding-inline: var(--space-sm) 1.75rem;
   background-image:
     linear-gradient(45deg, transparent 50%, currentColor 50%),
     linear-gradient(135deg, currentColor 50%, transparent 50%);
@@ -148,7 +148,7 @@
 }
 
 .checkbox {
-  --size: var(--space-6);
+  --size: 1.5em;
   --input-color: color-mix(
     in oklab,
     var(--color-base-content) 20%,
@@ -161,7 +161,7 @@
   flex-shrink: 0;
   width: var(--size);
   height: var(--size);
-  padding: var(--space-1);
+  padding: var(--space-xs);
   border: var(--border-width) solid var(--input-color);
   border-radius: var(--radius-lg);
   box-shadow: 0 1px var(--color-shadow) inset;
@@ -173,7 +173,7 @@
     box-shadow var(--duration);
 
   &.sm {
-    --size: var(--space-5);
+    --size: 1.25em;
     padding: 0.1875rem;
   }
 
@@ -225,7 +225,7 @@
 }
 
 .radio {
-  --size: var(--space-6);
+  --size: 1.5em;
   --input-color: color-mix(
     in oklab,
     var(--color-base-content) 20%,
@@ -239,7 +239,7 @@
   position: relative;
   width: var(--size);
   height: var(--size);
-  padding: var(--space-1);
+  padding: var(--space-xs);
   border: var(--border-width) solid var(--input-color);
   border-radius: var(--radius-full);
   box-shadow: 0 1px var(--color-shadow) inset;
@@ -283,7 +283,7 @@
 }
 
 .fileInput {
-  padding-inline: 0 var(--space-3);
+  padding-inline: 0 var(--space-sm);
   overflow: hidden;
   cursor: pointer;
   user-select: none;
@@ -291,8 +291,8 @@
   &::file-selector-button {
     align-self: stretch;
     height: 100%;
-    margin-inline-end: var(--space-3);
-    padding-inline: var(--space-4);
+    margin-inline-end: var(--space-sm);
+    padding-inline: var(--space-md);
     border: 0;
     border-inline-end: var(--border-width) solid var(--input-color);
     border-radius: 0;

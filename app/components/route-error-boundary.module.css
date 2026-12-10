@@ -1,20 +1,19 @@
 .card {
-  max-width: var(--width-lg);
+  max-width: 32rem;
   margin-inline: auto;
-  padding: var(--space-6);
+  padding: var(--space-md);
   background-color: var(--color-base-200);
   box-shadow: var(--shadow);
   text-align: center;
 }
 
 .heading {
-  font-size: var(--text-2xl);
-  line-height: var(--text-2xl-leading);
+  font-size: var(--text-lg);
   font-weight: var(--font-weight-bold);
 }
 
 .details {
-  padding-block: var(--space-4);
+  padding-block: var(--space-md);
   color: color-mix(in oklab, var(--color-base-content) 80%, transparent);
 }
 

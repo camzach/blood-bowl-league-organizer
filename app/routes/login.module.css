@@ -6,28 +6,27 @@
 }
 
 .card {
-  width: var(--width-md);
+  width: 24rem;
   box-shadow: var(--shadow);
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-sm);
 }
 
 .discordIcon {
-  width: var(--space-6);
-  height: var(--space-6);
-  margin-right: var(--space-2);
+  width: 1.25em;
+  height: 1.25em;
+  margin-right: var(--space-sm);
 }
 
 .switch {
-  margin-top: var(--space-4);
+  margin-top: var(--space-md);
   text-align: center;
 }
 
 .switchButton {
   font-size: var(--text-sm);
-  line-height: var(--text-sm-leading);
 }
