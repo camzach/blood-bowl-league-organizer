@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { Divider } from "~/app/components/divider";
 import { Select } from "~/app/components/form";
 import type {
@@ -9,6 +9,7 @@ import type {
   skillRelation,
 } from "~/db/schema";
 import { useFetcher } from "react-router";
+import type { action } from "../player/advance.action";
 import { getBlockedSkills } from "~/app/utils/get-blocked-skills";
 import { useFetcherErrorNotification } from "~/app/hooks/use-fetcher-error-notification";
 import { characteristicsByRoll, sppCostTable } from "~/app/utils/advancement";
@@ -35,15 +36,34 @@ type Props = {
   skills: Array<typeof skill.$inferSelect>;
   skillRelations: Array<typeof skillRelation.$inferSelect>;
   teamId: string;
+  onResolved?: () => void;
 };
-export function Popup({ player, skills, skillRelations, teamId }: Props) {
-  const fetcher = useFetcher();
+export function Popup({
+  player,
+  skills,
+  skillRelations,
+  teamId,
+  onResolved,
+}: Props) {
+  const fetcher = useFetcher<typeof action>();
   const [fallbackSkill, setFallbackSkill] = useState<string | null>(null);
   const [tab, setTab] = useState<SkillCategory | "stat">(
     player.position.primary[0] ?? player.position.secondary[0],
   );
 
   useFetcherErrorNotification(fetcher);
+
+  // Rolls return their result and leave a choice to make, so the modal stays
+  // open. Learning or confirming returns nothing, which closes it.
+  const handleResolved = useEffectEvent(() => onResolved?.());
+  useEffect(() => {
+    if (
+      fetcher.data?.success &&
+      !("skillName1" in fetcher.data.data || "roll" in fetcher.data.data)
+    ) {
+      handleResolved();
+    }
+  }, [fetcher.data]);
 
   const executeLearnSkill = (data: { player: string; skill: string }) => {
     fetcher.submit(

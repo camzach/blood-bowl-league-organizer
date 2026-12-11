@@ -4,9 +4,10 @@ import { data as routerData } from "react-router";
 export function createValidatedAction<
   Args extends { request: Request },
   T extends z.ZodType,
+  Result,
 >(
   schema: T,
-  handler: (data: z.infer<T>, args: Args) => Promise<unknown> | unknown,
+  handler: (data: z.infer<T>, args: Args) => Promise<Result> | Result,
 ) {
   return async function action(args: Args) {
     const isJson = args.request.headers
@@ -20,7 +21,7 @@ export function createValidatedAction<
     if (!result.success) {
       return routerData(
         {
-          success: false,
+          success: false as const,
           error:
             "Validation failed: " +
             result.error.issues
@@ -36,7 +37,7 @@ export function createValidatedAction<
 
     try {
       const data = await handler(result.data, args);
-      return { success: true, data };
+      return { success: true as const, data };
     } catch (error) {
       // Re-throw responses (like redirect() or Response) before error logging
       if (
@@ -55,7 +56,7 @@ export function createValidatedAction<
 
       return routerData(
         {
-          success: false,
+          success: false as const,
           error: error instanceof Error ? error.message : "Unknown error",
         },
         { status: 400 },

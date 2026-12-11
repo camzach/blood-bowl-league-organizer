@@ -38,6 +38,10 @@ export function PlayerActions({
       (list) => list[player.totalImprovements] <= player.starPlayerPoints,
     ) && player.totalImprovements < 6;
 
+  // The advancement modal unmounts once the player can no longer advance, so
+  // it cannot report that it is done. Close it here to avoid a stale open flag.
+  if (!canAdvance && isOpen) setOpen(false);
+
   return (
     <>
       {state === "improving" ? (
@@ -93,6 +97,7 @@ export function PlayerActions({
               skills={skills}
               skillRelations={skillRelations}
               teamId={teamId}
+              onResolved={() => setOpen(false)}
             />
           </div>
         </Modal>

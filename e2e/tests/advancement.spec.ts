@@ -175,13 +175,11 @@ test.describe("improving players", () => {
       .click();
 
     await expect(
-      page.getByRole("button", { name: "Done improving players" }),
-    ).toBeDisabled();
-
-    await playerRow(page, 1).getByRole("button", { name: "Spend SPP" }).click();
-    await expect(
       dialog.getByText(/You rolled a [1-8] for a stat increase/),
     ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Done improving players" }),
+    ).toBeDisabled();
   });
 });
 
