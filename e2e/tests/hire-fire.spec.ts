@@ -1,11 +1,5 @@
-import type { Page } from "@playwright/test";
 import { test, expect } from "../fixtures/index";
-import { playerRow } from "../fixtures/locators";
-
-const staffRow = (page: Page, name: string) =>
-  page.getByRole("row").filter({
-    has: page.getByRole("cell", { name, exact: true }),
-  });
+import { playerRow, staffRow, summaryValue } from "../fixtures/locators";
 
 test.describe("hiring and firing", () => {
   test("a team hires a player, finishes hiring, then fires down to 11", async ({
@@ -29,7 +23,7 @@ test.describe("hiring and firing", () => {
         page.getByRole("button", { name: "Done hiring players" }),
       ).toBeVisible();
       await expect(page.getByRole("button", { name: "Fire!" })).toHaveCount(0);
-      await expect(page.getByText("Treasury -- 60000")).toBeVisible();
+      await expect(summaryValue(page, "Treasury")).toHaveText("60,000");
       await expect(
         page.getByRole("option", { name: "Eagle Warrior - 50000" }),
       ).toBeEnabled();
@@ -42,7 +36,7 @@ test.describe("hiring and firing", () => {
       await page.getByRole("button", { name: "HIRE!!!" }).click();
 
       await expect(playerRow(page, 12)).toBeVisible();
-      await expect(page.getByText("Treasury -- 10000")).toBeVisible();
+      await expect(summaryValue(page, "Treasury")).toHaveText("10,000");
       await expect(
         page.getByRole("option", { name: "Eagle Warrior - 50000" }),
       ).toBeDisabled();
@@ -75,7 +69,7 @@ test.describe("hiring and firing", () => {
 
       await expect(playerRow(page, 12)).not.toBeAttached();
       await expect(firstPlayerFire).toBeDisabled();
-      await expect(page.getByText("Treasury -- 10000")).toBeVisible();
+      await expect(summaryValue(page, "Treasury")).toHaveText("10,000");
     });
   });
 
@@ -123,7 +117,7 @@ test.describe("hiring and firing", () => {
     await expect(
       page.getByRole("alert").filter({ hasText: "Cannot afford this player" }),
     ).toBeVisible();
-    await expect(page.getByText("Treasury -- 0")).toBeVisible();
+    await expect(summaryValue(page, "Treasury")).toHaveText("0");
     await expect(
       page.getByRole("combobox", { name: "Player number" }),
     ).toHaveValue("12");
@@ -182,7 +176,7 @@ test.describe("hiring and firing", () => {
       await plus.click();
 
       await expect(rerollCount).toHaveValue("1");
-      await expect(page.getByText("Treasury -- 880000")).toBeVisible();
+      await expect(summaryValue(page, "Treasury")).toHaveText("880,000");
     });
 
     await test.step("finish hiring", async () => {
@@ -196,7 +190,7 @@ test.describe("hiring and firing", () => {
       await minus.click();
 
       await expect(rerollCount).toHaveValue("0");
-      await expect(page.getByText("Treasury -- 880000")).toBeVisible();
+      await expect(summaryValue(page, "Treasury")).toHaveText("880,000");
     });
   });
 
@@ -230,7 +224,7 @@ test.describe("hiring and firing", () => {
     await plus.click();
     await expect(assistantCount).toHaveValue("2");
 
-    await expect(page.getByText("Treasury -- 0")).toBeVisible();
+    await expect(summaryValue(page, "Treasury")).toHaveText("0");
     await expect(plus).toBeDisabled();
   });
 });

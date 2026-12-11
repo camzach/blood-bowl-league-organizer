@@ -201,7 +201,7 @@ test.describe("resolving a pending stat increase", () => {
 
     const headers = await page
       .getByRole("table")
-      .first()
+      .filter({ has: page.getByRole("columnheader", { name: "Position" }) })
       .getByRole("columnheader")
       .allTextContents();
     expect(headers).toContain("AV");

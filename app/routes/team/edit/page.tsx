@@ -1,7 +1,8 @@
 import { HireablePlayerManager } from "./hireable-player-manager";
 import { PlayerHirer } from "./player-hirer";
 import StaffHirer from "./staff-hirer";
-import calculateTV from "~/app/utils/calculate-tv";
+import { StaffList } from "../staff-list";
+import { TeamSummary } from "../team-summary";
 import { canFirePlayer } from "~/app/utils/can-fire-player";
 import SongControls from "../view/touchdown-song-controls";
 import { TeamTable } from "~/app/components/team-table";
@@ -136,42 +137,30 @@ export default function EditTeam({ loaderData }: Route.ComponentProps) {
           )}
         />
       )}
-      <div className={styles.summary}>
-        <span>TV - {calculateTV(team).toLocaleString()}</span>
-        <span>
-          Current TV -{" "}
-          {calculateTV({
-            ...team,
-            players: team.players.filter(
-              (p) => !p.missNextGame && p.membershipType === "player",
-            ),
-          }).toLocaleString()}
-        </span>
-      </div>
-      Treasury -- {team.treasury}
-      <br />
-      Dedicated Fans --{" "}
-      {team.state === "draft" ? (
-        <StaffHirer
-          title={"Dedicated Fans"}
-          type={"dedicatedFans"}
-          current={team.dedicatedFans}
-          cost={10_000}
-          teamId={team.id}
-          treasury={team.treasury}
-          min={1}
-          max={6}
-          canHire={canHire}
-          canFire={canFireStaff}
-        />
-      ) : (
-        team.dedicatedFans
-      )}
       <SongControls
         teamId={team.id}
         currentSong={team.song?.name}
         isEditable={true}
       />
+      <div className={styles.tables}>
+        <TeamSummary team={team} canBuyFans={team.state === "draft"} />
+        <StaffList
+          team={team}
+          renderCount={(row) => (
+            <StaffHirer
+              canHire={canHire}
+              canFire={canFireStaff}
+              teamId={team.id}
+              treasury={team.treasury}
+              type={row.id}
+              title={row.title}
+              current={row.current}
+              cost={row.cost}
+              max={row.max}
+            />
+          )}
+        />
+      </div>
       <TeamTable
         players={team.players.filter((p) => p.membershipType === "player")}
         cols={[
@@ -222,97 +211,6 @@ export default function EditTeam({ loaderData }: Route.ComponentProps) {
           canFire={canFire}
         />
       )}
-      <table>
-        <thead>
-          <tr>
-            <th />
-            <th>Cost</th>
-            <th>Count</th>
-            <th>Total</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Rerolls</td>
-            <td>
-              {team.roster.rerollCost.toLocaleString()} /{" "}
-              {(team.roster.rerollCost * 2).toLocaleString()}
-            </td>
-            <td>
-              <StaffHirer
-                canHire={canHire}
-                canFire={canFireStaff}
-                teamId={team.id}
-                type={"rerolls"}
-                title={"Rerolls"}
-                treasury={team.treasury}
-                current={team.rerolls}
-                cost={
-                  team.state === "draft"
-                    ? team.roster.rerollCost
-                    : team.roster.rerollCost * 2
-                }
-                max={6}
-              />
-            </td>
-            <td>{(team.rerolls * team.roster.rerollCost).toLocaleString()}</td>
-          </tr>
-          <tr>
-            <td>Assistant Coaches</td>
-            <td>10,000</td>
-            <td>
-              <StaffHirer
-                canHire={canHire}
-                canFire={canFireStaff}
-                teamId={team.id}
-                type={"assistantCoaches"}
-                title={"Assistant Coaches"}
-                treasury={team.treasury}
-                current={team.assistantCoaches}
-                cost={10_000}
-                max={10}
-              />
-            </td>
-            <td>{(team.assistantCoaches * 10000).toLocaleString()}</td>
-          </tr>
-          <tr>
-            <td>Cheerleaders</td>
-            <td>10,000</td>
-            <td>
-              <StaffHirer
-                canHire={canHire}
-                canFire={canFireStaff}
-                teamId={team.id}
-                type={"cheerleaders"}
-                title={"Cheerleaders"}
-                treasury={team.treasury}
-                current={team.cheerleaders}
-                cost={10_000}
-                max={10}
-              />
-            </td>
-            <td>{team.cheerleaders * 10000}</td>
-          </tr>
-          <tr>
-            <td>Apothecary</td>
-            <td>50,000</td>
-            <td>
-              <StaffHirer
-                canHire={canHire}
-                canFire={canFireStaff}
-                teamId={team.id}
-                type={"apothecary"}
-                title={"Apothecary"}
-                current={Number(team.apothecary)}
-                cost={50_000}
-                treasury={team.treasury}
-                max={1}
-              />
-            </td>
-            <td>{(team.apothecary ? 50_000 : 0).toLocaleString()}</td>
-          </tr>
-        </tbody>
-      </table>
     </>
   );
 }

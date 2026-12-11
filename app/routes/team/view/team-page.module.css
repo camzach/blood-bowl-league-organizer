@@ -2,11 +2,16 @@
   font-size: var(--text-xl);
 }
 
-.summary {
+.tables {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-lg);
   margin-block: var(--space-md);
-  font-size: var(--text-lg);
+
+  & table {
+    width: auto;
+  }
 }
 
 .section {
@@ -19,6 +24,7 @@
 
 .song {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-sm);
 }

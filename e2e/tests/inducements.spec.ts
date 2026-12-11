@@ -1,4 +1,5 @@
 import { test, expect } from "../fixtures/index";
+import { summaryValue } from "../fixtures/locators";
 
 test("inducements: skipping inducements starts the game", async ({
   page,
@@ -126,9 +127,9 @@ test("inducements: the underdog spends petty cash topped up by the opponent", as
 
   await test.step("only the opponent's treasury spending is deducted", async () => {
     await nav.goToTeam(home.name);
-    await expect(page.getByText("Treasury -- 1000000")).toBeVisible();
+    await expect(summaryValue(page, "Treasury")).toHaveText("1,000,000");
     await nav.goToTeam(away.name);
-    await expect(page.getByText("Treasury -- 995000")).toBeVisible();
+    await expect(summaryValue(page, "Treasury")).toHaveText("995,000");
   });
 });
 

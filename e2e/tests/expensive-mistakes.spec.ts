@@ -1,4 +1,5 @@
 import { test, expect } from "../fixtures/index";
+import { summaryValue } from "../fixtures/locators";
 
 test.describe("expensive mistakes", () => {
   test("a treasury under 100000 is readied with no warning and nothing lost", async ({
@@ -20,7 +21,7 @@ test.describe("expensive mistakes", () => {
     await expect(
       page.getByRole("heading", { name: team.name, level: 1 }),
     ).toBeVisible();
-    await expect(page.getByText("Treasury -- 90000")).toBeVisible();
+    await expect(summaryValue(page, "Treasury")).toHaveText("90,000");
     await expect(
       page.getByRole("list", { name: "Team setup steps" }),
     ).toBeHidden();
@@ -69,9 +70,9 @@ test.describe("expensive mistakes", () => {
       await expect(
         page.getByRole("heading", { name: team.name, level: 1 }),
       ).toBeVisible();
-      await expect(
-        page.getByText(`Treasury -- ${250_000 - lost}`),
-      ).toBeVisible();
+      await expect(summaryValue(page, "Treasury")).toHaveText(
+        (250_000 - lost).toLocaleString("en-US"),
+      );
       await expect(
         page.getByRole("list", { name: "Team setup steps" }),
       ).toBeHidden();

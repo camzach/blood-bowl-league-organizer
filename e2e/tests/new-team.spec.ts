@@ -1,4 +1,5 @@
 import { test, expect } from "../fixtures/index";
+import { summaryValue } from "../fixtures/locators";
 import nanoid from "~/app/utils/nanoid";
 
 test.describe("new team", () => {
@@ -12,7 +13,7 @@ test.describe("new team", () => {
     await page.getByRole("button", { name: "Create a new team" }).click();
 
     await expect(page.getByRole("heading", { name, level: 1 })).toBeVisible();
-    await expect(page.getByText("Treasury -- 1000000")).toBeVisible();
+    await expect(summaryValue(page, "Treasury")).toHaveText("1,000,000");
   });
 
   test("a new team starts in the draft", async ({ page }) => {

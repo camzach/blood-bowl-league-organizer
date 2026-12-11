@@ -21,8 +21,14 @@ export default function SongControls({
 
   if (isSubmitting) return <div>Submitting song...</div>;
 
+  const hasSong = currentSong !== undefined;
+
   const editor = (
-    <PopupButton buttonText="Change Touchdown Song" outline>
+    <PopupButton
+      buttonText={hasSong ? "Change Touchdown Song" : "Choose a Touchdown Song"}
+      variant={hasSong ? undefined : "warning"}
+      outline={hasSong}
+    >
       <fetcher.Form
         method="post"
         action={`/team/${teamId}/song`}
@@ -41,16 +47,14 @@ export default function SongControls({
   );
 
   return (
-    <div>
-      {currentSong !== undefined ? (
-        <div className={styles.song}>
+    <div className={styles.song}>
+      {hasSong && (
+        <>
           <span>Touchdown song: {currentSong}</span>
           <audio controls src={`/songs/${teamId}`} className={styles.audio}>
             Your browser does not support the audio element.
           </audio>
-        </div>
-      ) : (
-        "No touchdown song selected"
+        </>
       )}
       {isEditable && editor}
     </div>

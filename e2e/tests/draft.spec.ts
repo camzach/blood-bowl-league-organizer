@@ -1,17 +1,11 @@
-import type { Page } from "@playwright/test";
 import { test, expect } from "../fixtures/index";
-import { playerRow } from "../fixtures/locators";
+import { playerRow, staffRow, summaryValue } from "../fixtures/locators";
 
 const SNOTLING_ROSTER = "Snotling";
 const SNOTLING_LINEMAN = "YInpwz9cBpLjESS";
 const FUN_HOPPA = "KfgmOKbQvX5AmiE";
 const STILTY_RUNNA = "IB9S47SgIjTYzSo";
 const FUNGUS_FLINGA = "8G6ifoC6QIG4hoE";
-
-const staffRow = (page: Page, name: string) =>
-  page.getByRole("row").filter({
-    has: page.getByRole("cell", { name, exact: true }),
-  });
 
 test.describe("the draft", () => {
   test("a coach with no team can pick a team to redraft and continue editing it", async ({
@@ -53,7 +47,7 @@ test.describe("the draft", () => {
     });
     await page.reload();
     await nav.goToTeamEdit(team.name);
-    await expect(page.getByText("Treasury -- 1000000")).toBeVisible();
+    await expect(summaryValue(page, "Treasury")).toHaveText("1,000,000");
 
     await test.step("hire a player as #12", async () => {
       await page
@@ -62,14 +56,14 @@ test.describe("the draft", () => {
       await page.getByRole("button", { name: "HIRE!!!" }).click();
 
       await expect(playerRow(page, 12)).toBeVisible();
-      await expect(page.getByText("Treasury -- 950000")).toBeVisible();
+      await expect(summaryValue(page, "Treasury")).toHaveText("950,000");
     });
 
     await test.step("fire them again for a full refund", async () => {
       await playerRow(page, 12).getByRole("button", { name: "Fire!" }).click();
 
       await expect(playerRow(page, 12)).not.toBeAttached();
-      await expect(page.getByText("Treasury -- 1000000")).toBeVisible();
+      await expect(summaryValue(page, "Treasury")).toHaveText("1,000,000");
     });
 
     await test.step("fire an original player, dropping below 11", async () => {
@@ -81,7 +75,7 @@ test.describe("the draft", () => {
       await firstPlayerFire.click();
 
       await expect(playerRow(page, 1)).not.toBeAttached();
-      await expect(page.getByText("Treasury -- 1050000")).toBeVisible();
+      await expect(summaryValue(page, "Treasury")).toHaveText("1,050,000");
       await expect(
         playerRow(page, 11).getByRole("button", { name: "Fire!" }),
       ).toBeEnabled();
@@ -104,40 +98,40 @@ test.describe("the draft", () => {
     const dedicatedFans = page.getByRole("spinbutton", {
       name: "Dedicated Fans",
     });
-    await expect(page.getByText("Treasury -- 1000000")).toBeVisible();
+    await expect(summaryValue(page, "Treasury")).toHaveText("1,000,000");
 
     await test.step("hire a reroll", async () => {
       await rerolls.getByRole("button", { name: "+", exact: true }).click();
 
       await expect(rerolls.getByRole("spinbutton")).toHaveValue("1");
-      await expect(page.getByText("Treasury -- 940000")).toBeVisible();
+      await expect(summaryValue(page, "Treasury")).toHaveText("940,000");
     });
 
     await test.step("fire the reroll", async () => {
       await rerolls.getByRole("button", { name: "-", exact: true }).click();
 
       await expect(rerolls.getByRole("spinbutton")).toHaveValue("0");
-      await expect(page.getByText("Treasury -- 1000000")).toBeVisible();
+      await expect(summaryValue(page, "Treasury")).toHaveText("1,000,000");
     });
 
     await test.step("hire then fire the apothecary", async () => {
       await apothecary.getByRole("checkbox").click();
       await expect(apothecary.getByRole("checkbox")).toBeChecked();
-      await expect(page.getByText("Treasury -- 950000")).toBeVisible();
+      await expect(summaryValue(page, "Treasury")).toHaveText("950,000");
 
       await apothecary.getByRole("checkbox").click();
       await expect(apothecary.getByRole("checkbox")).not.toBeChecked();
-      await expect(page.getByText("Treasury -- 1000000")).toBeVisible();
+      await expect(summaryValue(page, "Treasury")).toHaveText("1,000,000");
     });
 
     await test.step("buy then release dedicated fans", async () => {
       await dedicatedFans.fill("3");
       await expect(dedicatedFans).toHaveValue("3");
-      await expect(page.getByText("Treasury -- 980000")).toBeVisible();
+      await expect(summaryValue(page, "Treasury")).toHaveText("980,000");
 
       await dedicatedFans.fill("1");
       await expect(dedicatedFans).toHaveValue("1");
-      await expect(page.getByText("Treasury -- 1000000")).toBeVisible();
+      await expect(summaryValue(page, "Treasury")).toHaveText("1,000,000");
     });
   });
 
