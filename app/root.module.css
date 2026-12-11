@@ -1,9 +1,32 @@
 .errorRoot {
-  padding-top: var(--space-lg);
+  padding: var(--space-lg) var(--space-md);
+}
+
+.card {
+  max-width: 32rem;
+  margin-inline: auto;
+  padding: var(--space-md);
+  box-shadow: 0 var(--space-xs) var(--space-md) var(--color-shadow);
+  text-align: center;
+}
+
+.heading {
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.details {
+  padding-block: var(--space-md);
+  color: var(--color-muted);
+}
+
+.actions {
+  justify-content: center;
 }
 
 .stack {
-  width: 100%;
   padding: var(--space-md);
   overflow-x: auto;
+  text-align: start;
+  font-size: var(--text-sm);
 }

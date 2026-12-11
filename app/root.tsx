@@ -2,6 +2,7 @@ import "./wdyr";
 import { useEffect } from "react";
 import {
   isRouteErrorResponse,
+  Link,
   Links,
   Outlet,
   Scripts,
@@ -9,7 +10,8 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
-import { Container } from "./components/container";
+import { Card, CardActions } from "./components/card";
+import { buttonClassName } from "./components/button";
 import { NotificationProvider } from "./components/notification-provider";
 import "./app.css";
 import styles from "./root.module.css";
@@ -27,7 +29,7 @@ export const links: Route.LinksFunction = () => [
   },
 ];
 
-export function Layout() {
+export function Layout({ children }: { children: React.ReactNode }) {
   // Signals that React has hydrated and event handlers are attached. The e2e
   // tests wait on this so they don't click on server-rendered, inert HTML.
   useEffect(() => {
@@ -42,9 +44,7 @@ export function Layout() {
         <Links />
       </head>
       <body>
-        <NotificationProvider>
-          <Outlet />
-        </NotificationProvider>
+        <NotificationProvider>{children}</NotificationProvider>
         <ScrollRestoration />
         <Scripts />
       </body>
@@ -57,12 +57,12 @@ export default function App() {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-  let message = "Oops!";
+  let title = "Oops!";
   let details = "An unexpected error occurred.";
   let stack: string | undefined;
 
   if (isRouteErrorResponse(error)) {
-    message = error.status === 404 ? "404" : "Error";
+    title = error.status === 404 ? "404 - Not Found" : "Error";
     details =
       error.status === 404
         ? "The requested page could not be found."
@@ -74,15 +74,20 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 
   return (
     <main className={styles.errorRoot}>
-      <Container>
-        <h1>{message}</h1>
-        <p>{details}</p>
+      <Card className={styles.card}>
+        <h1 className={styles.heading}>{title}</h1>
+        <p className={styles.details}>{details}</p>
         {stack && (
           <pre className={styles.stack}>
             <code>{stack}</code>
           </pre>
         )}
-      </Container>
+        <CardActions className={styles.actions}>
+          <Link to="/" className={buttonClassName({ variant: "primary" })}>
+            Back to Home
+          </Link>
+        </CardActions>
+      </Card>
     </main>
   );
 }
