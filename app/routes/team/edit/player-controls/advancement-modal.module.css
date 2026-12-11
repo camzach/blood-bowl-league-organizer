@@ -1,13 +1,28 @@
 .tablist {
   display: flex;
-  flex-direction: row;
   flex-wrap: wrap;
-  align-items: center;
+  gap: var(--space-xs);
+}
+
+.group {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
   gap: var(--space-xs);
   padding: var(--space-xs);
-  /* Field radius plus the padding, so the tabs nest concentrically. */
   border-radius: var(--radius-lg);
   background-color: var(--color-surface);
+}
+
+.groupLabel {
+  padding-inline: var(--space-xs);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.groupTabs {
+  display: flex;
+  gap: var(--space-xs);
 }
 
 .tab {
@@ -48,13 +63,6 @@
   }
 }
 
-.divider {
-  align-self: stretch;
-  width: var(--space-md);
-  background: linear-gradient(var(--color-border), var(--color-border)) center /
-    var(--border-width-thick) 100% no-repeat;
-}
-
 .pendingSection {
   display: flex;
   flex-direction: column;
@@ -74,10 +82,55 @@
 
 .skillsGrid {
   display: grid;
+  grid-auto-rows: 1fr;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-sm);
 }
 
+.random {
+  grid-column: 1 / -1;
+}
+
 .preWrap {
   white-space: pre-wrap;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.gantt {
+  display: grid;
+  grid-template-columns: auto repeat(8, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  font-size: var(--text-sm);
+}
+
+.ganttRoll,
+.ganttStat {
+  color: var(--color-muted);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+}
+
+.ganttRoll {
+  grid-row: 1;
+}
+
+.ganttStat {
+  grid-column: 1;
+  padding-inline-end: var(--space-xs);
+}
+
+.ganttBar {
+  align-self: stretch;
+  min-height: 1.5em;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent);
 }

@@ -1,4 +1,10 @@
-import { useEffect, useEffectEvent, useState } from "react";
+import {
+  Fragment,
+  useEffect,
+  useEffectEvent,
+  useState,
+  type PropsWithChildren,
+} from "react";
 import { Divider } from "~/app/components/divider";
 import { Select } from "~/app/components/form";
 import type {
@@ -16,8 +22,40 @@ import { characteristicsByRoll, sppCostTable } from "~/app/utils/advancement";
 import { Button } from "~/app/components/button";
 import styles from "./advancement-modal.module.css";
 
+const rolls = characteristicsByRoll.map((_, index) => index + 1);
+
+const statSpans = [...new Set(characteristicsByRoll.flat())].map((stat) => {
+  const spans: Array<{ from: number; to: number }> = [];
+  for (const roll of rolls) {
+    if (!characteristicsByRoll[roll - 1].some((s) => s === stat)) continue;
+    const last = spans.at(-1);
+    if (last && last.to === roll - 1) last.to = roll;
+    else spans.push({ from: roll, to: roll });
+  }
+  return { stat, spans };
+});
+
 function upperFirst(str: string) {
   return (str.charAt(0)?.toUpperCase() ?? "") + str.slice(1);
+}
+
+function TabGroup({
+  label,
+  cost,
+  children,
+}: PropsWithChildren<{ label: string; cost: number }>) {
+  return (
+    <div
+      role="group"
+      aria-label={`${label}, ${cost} SPP`}
+      className={styles.group}
+    >
+      <span className={styles.groupLabel} aria-hidden="true">
+        {label} · {cost} SPP
+      </span>
+      <div className={styles.groupTabs}>{children}</div>
+    </div>
+  );
 }
 
 type Props = {
@@ -302,85 +340,138 @@ export function Popup({
       {!player.pendingRandomStat && !player.pendingRandomSkill && (
         <>
           <div role="tablist" className={styles.tablist}>
-            {player.position.primary.map((category) => (
-              <button
-                type="button"
-                role="tab"
-                key={category}
-                aria-selected={tab === category}
-                disabled={!canTakeRandom}
-                className={styles.tab}
-                onClick={() => setTab(category)}
-              >
-                {upperFirst(category)}
-              </button>
-            ))}
             {player.position.primary.length > 0 && (
-              <div
-                className={styles.divider}
-                role="separator"
-                aria-orientation="vertical"
-              />
+              <TabGroup
+                label="Primary"
+                cost={sppCostTable.chosen_primary[player.totalImprovements]}
+              >
+                {player.position.primary.map((category) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    key={category}
+                    aria-selected={tab === category}
+                    disabled={!canTakeRandom}
+                    className={styles.tab}
+                    onClick={() => setTab(category)}
+                  >
+                    {upperFirst(category)}
+                  </button>
+                ))}
+              </TabGroup>
             )}
-            {player.position.secondary.map((category) => (
+            {player.position.secondary.length > 0 && (
+              <TabGroup
+                label="Secondary"
+                cost={sppCostTable.chosen_secondary[player.totalImprovements]}
+              >
+                {player.position.secondary.map((category) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    key={category}
+                    aria-selected={tab === category}
+                    disabled={!canTakeSecondary}
+                    className={styles.tab}
+                    onClick={() => setTab(category)}
+                  >
+                    {upperFirst(category)}
+                  </button>
+                ))}
+              </TabGroup>
+            )}
+            <TabGroup
+              label="Characteristic"
+              cost={sppCostTable.characteristic[player.totalImprovements]}
+            >
               <button
                 type="button"
                 role="tab"
-                key={category}
-                aria-selected={tab === category}
-                disabled={!canTakeSecondary}
+                aria-selected={tab === "stat"}
+                disabled={!canTakeCharacteristic}
                 className={styles.tab}
-                onClick={() => setTab(category)}
+                onClick={() => setTab("stat")}
               >
-                {upperFirst(category)}
+                Stat
               </button>
-            ))}
-            {player.position.secondary.length > 0 && (
-              <div
-                className={styles.divider}
-                role="separator"
-                aria-orientation="vertical"
-              />
-            )}
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === "stat"}
-              disabled={!canTakeCharacteristic}
-              className={styles.tab}
-              onClick={() => setTab("stat")}
-            >
-              Stat
-            </button>
+            </TabGroup>
           </div>
           <Divider flush />
-          {tab !== "stat" && (
-            <div>
-              <div className={styles.skillsGrid}>
-                {skillsByCategory[tab].map((s) => (
-                  <Button
-                    key={s.name}
-                    type="button"
-                    outline={player.skills.some((ps) => ps.name === s.name)}
-                    disabled={
-                      hasPending ||
-                      blockedSkills.has(s.name) ||
-                      (player.position.primary.includes(tab) &&
-                        !canTakePrimary) ||
-                      (player.position.secondary.includes(tab) &&
-                        !canTakeSecondary)
-                    }
-                    onClick={purchaseSkill(s.name)}
+          {tab === "stat" ? (
+            <div className={styles.panel}>
+              <div
+                className={styles.gantt}
+                role="group"
+                aria-label="Stat increase by roll"
+              >
+                {rolls.map((roll) => (
+                  <span
+                    key={roll}
+                    className={styles.ganttRoll}
+                    style={{ gridColumn: roll + 1 }}
                   >
-                    {s.name}
-                  </Button>
+                    {roll}
+                  </span>
+                ))}
+                {statSpans.map(({ stat, spans }, row) => (
+                  <Fragment key={stat}>
+                    <span
+                      className={styles.ganttStat}
+                      style={{ gridRow: row + 2 }}
+                    >
+                      {stat.toUpperCase()}
+                    </span>
+                    {spans.map(({ from, to }) => (
+                      <div
+                        key={from}
+                        className={styles.ganttBar}
+                        style={{
+                          gridRow: row + 2,
+                          gridColumn: `${from + 1} / ${to + 2}`,
+                        }}
+                        aria-label={`${stat.toUpperCase()} on a roll of ${
+                          from === to ? from : `${from} to ${to}`
+                        }`}
+                      />
+                    ))}
+                  </Fragment>
                 ))}
               </div>
+              <Button
+                type="button"
+                variant="primary"
+                wide
+                onClick={purchaseStat}
+                disabled={hasPending || !canTakeCharacteristic}
+              >
+                Roll for Stat Increase
+              </Button>
+            </div>
+          ) : (
+            <div className={styles.skillsGrid}>
+              {skillsByCategory[tab].map((s) => (
+                <Button
+                  key={s.name}
+                  type="button"
+                  outline={player.skills.some((ps) => ps.name === s.name)}
+                  disabled={
+                    hasPending ||
+                    blockedSkills.has(s.name) ||
+                    (player.position.primary.includes(tab) &&
+                      !canTakePrimary) ||
+                    (player.position.secondary.includes(tab) &&
+                      !canTakeSecondary)
+                  }
+                  onClick={purchaseSkill(s.name)}
+                >
+                  {s.name}
+                </Button>
+              ))}
               {player.position.primary.includes(tab) && (
                 <Button
                   type="button"
-                  variant="secondary"
-                  wide
+                  variant="primary"
+                  className={styles.random}
                   onClick={purchaseRandom}
                   disabled={hasPending || !canTakeRandom}
                 >
@@ -389,18 +480,6 @@ export function Popup({
                   } SPP`}
                 </Button>
               )}
-            </div>
-          )}
-          {tab === "stat" && (
-            <div>
-              <Button
-                type="button"
-                variant="secondary"
-                onClick={purchaseStat}
-                disabled={hasPending || !canTakeCharacteristic}
-              >
-                Roll for Stat Increase
-              </Button>
             </div>
           )}
         </>
