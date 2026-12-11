@@ -1,13 +1,10 @@
-import {
-  Collapse,
-  CollapseTitle,
-  CollapseContent,
-} from "~/app/components/collapse";
 import { useMemo, useState, Fragment } from "react";
 import { SearchFilter } from "../search-filter";
 import { Badge } from "~/app/components/badge";
 import Table from "~/app/components/table";
-import { Input, Select } from "~/app/components/form";
+import { Input } from "~/app/components/form";
+import { Chip, ChipGroup } from "~/app/components/chip";
+import { FilterPanel } from "~/app/components/filter-panel";
 import Skill from "~/app/components/team-table/skill";
 import { Route } from "./+types/page";
 import { activeLeagueContext } from "~/app/primary-layout";
@@ -87,53 +84,46 @@ export default function Component({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className={styles.layout}>
-      <div>
-        <Collapse>
-          <CollapseTitle>Filters</CollapseTitle>
-          <CollapseContent>
-            <div className={styles.filterStack}>
-              <SearchFilter
-                placeholder="Search star players..."
-                onSearch={setStarPlayerName}
-              />
-              <div className={styles.filterRow}>
-                {teams && (
-                  <Select
-                    onChange={(e) => setSelectedTeamId(e.target.value)}
-                    value={selectedTeamId}
-                  >
-                    <option value="all">All Teams</option>
-                    {teams.map((team) => (
-                      <option key={team.id} value={team.id}>
-                        {team.name}
-                      </option>
-                    ))}
-                  </Select>
-                )}
-                <Input
-                  type="number"
-                  placeholder="Price Cap"
-                  value={priceCapText}
-                  step={1000}
-                  onChange={(e) => setPriceCapText(e.target.value)}
-                />
-              </div>
-              {selectedTeamId !== "all" &&
-                applicableSpecialRules.length > 0 && (
-                  <div className={styles.filterWrap}>
-                    <p className={styles.filterLabel}>
-                      Applicable Special Rules:
-                    </p>
-                    {applicableSpecialRules.map((rule) => (
-                      <Badge key={rule} variant="primary">
-                        {rule}
-                      </Badge>
-                    ))}
-                  </div>
-                )}
+      <div className={styles.sidebar}>
+        <FilterPanel>
+          <SearchFilter
+            placeholder="Search star players..."
+            onSearch={setStarPlayerName}
+          />
+          <Input
+            type="number"
+            placeholder="Price Cap"
+            value={priceCapText}
+            step={1000}
+            onChange={(e) => setPriceCapText(e.target.value)}
+          />
+          {teams.length > 0 && (
+            <ChipGroup label="Team">
+              {[{ id: "all", name: "All Teams" }, ...teams].map((team) => (
+                <Chip
+                  key={team.id}
+                  type="radio"
+                  name="team"
+                  value={team.id}
+                  checked={selectedTeamId === team.id}
+                  onChange={() => setSelectedTeamId(team.id)}
+                >
+                  {team.name}
+                </Chip>
+              ))}
+            </ChipGroup>
+          )}
+          {selectedTeamId !== "all" && applicableSpecialRules.length > 0 && (
+            <div className={styles.filterWrap}>
+              <p className={styles.filterLabel}>Applicable Special Rules:</p>
+              {applicableSpecialRules.map((rule) => (
+                <Badge key={rule} variant="primary">
+                  {rule}
+                </Badge>
+              ))}
             </div>
-          </CollapseContent>
-        </Collapse>
+          )}
+        </FilterPanel>
       </div>
       <div className={styles.results}>
         <h1 className={styles.heading}>Star Players</h1>

@@ -1,8 +1,6 @@
-import { useId } from "react";
-import { Checkbox, Radio } from "~/app/components/form";
-import { Button } from "~/app/components/button";
 import { useSearchParams } from "react-router";
-import styles from "./schedule.module.css";
+import { Chip, ChipGroup } from "~/app/components/chip";
+import { FilterPanel } from "~/app/components/filter-panel";
 
 type Props = {
   teams: Array<{
@@ -18,177 +16,87 @@ export default function Controls({ teams }: Props) {
   const state = searchParams.get("state") ?? "any";
   const selected = searchParams.getAll("teamId");
 
-  const id = useId();
-  const anchorName = `--filters-anchor-${id.replace(/:/g, "")}`;
+  const setParam = (key: string, value: string) =>
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.set(key, value);
+        return next;
+      },
+      { replace: true },
+    );
 
   return (
-    <div className={styles.controls}>
-      <Button
-        type="button"
-        size="sm"
-        popoverTarget={id}
-        style={{ anchorName } as React.CSSProperties}
-      >
-        Filters
-      </Button>
-      <div
-        id={id}
-        popover="auto"
-        style={
-          {
-            positionAnchor: anchorName,
-            top: "anchor(bottom)",
-            left: "anchor(left)",
-          } as React.CSSProperties
-        }
-      >
-        <ul className={styles.filterGroups}>
-          <li className={styles.filterGroup}>
-            Display
-            <ul>
-              <li>
-                <label>
-                  <Radio
-                    name="display"
-                    value="calendar"
-                    checked={mode === "calendar"}
-                    onChange={(e) => {
-                      setSearchParams(
-                        (prev) => {
-                          const next = new URLSearchParams(prev);
-                          next.set("mode", e.target.value);
-                          return next;
-                        },
-                        { replace: true },
-                      );
-                    }}
-                  />
-                  Calendar
-                </label>
-              </li>
-              <li>
-                <label>
-                  <Radio
-                    name="display"
-                    value="list"
-                    checked={mode === "list"}
-                    onChange={(e) => {
-                      setSearchParams(
-                        (prev) => {
-                          const next = new URLSearchParams(prev);
-                          next.set("mode", e.target.value);
-                          return next;
-                        },
-                        { replace: true },
-                      );
-                    }}
-                  />
-                  List
-                </label>
-              </li>
-            </ul>
-          </li>
-          <li className={styles.filterGroup}>
-            State
-            <ul>
-              <li>
-                <label>
-                  <Radio
-                    name="state"
-                    value="completed"
-                    checked={state === "completed"}
-                    onChange={(e) => {
-                      setSearchParams(
-                        (prev) => {
-                          const next = new URLSearchParams(prev);
-                          next.set("state", e.target.value);
-                          return next;
-                        },
-                        { replace: true },
-                      );
-                    }}
-                  />
-                  Completed
-                </label>
-              </li>
-              <li>
-                <label>
-                  <Radio
-                    name="state"
-                    value="scheduled"
-                    checked={state === "scheduled"}
-                    onChange={(e) => {
-                      setSearchParams(
-                        (prev) => {
-                          const next = new URLSearchParams(prev);
-                          next.set("state", e.target.value);
-                          return next;
-                        },
-                        { replace: true },
-                      );
-                    }}
-                  />
-                  Scheduled
-                </label>
-              </li>
-              <li>
-                <label>
-                  <Radio
-                    name="state"
-                    value="any"
-                    checked={state === "any"}
-                    onChange={(e) => {
-                      setSearchParams(
-                        (prev) => {
-                          const next = new URLSearchParams(prev);
-                          next.set("state", e.target.value);
-                          return next;
-                        },
-                        { replace: true },
-                      );
-                    }}
-                  />
-                  Any
-                </label>
-              </li>
-            </ul>
-          </li>
-          <li className={styles.filterGroupWide}>
-            Teams
-            <ul>
-              {teams.map((team) => (
-                <li key={team.id}>
-                  <label className={styles.wrapLabel}>
-                    <Checkbox
-                      checked={selected?.includes(team.id) ?? false}
-                      onChange={(e) => {
-                        setSearchParams(
-                          (prev) => {
-                            const next = new URLSearchParams(prev);
-                            const newSelected = new Set(selected);
-                            if (!e.target.checked) {
-                              newSelected.delete(team.id);
-                            } else {
-                              newSelected.add(team.id);
-                            }
-                            next.delete("teamId");
-                            for (const id of newSelected) {
-                              next.append("teamId", id);
-                            }
-                            return next;
-                          },
-                          { replace: true },
-                        );
-                      }}
-                    />
-                    {team.name}
-                  </label>
-                </li>
-              ))}
-            </ul>
-          </li>
-        </ul>
-      </div>
-    </div>
+    <FilterPanel>
+      <ChipGroup label="Display">
+        {[
+          { id: "calendar", label: "Calendar" },
+          { id: "list", label: "List" },
+        ].map(({ id, label }) => (
+          <Chip
+            key={id}
+            type="radio"
+            name="display"
+            value={id}
+            checked={mode === id}
+            onChange={(e) => setParam("mode", e.target.value)}
+          >
+            {label}
+          </Chip>
+        ))}
+      </ChipGroup>
+
+      <ChipGroup label="State">
+        {[
+          { id: "any", label: "Any" },
+          { id: "scheduled", label: "Scheduled" },
+          { id: "completed", label: "Completed" },
+        ].map(({ id, label }) => (
+          <Chip
+            key={id}
+            type="radio"
+            name="state"
+            value={id}
+            checked={state === id}
+            onChange={(e) => setParam("state", e.target.value)}
+          >
+            {label}
+          </Chip>
+        ))}
+      </ChipGroup>
+
+      {teams.length > 0 && (
+        <ChipGroup label="Teams">
+          {teams.map((team) => (
+            <Chip
+              key={team.id}
+              type="checkbox"
+              checked={selected.includes(team.id)}
+              onChange={(e) => {
+                setSearchParams(
+                  (prev) => {
+                    const next = new URLSearchParams(prev);
+                    const newSelected = new Set(selected);
+                    if (!e.target.checked) {
+                      newSelected.delete(team.id);
+                    } else {
+                      newSelected.add(team.id);
+                    }
+                    next.delete("teamId");
+                    for (const id of newSelected) {
+                      next.append("teamId", id);
+                    }
+                    return next;
+                  },
+                  { replace: true },
+                );
+              }}
+            >
+              {team.name}
+            </Chip>
+          ))}
+        </ChipGroup>
+      )}
+    </FilterPanel>
   );
 }

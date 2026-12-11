@@ -67,7 +67,6 @@ test("schedule: opens as a calendar on the current month", async ({ page }) => {
     page.getByRole("heading", { name: /^[A-Z][a-z]+ \d{4}$/, level: 1 }),
   ).toBeVisible();
 
-  await page.getByRole("button", { name: "Filters" }).click();
   await expect(page.getByRole("radio", { name: "Calendar" })).toBeChecked();
 });
 
@@ -85,8 +84,6 @@ test("schedule: the display can be switched between calendar and list", async ({
   });
   await page.goto("/schedule");
 
-  await page.getByRole("button", { name: "Filters" }).click();
-
   await test.step("choosing list shows the table", async () => {
     await page.getByRole("radio", { name: "List" }).click();
     await expect(page.getByRole("radio", { name: "List" })).toBeChecked();
@@ -99,7 +96,6 @@ test("schedule: the display can be switched between calendar and list", async ({
   });
 
   await test.step("choosing calendar shows the month again", async () => {
-    await page.getByRole("button", { name: "Filters" }).click();
     await page.getByRole("radio", { name: "Calendar" }).click();
     await expect(page.getByRole("radio", { name: "Calendar" })).toBeChecked();
     await expect(
@@ -220,7 +216,6 @@ test("schedule: the state filter narrows the list to completed or scheduled game
   const upcoming = gameRow(page, home.name, upcomingAway.name);
 
   await nav.goToScheduleList();
-  await page.getByRole("button", { name: "Filters" }).click();
   await expect(page.getByRole("radio", { name: "Any" })).toBeChecked();
 
   await test.step("both games are listed to start with", async () => {
@@ -286,7 +281,6 @@ test("schedule: the team filter keeps every team available to choose", async ({
   });
 
   await nav.goToScheduleList();
-  await page.getByRole("button", { name: "Filters" }).click();
 
   await test.step("choosing a team shows only its games", async () => {
     await checkboxA.click();
@@ -342,7 +336,6 @@ test("schedule: the list says so when there are no games", async ({
     });
 
     await page.reload();
-    await page.getByRole("button", { name: "Filters" }).click();
     await page.getByRole("radio", { name: "Completed" }).click();
     await expect(
       page.getByText("No games currently scheduled. Ask your league"),

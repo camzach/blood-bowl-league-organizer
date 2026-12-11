@@ -38,7 +38,6 @@ test("reschedule: admin can set a scheduled time on a game", async ({
   await expect(page.getByRole("button", { name: "Success!" })).toBeVisible();
 
   await nav.goToSchedule();
-  await page.getByRole("button", { name: "Filters" }).click();
   await page.getByRole("radio", { name: "List" }).click();
   await expect(page.getByRole("radio", { name: "List" })).toBeChecked();
 
@@ -137,7 +136,6 @@ test("reschedule: a game without a time shows as unscheduled on the schedule", a
   await page.reload();
 
   await nav.goToSchedule();
-  await page.getByRole("button", { name: "Filters" }).click();
   await page.getByRole("radio", { name: "List" }).click();
 
   await expect(

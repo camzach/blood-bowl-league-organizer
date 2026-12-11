@@ -10,48 +10,21 @@
   }
 }
 
-.content {
-  flex-basis: 100%;
-}
-
-.controls {
-  background-color: var(--color-surface);
-
-  & input {
-    margin-right: var(--space-sm);
-  }
-
-  & label {
-    width: fit-content;
-  }
-}
-
-.filterGroups,
-.filterGroups ul {
-  padding: 0;
-  list-style: none;
-}
-
-.filterGroups {
+.sidebar {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
+  gap: var(--space-md);
   width: 100%;
 
   @media (min-width: 64rem) {
-    flex-direction: column;
+    width: 14rem;
+    flex-shrink: 0;
   }
 }
 
-.filterGroup {
+.content {
   flex: 1;
-}
-
-.filterGroupWide {
-  flex: 2;
-}
-
-.wrapLabel {
-  text-wrap: wrap;
+  min-width: 0;
 }
 
 .calendar {

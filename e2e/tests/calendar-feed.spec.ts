@@ -127,7 +127,6 @@ test.describe("calendar feed", () => {
     });
 
     await test.step("choosing a team in the filters exports only that team's games", async () => {
-      await page.getByRole("button", { name: "Filters" }).click();
       await page
         .getByRole("checkbox", { name: teamA.name, exact: true })
         .click();
@@ -135,7 +134,6 @@ test.describe("calendar feed", () => {
         "href",
         new RegExp(`teamId=${teamA.teamId}`),
       );
-      await page.keyboard.press("Escape");
 
       const [download] = await Promise.all([
         page.waitForEvent("download"),

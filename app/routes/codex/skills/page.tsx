@@ -1,11 +1,7 @@
-import {
-  Collapse,
-  CollapseTitle,
-  CollapseContent,
-} from "~/app/components/collapse";
 import { useMemo, useState } from "react";
 import Table from "~/app/components/table";
-import { Select } from "~/app/components/form";
+import { Chip, ChipGroup } from "~/app/components/chip";
+import { FilterPanel } from "~/app/components/filter-panel";
 import { SearchFilter } from "../search-filter";
 import { db } from "~/app/utils/drizzle";
 import styles from "../codex.module.css";
@@ -43,28 +39,27 @@ export default function SkillsClientPage({
 
   return (
     <div className={styles.layout}>
-      <div>
-        <Collapse>
-          <CollapseTitle>Filters</CollapseTitle>
-          <CollapseContent>
-            <div className={styles.filterStack}>
-              <SearchFilter
-                placeholder="Search skills..."
-                onSearch={setSkillName}
-              />
-              <Select
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
+      <div className={styles.sidebar}>
+        <FilterPanel>
+          <SearchFilter
+            placeholder="Search skills..."
+            onSearch={setSkillName}
+          />
+          <ChipGroup label="Category">
+            {categories.map((c) => (
+              <Chip
+                key={c}
+                type="radio"
+                name="category"
+                value={c}
+                checked={category === c}
+                onChange={() => setCategory(c)}
               >
-                {categories.map((c) => (
-                  <option key={c} value={c}>
-                    {c.charAt(0).toUpperCase().concat(c.slice(1))}
-                  </option>
-                ))}
-              </Select>
-            </div>
-          </CollapseContent>
-        </Collapse>
+                {c.charAt(0).toUpperCase().concat(c.slice(1))}
+              </Chip>
+            ))}
+          </ChipGroup>
+        </FilterPanel>
       </div>
       <div className={styles.results}>
         <h1 className={styles.heading}>Skills</h1>
@@ -81,6 +76,17 @@ export default function SkillsClientPage({
               name: "Category",
               render: ({ category }) =>
                 category.charAt(0).toUpperCase().concat(category.slice(1)),
+            },
+            {
+              id: "type",
+              name: "Active/Passive",
+              render: ({ active }) =>
+                active === null ? "-" : active ? "Active" : "Passive",
+            },
+            {
+              id: "elite",
+              name: "Elite",
+              render: ({ elite }) => (elite ? "Yes" : "-"),
             },
             {
               id: "rules",

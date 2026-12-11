@@ -4,6 +4,7 @@ import List from "./list";
 import Calendar from "./calendar";
 import Controls from "./controls";
 import { Link, useSearchParams } from "react-router";
+import { buttonClassName } from "~/app/components/button";
 import { z } from "zod";
 import fetchGames from "./fetch-games";
 import { getOrCreateCalendarToken } from "~/app/utils/calendar-feed.server";
@@ -61,10 +62,19 @@ export default function Schedule({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className={styles.layout}>
-      <div>
+      <div className={styles.sidebar}>
         <Controls teams={teams} />
         {exportLink && (
-          <Link to={exportLink} reloadDocument>
+          <Link
+            to={exportLink}
+            reloadDocument
+            className={buttonClassName({
+              variant: "primary",
+              outline: true,
+              size: "sm",
+              block: true,
+            })}
+          >
             Export Calendar
           </Link>
         )}

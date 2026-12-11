@@ -28,10 +28,8 @@ export async function buildNav(
     await expect(
       page.getByRole("link", { name: "Export Calendar" }),
     ).toBeVisible();
-    await page.getByRole("button", { name: "Filters" }).click();
     await page.getByRole("radio", { name: "List" }).click();
     await expect(page.getByRole("radio", { name: "List" })).toBeChecked();
-    await page.keyboard.press("Escape");
   }
 
   await use({
