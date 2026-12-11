@@ -46,7 +46,8 @@ export default function Component({ loaderData }: Route.ComponentProps) {
   const { starPlayers, teams } = loaderData;
   const [starPlayerName, setStarPlayerName] = useState("");
   const [selectedTeamId, setSelectedTeamId] = useState<string | "all">("all");
-  const [priceCap, setPriceCap] = useState(0);
+  const [priceCapText, setPriceCapText] = useState("");
+  const priceCap = Number(priceCapText);
 
   const applicableSpecialRules = useMemo(() => {
     if (selectedTeamId === "all") return [];
@@ -62,8 +63,6 @@ export default function Component({ loaderData }: Route.ComponentProps) {
     return Array.from(rules);
   }, [selectedTeamId, teams]);
 
-  console.log(applicableSpecialRules);
-
   const filteredStarPlayers = useMemo(
     () =>
       starPlayers.filter(
@@ -75,7 +74,7 @@ export default function Component({ loaderData }: Route.ComponentProps) {
             starPlayer.specialRules.some((rule) =>
               applicableSpecialRules.includes(rule.name),
             )) &&
-          (priceCap === 0 || starPlayer.hiringFee <= priceCap),
+          (!priceCap || starPlayer.hiringFee <= priceCap),
       ),
     [
       starPlayers,
@@ -114,9 +113,9 @@ export default function Component({ loaderData }: Route.ComponentProps) {
                 <Input
                   type="number"
                   placeholder="Price Cap"
-                  value={priceCap}
+                  value={priceCapText}
                   step={1000}
-                  onChange={(e) => setPriceCap(e.target.valueAsNumber)}
+                  onChange={(e) => setPriceCapText(e.target.value)}
                 />
               </div>
               {selectedTeamId !== "all" &&
