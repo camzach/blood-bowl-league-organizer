@@ -34,7 +34,7 @@ export default function StarPlayerTable({ stars }: Props) {
         {
           id: "specialAbility",
           name: "Special Ability",
-          Component: SpecialRuleColumn,
+          render: (row) => <SpecialRuleColumn {...row} />,
         },
       ]}
     />

@@ -175,8 +175,8 @@ export default function EditTeam({ loaderData }: Route.ComponentProps) {
       <TeamTable
         players={team.players.filter((p) => p.membershipType === "player")}
         cols={[
-          { id: "#", name: "#", Component: PlayerNumberSelectorComponent },
-          { id: "name", name: "Name", Component: PlayerNameEditorComponent },
+          { id: "#", name: "#", render: PlayerNumberSelectorComponent },
+          { id: "name", name: "Name", render: PlayerNameEditorComponent },
           "position",
           "skills",
           "ma",
@@ -191,7 +191,7 @@ export default function EditTeam({ loaderData }: Route.ComponentProps) {
           {
             id: "Actions",
             name: "Actions",
-            Component: PlayerActionsComponent,
+            render: PlayerActionsComponent,
           },
         ]}
       />

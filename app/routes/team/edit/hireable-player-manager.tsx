@@ -50,7 +50,7 @@ export function HireablePlayerManager({
     {
       name: "#",
       id: "#",
-      Component: (player) => (
+      render: (player) => (
         <NumberPicker
           freeNumbers={freeNumbers}
           currentNumber={numbers[player.id]}
@@ -73,19 +73,19 @@ export function HireablePlayerManager({
     {
       name: "Seasons Played",
       id: "seasons",
-      Component: (p) => <>{p.seasonsPlayed}</>,
+      render: (p) => <>{p.seasonsPlayed}</>,
     },
     {
       name: "Hiring fee",
       id: "hiringFee",
-      Component: (p) => (
+      render: (p) => (
         <>{`${(p.teamValue + 20_000 * p.seasonsPlayed) / 1000}k`}</>
       ),
     },
     {
       name: "Actions",
       id: "act",
-      Component: (player) => (
+      render: (player) => (
         <PlayerActions
           player={player}
           skills={skills}

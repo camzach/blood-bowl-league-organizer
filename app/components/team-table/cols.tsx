@@ -10,12 +10,12 @@ export const cols = [
   {
     id: "number",
     name: "#",
-    Component: ({ number }) => <>{number}</>,
+    render: ({ number }) => <>{number}</>,
   },
   {
     id: "name",
     name: "Name",
-    Component: ({ name, isCaptain }) => (
+    render: ({ name, isCaptain }) => (
       <>
         {name}
         {isCaptain && <span className={styles.captain}>(C)</span>}
@@ -25,12 +25,12 @@ export const cols = [
   {
     id: "position",
     name: "Position",
-    Component: ({ position }) => <>{position.name}</>,
+    render: ({ position }) => <>{position.name}</>,
   },
   {
     id: "skills",
     name: "Skills",
-    Component: ({ skills }) => (
+    render: ({ skills }) => (
       <div className={styles.preWrap}>
         {skills.map((skill, idx) => (
           <Fragment key={skill.name}>
@@ -44,47 +44,47 @@ export const cols = [
   {
     id: "ma",
     name: "MA",
-    Component: ({ ma }) => <>{ma}</>,
+    render: ({ ma }) => <>{ma}</>,
   },
   {
     id: "st",
     name: "ST",
-    Component: ({ st }) => <>{st}</>,
+    render: ({ st }) => <>{st}</>,
   },
   {
     id: "pa",
     name: "PA",
-    Component: ({ pa }) => <>{pa !== null ? `${pa}+` : "—"}</>,
+    render: ({ pa }) => <>{pa !== null ? `${pa}+` : "—"}</>,
   },
   {
     id: "ag",
     name: "AG",
-    Component: ({ ag }) => <>{`${ag}+`}</>,
+    render: ({ ag }) => <>{`${ag}+`}</>,
   },
   {
     id: "av",
     name: "AV",
-    Component: ({ av }) => <>{`${av}+`}</>,
+    render: ({ av }) => <>{`${av}+`}</>,
   },
   {
     id: "ni",
     name: "NI",
-    Component: ({ nigglingInjuries }) => <>{nigglingInjuries}</>,
+    render: ({ nigglingInjuries }) => <>{nigglingInjuries}</>,
   },
   {
     id: "mng",
     name: "MNG?",
-    Component: ({ missNextGame }) => <>{missNextGame ? "🤕" : null}</>,
+    render: ({ missNextGame }) => <>{missNextGame ? "🤕" : null}</>,
   },
   {
     id: "spp",
     name: "SPP",
-    Component: ({ starPlayerPoints }) => <>{starPlayerPoints}</>,
+    render: ({ starPlayerPoints }) => <>{starPlayerPoints}</>,
   },
   {
     id: "tv",
     name: "TV",
-    Component: ({ teamValue }) => <>{`${teamValue / 1000}k`}</>,
+    render: ({ teamValue }) => <>{`${teamValue / 1000}k`}</>,
   },
 ] as const satisfies ReadonlyArray<{
   -readonly [key in keyof Base[number]]: Base[number][key];

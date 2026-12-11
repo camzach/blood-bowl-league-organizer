@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import type { ComponentProps, FunctionComponent } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import styles from "./table.module.css";
 
 type BaseTableProps = ComponentProps<"table"> & {
@@ -26,7 +26,7 @@ type Props<T extends { id: string }> = {
   columns: Array<{
     id: string;
     name: string;
-    Component: FunctionComponent<T>;
+    render: (row: T) => ReactNode;
   }>;
   className?: string;
   size?: BaseTableProps["size"];
@@ -52,9 +52,7 @@ export default function Table<T extends { id: string }>({
           {rows.map((row) => (
             <tr key={row.id}>
               {columns.map((col) => (
-                <td key={col.id}>
-                  <col.Component {...row} />
-                </td>
+                <td key={col.id}>{col.render(row)}</td>
               ))}
             </tr>
           ))}

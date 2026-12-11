@@ -74,18 +74,18 @@ export default function SkillsClientPage({
             {
               id: "name",
               name: "Name",
-              Component: ({ name }) => name,
+              render: ({ name }) => name,
             },
             {
               id: "category",
               name: "Category",
-              Component: ({ category }) =>
+              render: ({ category }) =>
                 category.charAt(0).toUpperCase().concat(category.slice(1)),
             },
             {
               id: "rules",
               name: "Rules",
-              Component: ({ rules }) => rules,
+              render: ({ rules }) => rules,
             },
           ]}
         />

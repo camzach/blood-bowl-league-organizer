@@ -144,37 +144,37 @@ export default function Component({ loaderData }: Route.ComponentProps) {
             {
               id: "name",
               name: "Name",
-              Component: ({ name }) => name,
+              render: ({ name }) => name,
             },
             {
               id: "ma",
               name: "MA",
-              Component: ({ ma }) => ma,
+              render: ({ ma }) => ma,
             },
             {
               id: "st",
               name: "ST",
-              Component: ({ st }) => st,
+              render: ({ st }) => st,
             },
             {
               id: "ag",
               name: "AG",
-              Component: ({ ag }) => ag,
+              render: ({ ag }) => ag,
             },
             {
               id: "pa",
               name: "PA",
-              Component: ({ pa }) => pa ?? "-",
+              render: ({ pa }) => pa ?? "-",
             },
             {
               id: "av",
               name: "AV",
-              Component: ({ av }) => av,
+              render: ({ av }) => av,
             },
             {
               id: "skills",
               name: "Skills",
-              Component: ({ skills }) => (
+              render: ({ skills }) => (
                 <div className={styles.preWrap}>
                   {skills.map((skill, idx) => (
                     <Fragment key={skill.name}>
@@ -188,17 +188,17 @@ export default function Component({ loaderData }: Route.ComponentProps) {
             {
               id: "specialAbility",
               name: "Special Ability",
-              Component: ({ specialAbility }) => specialAbility,
+              render: ({ specialAbility }) => specialAbility,
             },
             {
               id: "hiringFee",
               name: "Hiring Fee",
-              Component: ({ hiringFee }) => hiringFee.toLocaleString(),
+              render: ({ hiringFee }) => hiringFee.toLocaleString(),
             },
             {
               id: "playsFor",
               name: "Plays For",
-              Component: ({ specialRules }) =>
+              render: ({ specialRules }) =>
                 specialRules.map((r) => r.name).join(", "),
             },
           ]}
