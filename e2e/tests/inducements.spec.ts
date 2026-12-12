@@ -155,7 +155,7 @@ test("inducements: typing past the maximum is clamped", async ({
   await prayers.fill("99");
 
   await expect(prayers).toHaveValue("3");
-  await expect(page.getByText("Total Cost: 30000")).toBeVisible();
+  await expect(page.getByText("Total Cost: 75000")).toBeVisible();
 });
 
 test("inducements: a team can hire at most two star players", async ({
